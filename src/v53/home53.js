@@ -41,15 +41,45 @@ function card54(c){const td=today(),u=upcoming(c,1)[0],G=dayGrid(),busy=G.rows.f
  H.querySelectorAll('.cl29').forEach(b=>{const c=S.classes.find(k=>k.id===b.dataset.vcls);if(!c)return;b.classList.add('c54');b.style.setProperty('--cc',ccOf(c));b.innerHTML=card54(c)});
  const old=q('.wvw36');if(old)old.remove();
  if(mn&&typeof WV36==='string')mn.insertAdjacentHTML('beforeend','<div class="wv54" aria-hidden="true">'+WV36+'</div>');
- if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد، ويمكنك إضافة فصل جديد.':'ادخل بحساب النواة لتظهر فصولك حسب الإسناد، أو أضف فصلًا جديدًا.'}}
+ if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد. تظهر فصولك هنا حين تُسند إليك.':'ادخل بحساب النواة لتظهر فصولك حسب إسناد التدريس.'}}
  H.classList.add('l54')}}
 /* ===== end v54 ===== */
 
-/* ===== v54: remove the demo classes and student names (classes now come from the core or are added by the teacher) ===== */
-function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample).map(c=>c.id));if(!gone.size)return;
- S.classes=S.classes.filter(c=>!gone.has(c.id));
- for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
- if(S.attDays)for(const id of gone)delete S.attDays[id];
- if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
- LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG);
- if(!S.classes.some(c=>c.id===S.cur.classId))S.cur.classId=S.classes[0]?S.classes[0].id:null;saveS()}
+/* ===== v55: remove the demo data: classes, student names, sample lessons and the demo boards saved for them ===== */
+const DEMO55C=['c5a','c5b','c6a','c1m'],DEMO55L={l1:'الكسور المتكافئة',l2:'تبسيط الكسور',l3:'مقارنة الكسور وترتيبها',l4:'الأعداد الكسرية',l5:'جمع الكسور المتشابهة'};
+function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample||DEMO55C.includes(c.id)&&!c.core).map(c=>c.id));let ch=false;
+ if(gone.size){ch=true;S.classes=S.classes.filter(c=>!gone.has(c.id));
+  for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
+  if(S.attDays)for(const id of gone)delete S.attDays[id];
+  if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
+  LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG)}
+ const dl=new Set(S.lessons.filter(l=>DEMO55L[l.id]===l.title).map(l=>l.id));
+ if(dl.size){ch=true;S.lessons=S.lessons.filter(l=>!dl.has(l.id));
+  for(const c of S.classes){if(c.plan)for(const k of Object.keys(c.plan))if(dl.has(c.plan[k]))delete c.plan[k];if(c.hw)c.hw=c.hw.filter(h=>!dl.has(h.lessonId))}
+  if(dl.has(S.cur.lessonId))S.cur.lessonId=S.lessons[0]?S.lessons[0].id:null}
+ if(!S.classes.some(c=>c.id===S.cur.classId)){S.cur.classId=S.classes[0]?S.classes[0].id:null;ch=true}
+ if(ch)saveS();
+ // demo boards stored per class and day (a:<class>:<day>:<lesson>, …)
+ try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(DEMO55C.some(id=>k.includes(':'+id+':')))delD50(k)}}catch(_){}}
+/* ===== v55: teacher page (read only): who the teacher is, their classes, teaching assignments and student counts ===== */
+I.x55='<path d="M14 14l20 20M34 14L14 34"/>';
+const TP55=document.createElement('div');TP55.id='tp55';TP55.hidden=true;document.body.appendChild(TP55);
+function teacher55(){const t=TP(),LC=window.LawhCore,me=(LC&&LC.me)||{},signed=!!(LC&&LC.signedIn),C=S.classes;
+ const name=(me.full_name||t.name||'').trim(),subs=[...new Set(C.map(c=>c.subject).filter(Boolean))],ids=new Set();C.forEach(c=>c.students.forEach(s=>ids.add(s.id||s.name)));
+ const pw=C.reduce((a,c)=>a+perWeek(c),0),sec=new Set(C.map(c=>c.core?c.core.section_id:c.name)).size;
+ const kp=[['الفصول',sec],['الطلاب',ids.size],['حصص أسبوعيًا',pw],['المواد',subs.length]].map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join('');
+ const rows=C.map(c=>{const u=upcoming(c,1)[0];return `<button class="as55" data-tp55c="${c.id}" style="--cc:${ccOf(c)}"><span class="ai55">${sIc(c,22)}</span><span class="an55"><b>${esc(c.name)}</b><small>${esc(c.subject||'مادة غير محددة')}${c.core?' · من الإسناد':''}</small></span><span class="ak55"><b>${c.students.length}</b><small>طالبًا</small></span><span class="ak55"><b>${perWeek(c)}</b><small>حصص أسبوعيًا</small></span><span class="aw55">${u?(u.today?'اليوم':DAYS[u.d.getDay()])+' · الحصة '+(u.p+1):'—'}</span><span class="ag55">${ic('arr54',16)}</span></button>`}).join('');
+ TP55.innerHTML=`<div class="tpc55" role="dialog" aria-label="صفحة المعلم"><button class="cx55" data-tp55x aria-label="إغلاق">${ic('x55',20)}</button>
+ <header class="hd55"><span class="av53 av55">${avatar30(104)}<i class="d1"></i><i class="d2"></i><i class="d3"></i></span><div><small>${signed?'معلم · النواة الرقمية':'هذا الجهاز'}</small><h2>${name?esc(name):'المعلم'}</h2>${me.job_title?`<p>${esc(me.job_title)}</p>`:''}<span class="sj55">${subs.map(s=>`<i>${esc(s)}</i>`).join('')}</span></div></header>
+ <div class="kp55">${kp}</div>
+ <h3 class="h55">${ic('cal54',18)} الإسنادات والفصول</h3>
+ <div class="al55">${rows||'<p class="em55">لا توجد فصول بعد.</p>'}</div>
+ <p class="nt55">${signed?'الفصول والطلاب من النواة الرقمية حسب إسناد التدريس في العام الحالي، وتُعدَّل هناك.':'ادخل بحساب النواة لتظهر بياناتك وفصولك حسب الإسناد.'}</p>
+ ${signed?'':`<button class="in55" data-lc-in>${ic('in53',18)} تسجيل الدخول</button>`}</div>`;
+ TP55.hidden=false}
+profForm=function(){const h=$('#hset');if(h)h.hidden=true;teacher55()};
+TP55.addEventListener('click',e=>{if(e.target===TP55||e.target.closest('[data-tp55x]')){TP55.hidden=true;return}
+ const b=e.target.closest('[data-tp55c]');if(b){TP55.hidden=true;openClassPage(b.dataset.tp55c)}});
+document.addEventListener('click',e=>{if(!TP55.hidden&&e.target.closest('[data-lc-in]'))TP55.hidden=true},true);
+/* ===== v55: classes come only from the teaching assignments: no «new class», no class import ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],label[for=imp],label[for=impC],#imp,#impC');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},true);

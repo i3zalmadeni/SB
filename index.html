@@ -3531,12 +3531,7 @@ const NA=[];
 const NB=[];
 const DEF_PENS=()=>({pens:[{c:'#111111',s:2,d:0},{c:'#2246d6',s:2,d:0},{c:'#d23a2b',s:2,d:0},{c:'#0f5a43',s:2,d:0}],hl:{c:'#ffd400',s:2},tx:2,shape:'rect'});
 const SAMPLE=()=>({classes:[],
-lessons:[
-{id:'l1',unit:'الفصل 6: الكسور',title:'الكسور المتكافئة',pages:'124 – 127',goals:['يتعرّف الكسور المتكافئة باستعمال النماذج','يكتب كسرًا مكافئًا بالضرب أو القسمة','يتحقق من تكافؤ كسرين'],vocab:['الكسور المتكافئة','البسط','المقام'],hw:'تمارين 4 – 12 صفحة 127، وسؤال التفكير الناقد 15'},
-{id:'l2',unit:'الفصل 6: الكسور',title:'تبسيط الكسور',pages:'128 – 131',goals:['يجد القاسم المشترك الأكبر للبسط والمقام','يكتب الكسر في أبسط صورة'],vocab:['أبسط صورة','القاسم المشترك الأكبر'],hw:'تمارين 3 – 10 صفحة 131'},
-{id:'l3',unit:'الفصل 6: الكسور',title:'مقارنة الكسور وترتيبها',pages:'132 – 135',goals:['يقارن بين كسرين بتوحيد المقامات','يرتّب مجموعة كسور تصاعديًا وتنازليًا'],vocab:['المضاعف المشترك الأصغر','أكبر من','أصغر من'],hw:'تمارين 5 – 14 صفحة 135'},
-{id:'l4',unit:'الفصل 6: الكسور',title:'الأعداد الكسرية',pages:'136 – 139',goals:['يحوّل العدد الكسري إلى كسر غير فعلي','يحوّل الكسر غير الفعلي إلى عدد كسري'],vocab:['العدد الكسري','الكسر غير الفعلي'],hw:'تمارين 6 – 16 صفحة 139'},
-{id:'l5',unit:'الفصل 7: جمع الكسور وطرحها',title:'جمع الكسور المتشابهة',pages:'150 – 153',goals:['يجمع كسورًا لها المقام نفسه','يبسّط الناتج'],vocab:['الكسور المتشابهة'],hw:'تمارين 4 – 11 صفحة 153'}],
+lessons:[],
 settings:{period:45,penOnly:'auto',...DEF_PENS()},cur:{classId:'c5a',lessonId:'l1'},att:{},late:{},behaviors:DEF_BEH()});
 const DEF_BEH=()=>({pos:[['صح',1],['إتقان',2],['حفظ',1],['حل الواجب',.5],['مميز',2],['مؤدب',1],['تطبيق عملي',5],['إنجاز مشروع',2],['نظافة المكان',.5],['مشاركة',1]].map(([n,v])=>({id:uid(),n,v})),neg:[['يحتاج تذكيرًا بالهدوء',-1],['تحدّث دون إذن',-1],['لم يُحضر الكتاب',-.5],['لم يحل الواجب',-.5],['لم يحفظ المطلوب',-1],['غير منتبه',-.5],['لم يلتزم بالتعليمات',-1],['استخدم الهاتف',-.5]].map(([n,v])=>({id:uid(),n,v}))});
 const TN={ex:'إيجابي',pos:'إيجابي',neg:'تنبيه',note:'ملاحظة'};
@@ -3550,8 +3545,8 @@ const CLOSED=new Set(['rect','circ','ell','tri','rtri']);
 
 let S,LOG,board,sess,tool='pen',slot=0,sawPen=false;
 let FREE31=false;const FREEC={id:'free',name:'لوح حر',subject:'',students:[],sched:{},hw:[],plan:{}},FREEL={id:'free',unit:'',title:'لوح حر',pages:'',goals:[],vocab:[],hw:''};
-const cls=()=>FREE31?FREEC:(S.classes.find(c=>c.id===S.cur.classId)||S.classes[0]);
-const lsn=()=>FREE31?FREEL:(S.lessons.find(l=>l.id===S.cur.lessonId)||S.lessons[0]);
+const cls=()=>FREE31?FREEC:(S.classes.find(c=>c.id===S.cur.classId)||S.classes[0]||FREEC);
+const lsn=()=>FREE31?FREEL:(S.lessons.find(l=>l.id===S.cur.lessonId)||S.lessons[0]||FREEL);
 const absent=()=>S.att[today()+':'+cls().id]||[];
 const saveS=()=>put('state',S);
 const pen=()=>S.settings.pens[slot];
@@ -4006,7 +4001,7 @@ function editLesson(l){
  m.hidden=false;$('#dim').hidden=false;
  m.querySelector('#lf').onsubmit=e=>{e.preventDefault();Object.assign(l,{title:$('#lfT').value.trim(),unit:$('#lfU').value.trim(),pages:$('#lfP').value.trim(),goals:$('#lfG').value.split('\n').map(x=>x.trim()).filter(Boolean),vocab:$('#lfV').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),hw:$('#lfH').value.trim()});if(isNew){S.lessons.push(l);S.cur.lessonId=l.id}saveS();closeModal();isNew?openBoard():(renderTop(),renderLesson())};
  m.querySelector('[data-cancel]').onclick=closeModal;
- const del=m.querySelector('[data-del]');if(del)del.onclick=()=>{if(del.dataset.sure){S.lessons=S.lessons.filter(x=>x.id!==l.id);S.cur.lessonId=S.lessons[0].id;saveS();closeModal();openBoard()}else{del.dataset.sure=1;del.textContent='اضغط مرة أخرى للتأكيد'}};
+ const del=m.querySelector('[data-del]');if(del)del.onclick=()=>{if(del.dataset.sure){S.lessons=S.lessons.filter(x=>x.id!==l.id);S.cur.lessonId=(S.lessons[0]||{}).id;saveS();closeModal();openBoard()}else{del.dataset.sure=1;del.textContent='اضغط مرة أخرى للتأكيد'}};
 }
 function closeModal(){const m=$('#modal');delete m.dataset.k;m.classList.remove('wide','prof');m.hidden=true;if($('#drawer').hidden)$('#dim').hidden=true}
 
@@ -4201,7 +4196,7 @@ function hwModal(id){const c=S.classes.find(x=>x.id===cvId),h=(c.hw||[]).find(x=
  <div class="hgrid">${c.students.map(s=>{const v=(h.st||{})[s.id]||'';return `<button class="${v}" data-hs="${s.id}">${esc(s.name)}<em>${v==='done'?'سلّم':v==='miss'?'لم يسلّم':v==='part'?'ناقص':'لم يُسجَّل'}</em></button>`}).join('')}</div>`;
  m.hidden=false;$('#dim').hidden=false;m.dataset.hid=id}
 function formModal(kind){const c=S.classes.find(x=>x.id===cvId),m=$('#modal');m.dataset.k=kind;const due=new Date();due.setDate(due.getDate()+2);const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- m.innerHTML=kind==='hwnew'?`<h5 style="margin:0;font-size:20px">واجب جديد</h5><form id="fm"><div class="fld"><label for="fL">الدرس</label><select id="fL">${S.lessons.map(l=>`<option value="${l.id}">${esc(l.title)}</option>`).join('')}</select></div><div class="fld"><label for="fT">نص الواجب</label><textarea id="fT" style="min-height:60px">${esc(S.lessons[0].hw||'')}</textarea></div><div class="fld"><label for="fD">موعد التسليم</label><input id="fD" type="date" value="${iso(due)}"></div><div class="row" style="margin-top:16px"><button class="btn pri">إضافة</button><button type="button" class="btn" data-fx>إلغاء</button></div></form>`
+ m.innerHTML=kind==='hwnew'?`<h5 style="margin:0;font-size:20px">واجب جديد</h5><form id="fm"><div class="fld"><label for="fL">الدرس</label><select id="fL">${S.lessons.map(l=>`<option value="${l.id}">${esc(l.title)}</option>`).join('')}</select></div><div class="fld"><label for="fT">نص الواجب</label><textarea id="fT" style="min-height:60px">${esc((S.lessons[0]||{}).hw||'')}</textarea></div><div class="fld"><label for="fD">موعد التسليم</label><input id="fD" type="date" value="${iso(due)}"></div><div class="row" style="margin-top:16px"><button class="btn pri">إضافة</button><button type="button" class="btn" data-fx>إلغاء</button></div></form>`
  :`<h5 style="margin:0;font-size:20px">تقييم جديد</h5><form id="fm"><div class="fld"><label for="fN">اسم التقييم</label><input id="fN" required placeholder="اختبار قصير 2"></div><div class="fld"><label for="fM">الدرجة العظمى</label><input id="fM" type="number" min="1" value="10" inputmode="numeric"></div><div class="row" style="margin-top:16px"><button class="btn pri">إضافة</button><button type="button" class="btn" data-fx>إلغاء</button></div></form>`;
  m.hidden=false;$('#dim').hidden=false;
  const fL=m.querySelector('#fL');if(fL)fL.onchange=()=>{m.querySelector('#fT').value=S.lessons.find(x=>x.id===fL.value)?.hw||''};
@@ -6671,7 +6666,7 @@ function flags44(c,sid){const f=[],d30=new Date();d30.setDate(d30.getDate()-30);
  const mh=(c.hw||[]).filter(h=>h.rev&&(h.st||{})[sid]==='miss');if(mh.length)f.push(['hw',`لم ينجز ${mh.length} من الواجبات`]);
  const av=stuAvg44(c,sid);if(av!==null&&av<.6)f.push(['as',`متوسط التقويمات ${pct44(av)}`]);return f}
 /* ---------- lesson of the class today (or the next one) ---------- */
-function lessonFor44(c){const d=new Date();return lessonOn(c,d)||(nextUp(c,d)||{}).l||S.lessons[0]}
+function lessonFor44(c){const d=new Date();return lessonOn(c,d)||(nextUp(c,d)||{}).l||S.lessons[0]||FREEL}
 function stageOf44(c){if(c.stage)return c.stage;const n=c.name||'',O=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];const o=O.find(x=>n.includes(x));if(!o)return '';return 'الصف '+o+(n.includes('متوسط')?' المتوسط':n.includes('ثانوي')?' الثانوي':' الابتدائي')}
 /* =====================================================================
    shell
@@ -7410,18 +7405,48 @@ function card54(c){const td=today(),u=upcoming(c,1)[0],G=dayGrid(),busy=G.rows.f
  H.querySelectorAll('.cl29').forEach(b=>{const c=S.classes.find(k=>k.id===b.dataset.vcls);if(!c)return;b.classList.add('c54');b.style.setProperty('--cc',ccOf(c));b.innerHTML=card54(c)});
  const old=q('.wvw36');if(old)old.remove();
  if(mn&&typeof WV36==='string')mn.insertAdjacentHTML('beforeend','<div class="wv54" aria-hidden="true">'+WV36+'</div>');
- if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد، ويمكنك إضافة فصل جديد.':'ادخل بحساب النواة لتظهر فصولك حسب الإسناد، أو أضف فصلًا جديدًا.'}}
+ if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد. تظهر فصولك هنا حين تُسند إليك.':'ادخل بحساب النواة لتظهر فصولك حسب إسناد التدريس.'}}
  H.classList.add('l54')}}
 /* ===== end v54 ===== */
 
-/* ===== v54: remove the demo classes and student names (classes now come from the core or are added by the teacher) ===== */
-function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample).map(c=>c.id));if(!gone.size)return;
- S.classes=S.classes.filter(c=>!gone.has(c.id));
- for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
- if(S.attDays)for(const id of gone)delete S.attDays[id];
- if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
- LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG);
- if(!S.classes.some(c=>c.id===S.cur.classId))S.cur.classId=S.classes[0]?S.classes[0].id:null;saveS()}
+/* ===== v55: remove the demo data: classes, student names, sample lessons and the demo boards saved for them ===== */
+const DEMO55C=['c5a','c5b','c6a','c1m'],DEMO55L={l1:'الكسور المتكافئة',l2:'تبسيط الكسور',l3:'مقارنة الكسور وترتيبها',l4:'الأعداد الكسرية',l5:'جمع الكسور المتشابهة'};
+function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample||DEMO55C.includes(c.id)&&!c.core).map(c=>c.id));let ch=false;
+ if(gone.size){ch=true;S.classes=S.classes.filter(c=>!gone.has(c.id));
+  for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
+  if(S.attDays)for(const id of gone)delete S.attDays[id];
+  if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
+  LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG)}
+ const dl=new Set(S.lessons.filter(l=>DEMO55L[l.id]===l.title).map(l=>l.id));
+ if(dl.size){ch=true;S.lessons=S.lessons.filter(l=>!dl.has(l.id));
+  for(const c of S.classes){if(c.plan)for(const k of Object.keys(c.plan))if(dl.has(c.plan[k]))delete c.plan[k];if(c.hw)c.hw=c.hw.filter(h=>!dl.has(h.lessonId))}
+  if(dl.has(S.cur.lessonId))S.cur.lessonId=S.lessons[0]?S.lessons[0].id:null}
+ if(!S.classes.some(c=>c.id===S.cur.classId)){S.cur.classId=S.classes[0]?S.classes[0].id:null;ch=true}
+ if(ch)saveS();
+ // demo boards stored per class and day (a:<class>:<day>:<lesson>, …)
+ try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(DEMO55C.some(id=>k.includes(':'+id+':')))delD50(k)}}catch(_){}}
+/* ===== v55: teacher page (read only): who the teacher is, their classes, teaching assignments and student counts ===== */
+I.x55='<path d="M14 14l20 20M34 14L14 34"/>';
+const TP55=document.createElement('div');TP55.id='tp55';TP55.hidden=true;document.body.appendChild(TP55);
+function teacher55(){const t=TP(),LC=window.LawhCore,me=(LC&&LC.me)||{},signed=!!(LC&&LC.signedIn),C=S.classes;
+ const name=(me.full_name||t.name||'').trim(),subs=[...new Set(C.map(c=>c.subject).filter(Boolean))],ids=new Set();C.forEach(c=>c.students.forEach(s=>ids.add(s.id||s.name)));
+ const pw=C.reduce((a,c)=>a+perWeek(c),0),sec=new Set(C.map(c=>c.core?c.core.section_id:c.name)).size;
+ const kp=[['الفصول',sec],['الطلاب',ids.size],['حصص أسبوعيًا',pw],['المواد',subs.length]].map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join('');
+ const rows=C.map(c=>{const u=upcoming(c,1)[0];return `<button class="as55" data-tp55c="${c.id}" style="--cc:${ccOf(c)}"><span class="ai55">${sIc(c,22)}</span><span class="an55"><b>${esc(c.name)}</b><small>${esc(c.subject||'مادة غير محددة')}${c.core?' · من الإسناد':''}</small></span><span class="ak55"><b>${c.students.length}</b><small>طالبًا</small></span><span class="ak55"><b>${perWeek(c)}</b><small>حصص أسبوعيًا</small></span><span class="aw55">${u?(u.today?'اليوم':DAYS[u.d.getDay()])+' · الحصة '+(u.p+1):'—'}</span><span class="ag55">${ic('arr54',16)}</span></button>`}).join('');
+ TP55.innerHTML=`<div class="tpc55" role="dialog" aria-label="صفحة المعلم"><button class="cx55" data-tp55x aria-label="إغلاق">${ic('x55',20)}</button>
+ <header class="hd55"><span class="av53 av55">${avatar30(104)}<i class="d1"></i><i class="d2"></i><i class="d3"></i></span><div><small>${signed?'معلم · النواة الرقمية':'هذا الجهاز'}</small><h2>${name?esc(name):'المعلم'}</h2>${me.job_title?`<p>${esc(me.job_title)}</p>`:''}<span class="sj55">${subs.map(s=>`<i>${esc(s)}</i>`).join('')}</span></div></header>
+ <div class="kp55">${kp}</div>
+ <h3 class="h55">${ic('cal54',18)} الإسنادات والفصول</h3>
+ <div class="al55">${rows||'<p class="em55">لا توجد فصول بعد.</p>'}</div>
+ <p class="nt55">${signed?'الفصول والطلاب من النواة الرقمية حسب إسناد التدريس في العام الحالي، وتُعدَّل هناك.':'ادخل بحساب النواة لتظهر بياناتك وفصولك حسب الإسناد.'}</p>
+ ${signed?'':`<button class="in55" data-lc-in>${ic('in53',18)} تسجيل الدخول</button>`}</div>`;
+ TP55.hidden=false}
+profForm=function(){const h=$('#hset');if(h)h.hidden=true;teacher55()};
+TP55.addEventListener('click',e=>{if(e.target===TP55||e.target.closest('[data-tp55x]')){TP55.hidden=true;return}
+ const b=e.target.closest('[data-tp55c]');if(b){TP55.hidden=true;openClassPage(b.dataset.tp55c)}});
+document.addEventListener('click',e=>{if(!TP55.hidden&&e.target.closest('[data-lc-in]'))TP55.hidden=true},true);
+/* ===== v55: classes come only from the teaching assignments: no «new class», no class import ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],label[for=imp],label[for=impC],#imp,#impC');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -7577,5 +7602,36 @@ $('#m47').addEventListener('click',e=>{if(!e.target.closest('[data-m="lib50"]'))
 .wv54 #w36a stop:nth-child(3){stop-color:#f0b34a}
 .wv54 #w36b stop{stop-color:#18a4ab}
 @media (orientation:portrait){.l54 .cg29{grid-template-columns:repeat(2,minmax(0,1fr))!important}.l54 .hero53{padding-top:170px}.l54 .hero53 .hbrand .tg34{display:none}.ac54 .out53{font-size:14px;white-space:nowrap}}
+
+/* ===== v55 teacher page ===== */
+#tp55{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#0d2b4559;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;padding:20px}
+#tp55[hidden]{display:none}
+.tpc55{position:relative;width:min(760px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#f4f9fa;border-radius:28px;box-shadow:0 30px 80px -30px #0d2b45;color:#0d2b45;padding-bottom:20px}
+.cx55{position:absolute;top:14px;left:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer}
+.hd55{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:28px 28px 26px;color:#fff;background:linear-gradient(135deg,#1aa3aa 0%,#0c6f82 55%,#17414f 100%)}
+.hd55::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1.5px dashed #ffffff2e;top:-140px;right:-60px}
+.hd55>*{position:relative}
+.av55{flex:none;cursor:default}
+.hd55 small{font-size:13px;color:#ffffffc7}.hd55 h2{margin:2px 0;font-size:28px;font-weight:800;color:#fff}.hd55 p{margin:0 0 6px;color:#ffffffd9;font-size:15px}
+.sj55{display:flex;flex-wrap:wrap;gap:6px}.sj55 i{font-style:normal;font-size:12.5px;padding:2px 12px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff38}
+.kp55{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-18px 20px 0;position:relative}
+.kp55>div{background:#fff;border:1px solid #e2edf1;border-radius:18px;padding:12px;text-align:center;box-shadow:0 10px 24px -16px #0c6f8266}
+.kp55 b{display:block;font-size:28px;font-weight:800;color:#0c6f82;line-height:1.2}.kp55 small{font-size:13px;color:#71859a}
+.h55{display:flex;align-items:center;gap:8px;margin:22px 22px 10px;font-size:17px;font-weight:800}.h55 svg{color:#0f8a94}
+.al55{display:flex;flex-direction:column;gap:8px;padding:0 20px}
+.as55{display:grid;grid-template-columns:44px minmax(0,1fr) 70px 80px 120px 20px;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid #e2edf1;background:#fff;font:inherit;color:inherit;text-align:start;cursor:pointer;box-shadow:inset -4px 0 0 var(--cc)}
+.as55:active{scale:.99}
+.ai55{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--cc)}
+.an55{display:flex;flex-direction:column;min-width:0}.an55 b{font-size:17px}.an55 small{font-size:12.5px;color:#71859a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak55{display:flex;flex-direction:column;align-items:center}.ak55 b{font-size:18px;color:#0c6f82}.ak55 small{font-size:11.5px;color:#71859a;white-space:nowrap}
+.aw55{font-size:12.5px;color:#a97b1f;background:#fff6e3;border:1px solid #f3dca8;border-radius:999px;padding:2px 10px;text-align:center;white-space:nowrap}
+.ag55{color:#71859a}
+.em55{text-align:center;color:#71859a;padding:16px}
+.nt55{margin:14px 22px 0;font-size:13px;color:#71859a}
+.in55{display:flex;align-items:center;gap:8px;margin:12px 22px 0;padding:10px 18px;border:0;border-radius:14px;background:linear-gradient(135deg,#18a4ab,#0c6f82);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:700px){.as55{grid-template-columns:40px minmax(0,1fr) 60px 70px}.aw55,.ag55{display:none}.kp55{grid-template-columns:repeat(2,1fr)}.hd55{flex-direction:column;text-align:center}}
+
+/* v55: no «new class» anywhere, no class import */
+[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],.ccard.add,label[for=imp],label[for=impC]{display:none!important}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
