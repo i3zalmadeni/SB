@@ -1,0 +1,12 @@
+
+/* ===== v42 present mode, exit-without-save ===== */
+#top26 #acts .presbadge{background:var(--l-ink)!important;color:#fff!important;border-color:transparent!important;width:auto!important;padding:0 16px!important;gap:8px}
+body.present #top26 #acts .presbadge{display:inline-flex!important}
+body.present #top26 #acts .presbadge span{display:inline!important}
+body.present #rail.r31:not([hidden]){display:flex!important}
+body.present #rail .neg,body.present #rail .nb31,body.present #rail [class*=neg],body.present #rail .rmode,body.present #rail .seg31,body.present #rail .tabs31{display:none!important}
+body.present #rail .ptd31,body.present #rail .pts{filter:none}
+.btn.dan42{color:#C93B3F!important;border-color:#F3C4C5!important;background:#FFF5F5!important}
+body.present #rail .h31>*:not(:last-child){display:none!important}
+body.present #rail .h31::before{content:"طلاب الفصل";display:block;text-align:center;font:700 13px 'IBM Plex Sans Arabic';color:#1E2F86;padding:8px 0 4px}
+/* ===== end v42 ===== */

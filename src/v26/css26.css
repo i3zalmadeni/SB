@@ -1,0 +1,63 @@
+/* ===== v26 Al-Ahsa AI identity ===== */
+:root{--palm:#0B5D47;--oasis:#17B3A3;--qara:#C98B4E;--date:#E0A93B;--night:#06231B;--lime:#F1F3EF}
+#veil.v26{background:radial-gradient(60% 40% at 100% 0%,#17B3A31f,transparent 70%),radial-gradient(50% 36% at 0% 0%,#E0A93B1c,transparent 70%),radial-gradient(#0B5D4712 1px,transparent 1.3px) 0 0/22px 22px,var(--lime)!important}
+.v26 .home15{position:relative}
+.sky26h{position:absolute;top:58px;left:max(10px,env(safe-area-inset-left,0px));width:min(560px,52%);height:150px;pointer-events:none;color:var(--palm);opacity:.9;--skn:var(--oasis);--skd:var(--date)}
+.sky26h .sky26{width:100%;height:100%}
+.v26 .hh,.v26 .hg,.v26 .hmain,.v26 .hcls{position:relative}
+.sky26{display:block;overflow:visible}
+.sky26 .ln{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.32}
+.sky26 .nt{fill:none;stroke:var(--skn,#7FF0E2);stroke-width:.9;opacity:.75;stroke-dasharray:3 3}
+.sky26 .g{fill:var(--skn,#7FF0E2);opacity:.22}
+.sky26 .d{fill:var(--skd,#fff)}
+.sky26 .hz{stroke:currentColor;stroke-width:1;opacity:.25}
+@media (prefers-reduced-motion:no-preference){.sky26 .nt{animation:flow26 6s linear infinite}.sky26 .g{animation:pulse26 3.2s ease-in-out infinite}}
+@keyframes flow26{to{stroke-dashoffset:-60}}
+@keyframes pulse26{50%{opacity:.5}}
+/* heroes: deep subject colour, oasis aurora, subject motif fading to the left, glowing oasis line */
+#veil .hhero[data-subj],#classv .chero[data-subj]{background:radial-gradient(70% 90% at 0% 0%,#17B3A340,transparent 60%),radial-gradient(60% 70% at 10% 100%,#E0A93B30,transparent 65%),linear-gradient(155deg,color-mix(in srgb,var(--cc) 88%,#fff 4%),color-mix(in srgb,var(--cc) 52%,#04140f))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--cc) 60%,#fff 10%),0 0 0 4px color-mix(in srgb,var(--cc) 14%,transparent),0 30px 60px -30px color-mix(in srgb,var(--cc) 90%,#000)!important;isolation:isolate}
+.hhero:after{display:none!important}
+.mot26{position:absolute;inset:0;background:var(--motif) 0 0/var(--ms);opacity:.22;-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 62%);mask-image:linear-gradient(to right,#000 0%,transparent 62%);pointer-events:none;z-index:-1}
+.hhero .sky26,.chero .sky26{position:absolute;left:0;bottom:0;width:min(520px,70%);height:auto;color:#fff;pointer-events:none;z-index:-1;--skn:#8DF5E8;--skd:#FFE3A1;opacity:.75}
+.chero .sky26{width:min(440px,45%);opacity:.6}
+.hhero>*:not(.mot26):not(.sky26){position:relative;z-index:1}
+.sig26{position:absolute!important;left:20px;top:20px;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#ffffff30,#ffffff0a);box-shadow:inset 0 0 0 1px #ffffff40,0 0 30px -4px color-mix(in srgb,var(--cc) 40%,#8DF5E8)}
+.sig26 svg{filter:drop-shadow(0 0 6px #ffffffa0)}
+.sb26{display:inline-flex;align-items:center;margin-inline-end:8px;padding:2px 10px;border-radius:999px;background:#ffffff22;box-shadow:inset 0 0 0 1px #ffffff35;font-size:12.5px;font-weight:600}
+.sb26:empty{display:none}
+.hhero .go{color:color-mix(in srgb,var(--cc) 80%,#000)!important}
+/* class hero badge = subject sigil with the section letter */
+.chero .cbadge.b26{position:relative;display:grid;place-items:center;color:#fff;border-radius:20px!important;background:linear-gradient(150deg,#ffffff33,#ffffff0d)!important;box-shadow:inset 0 0 0 1px #ffffff45,0 0 28px -6px #8DF5E8!important}
+.chero .cbadge.b26 svg{filter:drop-shadow(0 0 6px #ffffff90)}
+.chero .cbadge.b26 em{position:absolute;bottom:-6px;left:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font:800 12px/1 'Alexandria',sans-serif;font-style:normal;color:var(--cc);background:#fff;box-shadow:0 2px 6px -2px #0005}
+#classv .chero .cbadge.b26{width:54px!important;height:54px!important}
+/* periods: subject sigil inside the number */
+.hr.busy .hn{position:relative}
+.hr .hsi{position:absolute;inset:auto -5px -5px auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--cc);color:#fff;box-shadow:0 0 0 2px #fff}
+.hr .hsi svg{width:12px;height:12px}
+.hr.busy.is-now .hsi{background:#fff;color:var(--cc);box-shadow:0 0 0 2px var(--cc)}
+.v26 .hlist{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#17B3A355,#E3E8E4 35%,#E3E8E4 70%,#E0A93B55) border-box!important;border:1px solid transparent!important}
+/* my classes: Al-Ahsa arches */
+.hcg.arch26{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important;gap:14px!important}
+.arch26>button{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;cursor:pointer;border-radius:26px;padding:10px 10px 14px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(170deg,color-mix(in srgb,var(--cc) 55%,#fff),#E3E8E4 45%,#17B3A340) border-box;border:1px solid transparent;box-shadow:0 1px 2px #0b2a1f12,0 18px 30px -22px color-mix(in srgb,var(--cc) 70%,#000);transition:scale .15s,box-shadow .2s;text-align:start;color:var(--ink)}
+.arch26>button:active{scale:.98}
+.arch26>button:focus-visible{outline:3px solid var(--oasis);outline-offset:3px}
+.arch26 .ar{position:relative;isolation:isolate;height:118px;border-radius:999px 999px 14px 14px/100px 100px 14px 14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 30%,#ffffff38,transparent 70%),radial-gradient(70% 50% at 50% 115%,#17B3A366,transparent 70%),linear-gradient(170deg,color-mix(in srgb,var(--cc) 92%,#fff),color-mix(in srgb,var(--cc) 55%,#04140f))}
+.arch26 .ar:after{content:"";position:absolute;inset:9px 9px -2px;border-radius:999px 999px 0 0/86px 86px 0 0;border:1px solid #ffffff55;border-bottom:0;pointer-events:none}
+.arch26 .ar .mot26{-webkit-mask-image:radial-gradient(circle at 50% 45%,transparent 18%,#000 60%);mask-image:radial-gradient(circle at 50% 45%,transparent 18%,#000 60%);opacity:.3}
+.arch26 .ai{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff50,0 0 34px 2px #ffffff40}
+.arch26 .ai svg{filter:drop-shadow(0 0 5px #fff)}
+.arch26 .ar em{position:absolute;bottom:10px;left:12px;font:800 13px/22px 'Alexandria',sans-serif;font-style:normal;min-width:24px;height:22px;padding:0 6px;text-align:center;border-radius:999px;background:#fff;color:var(--cc)}
+.arch26 .ar em:empty{display:none}
+.arch26 .ct{display:flex;flex-direction:column;gap:2px;padding:12px 6px 0}
+.arch26 .ct small{font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--cc) 85%,#000)}
+.arch26 .ct b{font:800 19px/1.3 'Alexandria','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:-.01em}
+.arch26 .cm{display:flex;gap:12px;margin-top:6px;color:var(--mut);font-size:12.5px}
+.arch26 .cm span{display:inline-flex;align-items:center;gap:4px}
+.arch26 .cn{margin-top:8px;padding-top:8px;border-top:1px dashed #DCE3DE;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.arch26 .addc{align-items:center;justify-content:center;gap:10px;min-height:200px;border:1.5px dashed #BFCBC4;background:#ffffff90;box-shadow:none;color:var(--palm);font-weight:700}
+.arch26 .addc svg{width:30px;height:30px;padding:10px;border-radius:999px 999px 10px 10px;background:#E2EFE8;box-sizing:content-box}
+/* board tray picks up the subject glow */
+#tray[data-subj]{box-shadow:0 0 0 1px color-mix(in srgb,var(--cc) 35%,transparent),0 -6px 26px -12px color-mix(in srgb,var(--cc) 70%,#17B3A3),0 14px 30px -18px #0006!important}
+@media(max-width:860px){.sky26h{width:60%;top:64px;opacity:.6}}
+/* ===== end v26 ===== */

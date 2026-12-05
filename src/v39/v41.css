@@ -1,0 +1,17 @@
+
+/* ===== v41 fixes: focus exit, students in focus, class tools button ===== */
+#top26 #acts{background:transparent!important;border:0!important;box-shadow:none!important}
+#top26 #acts .focusoff,#top26 #acts [data-a=unfocus]{background:var(--l-ink)!important;color:#fff!important;border-color:transparent!important}
+body.focus #top26 #acts [data-a=unfocus]{display:inline-flex!important}
+body.focus #top26 #acts [data-a=unfocus] span{display:inline!important}
+body.ws26.focus #rail.r31:not([hidden]){display:flex!important}
+.cap31 .ctb41{width:auto!important;height:44px!important;flex-direction:row!important;white-space:nowrap;padding:0 14px!important;gap:8px;display:inline-flex!important;align-items:center;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#5B3FD6!important;background:#fff!important;border-radius:14px!important;box-shadow:inset 0 0 0 1.5px #D9CEFF!important;position:relative}
+.cap31 .ctb41 em{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:var(--l-pur);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.g41 button{position:relative}
+.g41 button.on{box-shadow:inset 0 0 0 1.5px #BFD0FF!important;background:var(--l-blue-s)!important}
+.g41 .pin41,.g41 .sn41{position:absolute;top:6px;inset-inline-start:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fff;color:var(--l-blue-d);box-shadow:0 0 0 1px #BFD0FF}
+.g41 .soon41{opacity:1!important;filter:none!important;background:linear-gradient(135deg,#FFF6DD,#FDEBC4)!important;color:#7A5200!important;cursor:default}
+.g41 .soon41 .sn41{color:#7A5200;box-shadow:0 0 0 1px #F1D58F}
+#p31 .n41{margin:-4px 0 10px;font-size:12.5px;color:var(--l-mut)}
+@media (max-width:1100px){.cap31 .ctb41 span{display:none}.cap31 .ctb41{padding:0 10px!important}}
+/* ===== end v41 ===== */

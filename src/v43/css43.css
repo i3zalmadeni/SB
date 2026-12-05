@@ -1,0 +1,68 @@
+/* ===== v43: notebook, students button, class tools sheet, clip library ===== */
+#top26 #stu31{background:linear-gradient(135deg,#F28C1E,#E9600F)!important;color:#fff!important;border:0!important;box-shadow:0 8px 18px -10px #E9600Fcc!important;font-weight:700}
+#top26 #stu31 svg{color:#fff}
+#top26 #stu31.on{background:linear-gradient(135deg,#C2560B,#8F3A06)!important;box-shadow:inset 0 0 0 2px #ffffff66,0 10px 22px -10px #8F3A06!important}
+#top26 #stu31 .c43{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:#B4500A;font:700 11.5px 'IBM Plex Sans Arabic';margin-inline-start:4px}
+#rail.r31 .md31 .nb43b{background:#14214F!important;color:#fff!important;display:inline-flex;align-items:center;gap:4px}
+#rail.r31 .md31 .nb43b svg{color:#fff}
+body.present #rail .nb43b{display:none!important}
+#classv.nb43 .xbar{background:#14214F;color:#fff;border-radius:18px;padding:8px 10px}
+#classv.nb43 .xbar span{color:#fff;font-weight:700;display:flex;align-items:center;gap:8px}
+#classv.nb43 .xbar span small{font-weight:500;color:#C9D3F5;font-size:12px}
+#classv.nb43 .xbar .btn{background:#fff!important;color:#14214F!important;border:0!important}
+/* class tools: big sheet */
+#p31[data-k="ct"]{width:min(820px,94vw)!important;max-width:none!important;padding:18px!important}
+#p31 .ct43h{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px}
+#p31 .ct43h b{font:800 20px Alexandria,'IBM Plex Sans Arabic';color:var(--l-ink,#14214F)}
+#p31 .ct43h span{font-size:12.5px;color:var(--l-mut,#8790AA)}
+.ct43{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ct43 button{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border-radius:20px;border:1px solid #E5E9F3;background:#fff;cursor:pointer;font-family:'IBM Plex Sans Arabic';color:#14214F;transition:transform .15s,box-shadow .15s}
+.ct43 button:active{transform:scale(.97)}
+.ct43 button .il{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:var(--tb,#EAF0FF);margin-bottom:4px}
+.ct43 button .il svg{width:64px;height:64px}
+.ct43 button b{font-size:15px;font-weight:700}
+.ct43 button small{font-size:11.5px;color:#8790AA;line-height:1.45;min-height:2.9em}
+.ct43 button.on{border-color:#7C5CF2;box-shadow:0 0 0 2px #7C5CF2 inset,0 12px 24px -16px #7C5CF2}
+.ct43 button .pin43{position:absolute;top:8px;inset-inline-start:8px;font:700 10.5px 'IBM Plex Sans Arabic';background:#7C5CF2;color:#fff;border-radius:8px;padding:1px 7px}
+.ct43 button.soon{background:linear-gradient(160deg,#FFF8E6,#FDEBC4);border-color:#F1D58F;cursor:default}
+.ct43 button.soon .pin43{background:#F28C1E}
+@media (max-width:900px){.ct43{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:700px){.ct43{grid-template-columns:repeat(3,1fr)}.ct43 button .il{width:70px;height:70px}.ct43 button .il svg{width:54px;height:54px}}
+/* clip library */
+#lib43{position:fixed;inset:0;z-index:95;background:#14214F47;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:grid;place-items:center;padding:14px}
+#lib43[hidden]{display:none}
+#lib43 .lb{width:min(1040px,96vw);height:min(760px,92vh);background:#fff;border-radius:26px;box-shadow:0 30px 80px -30px #14214F99;display:grid;grid-template-columns:208px 1fr;grid-template-rows:auto 1fr;overflow:hidden;font-family:'IBM Plex Sans Arabic';color:#14214F;animation:lb43 .22s ease-out}
+@keyframes lb43{from{opacity:0;transform:translateY(14px) scale(.985)}}
+#lib43 header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #E5E9F3;background:linear-gradient(90deg,#fff,#F7F9FD)}
+#lib43 header h3{margin:0;font:800 20px Alexandria,'IBM Plex Sans Arabic';white-space:nowrap}
+#lib43 header .cnt{font-size:12px;color:#8790AA;white-space:nowrap}
+#lib43 .sr{flex:1;display:flex;align-items:center;gap:8px;background:#F2F5FB;border:1px solid #E5E9F3;border-radius:14px;padding:0 12px;height:44px;min-width:0}
+#lib43 .sr svg{color:#8790AA;flex:none}
+#lib43 .sr input{flex:1;border:0;background:none;font:500 15px 'IBM Plex Sans Arabic';color:#14214F;outline:none;min-width:0}
+#lib43 .kp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#4A5578;white-space:nowrap;cursor:pointer;user-select:none}
+#lib43 .kp i{width:36px;height:22px;border-radius:11px;background:#D8DEEC;position:relative;transition:background .15s}
+#lib43 .kp i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+#lib43 .kp.on i{background:#2F62F5}#lib43 .kp.on i::after{inset-inline-start:17px}
+#lib43 .x{width:44px;height:44px;border-radius:14px;border:1px solid #E5E9F3;background:#fff;display:grid;place-items:center;cursor:pointer;color:#14214F;flex:none}
+#lib43 nav{overflow:auto;padding:10px 8px;border-inline-end:1px solid #E5E9F3;background:#F7F9FD;display:flex;flex-direction:column;gap:2px}
+#lib43 nav button{display:flex;align-items:center;gap:9px;padding:6px 8px;border:0;border-radius:12px;background:none;font:500 14px 'IBM Plex Sans Arabic';color:#4A5578;cursor:pointer;text-align:start}
+#lib43 nav button img,#lib43 nav button .ni{width:30px;height:30px;flex:none;display:grid;place-items:center}
+#lib43 nav button span{flex:1}
+#lib43 nav button em{font-style:normal;font-size:11px;color:#8790AA}
+#lib43 nav button.on{background:#fff;color:#14214F;font-weight:700;box-shadow:0 0 0 1px #E5E9F3,0 6px 14px -10px #14214F66}
+#lib43 nav button.on em{color:#2F62F5}
+#lib43 nav h6{margin:10px 8px 4px;font:700 11.5px 'IBM Plex Sans Arabic';color:#8790AA}
+#lib43 main{overflow:auto;padding:4px 18px 24px;scroll-behavior:smooth;overscroll-behavior:contain}
+#lib43 section h4{position:sticky;top:0;z-index:1;margin:0 -18px 8px;padding:12px 18px 8px;background:#ffffffee;backdrop-filter:blur(6px);font:700 16px 'IBM Plex Sans Arabic';display:flex;align-items:center;gap:8px}
+#lib43 section h4 em{font-style:normal;font-size:12px;font-weight:500;color:#8790AA}
+#lib43 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-bottom:10px}
+#lib43 .gr button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;border:1px solid transparent;border-radius:16px;background:#F7F9FD;cursor:pointer;font:500 12px 'IBM Plex Sans Arabic';color:#4A5578;transition:transform .12s,background .12s}
+#lib43 .gr button:hover{background:#EAF0FF}
+#lib43 .gr button:active{transform:scale(.94)}
+#lib43 .gr button img{width:66px;height:66px}
+#lib43 .gr button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lib43 .gr button.ok{background:#E3F6EE;border-color:#16A06E}
+#lib43 .emp{padding:50px 10px;text-align:center;color:#4A5578;font-size:15px}
+#lib43 .emp b{display:block;font:700 17px 'IBM Plex Sans Arabic';color:#14214F;margin-bottom:4px}
+@media (max-width:860px){#lib43 .lb{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}#lib43 nav{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-bottom:1px solid #E5E9F3;padding:8px}#lib43 nav h6{display:none}#lib43 nav button{flex:none;flex-direction:column;gap:2px;font-size:12px;padding:6px 10px}#lib43 nav button em{display:none}#lib43 header{flex-wrap:wrap}#lib43 .sr{order:5;flex-basis:100%}#lib43 header .cnt{display:none}}
+@media (prefers-reduced-motion:reduce){#lib43 .lb{animation:none}#lib43 main{scroll-behavior:auto}}

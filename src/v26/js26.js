@@ -1,0 +1,41 @@
+/* ===== v26 Al-Ahsa AI identity + subject identity ===== */
+const SUBJ=[
+ {k:'pe',n:'التربية البدنية',w:['بدني','رياضة'],c:'#D9541A',i:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4.2 3-1.6 5H9.4L7.8 10z"/>',m:'<path d="M0 20 20 0M-5 5 5-5M15 25 25 15"/>',s:20},
+ {k:'math',n:'الرياضيات',w:['رياضيات','math'],c:'#2F5BEA',i:'<path d="M17 4H7l6 8-6 8h10"/>',m:'<path d="M14 9v10M9 14h10"/><path d="M0 .5H28M.5 0V28" opacity=".45"/>',s:28},
+ {k:'sci',n:'العلوم',w:['علوم','science'],c:'#0E9C7E',i:'<path d="M9 3h6M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3M6.8 15h10.4"/>',m:'<path d="M12 0l12 7v14l-12 7L0 21V7zM12 28v14"/>',s:[24,42]},
+ {k:'ar',n:'لغتي',w:['لغتي','عربي','العربية','نحو','أدب'],c:'#B4642F',i:'<path d="M3 6.5c3-1.3 6-1.1 9 1 3-2.1 6-2.3 9-1V19c-3-1.3-6-1.1-9 1-3-2.1-6-2.3-9-1z"/><path d="M12 7.5V20"/>',m:'<path d="M12 4l5 8-5 8-5-8z"/><circle cx="0" cy="0" r="1.6"/><circle cx="24" cy="24" r="1.6"/><circle cx="0" cy="24" r="1.6"/><circle cx="24" cy="0" r="1.6"/>',s:24},
+ {k:'en',n:'اللغة الإنجليزية',w:['انجليز','إنجليز','english'],c:'#6C4CE0',i:'<path d="M3 18 7.5 6 12 18M4.7 14h5.6"/><path d="M20.5 12.5V18"/><circle cx="17.75" cy="15.25" r="2.75"/>',m:'<path d="M0 10h30M0 20h30" opacity=".6"/><circle cx="6" cy="10" r="1.4"/>',s:30},
+ {k:'soc',n:'الدراسات الاجتماعية',w:['اجتماع','social','جغراف','تاريخ','وطني'],c:'#B57A12',i:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/>',m:'<circle cx="30" cy="30" r="9"/><circle cx="30" cy="30" r="17"/><circle cx="30" cy="30" r="25"/>',s:60},
+ {k:'isl',n:'الدراسات الإسلامية',w:['إسلام','اسلام','قرآن','قران','توحيد','فقه','حديث','تجويد','تفسير'],c:'#0B5D47',i:'<rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/>',m:'<rect x="9" y="9" width="14" height="14"/><rect x="9" y="9" width="14" height="14" transform="rotate(45 16 16)"/>',s:32},
+ {k:'dig',n:'المهارات الرقمية',w:['رقمي','حاسب','تقني','برمج','computer'],c:'#0F8FA0',i:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/>',m:'<path d="M0 20h12l6-6h10M28 14V0M20 40V30l6-6h14"/><circle cx="12" cy="20" r="1.8"/><circle cx="26" cy="24" r="1.8"/>',s:40},
+ {k:'art',n:'التربية الفنية',w:['فني','رسم','art'],c:'#C93A76',i:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-1-1.6-1-2.6 1-1.9 2.2-1.9H18a3 3 0 0 0 3-3C21 6.8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',m:'<circle cx="9" cy="9" r="2.2" fill="#fff"/>',s:18},
+ {k:'def',n:'',w:[],c:'#0B5D47',i:'<path d="M12 21c0-5 .4-9 0-12"/><path d="M12 9C9.5 6 6 5.5 3.5 7M12 9c2.5-3 6-3.5 8.5-1.5M12 9c-1.5-3-1-5.5 1-6.5M12 9c-3 0-5.5 1.5-6.5 4M12 9c3 0 5.5 1.5 6.5 4"/>',m:'<path d="M18 32V6M18 14c-4-3-8-3-11-1M18 14c4-3 8-3 11-1M18 21c-4-2-7-2-10 0M18 21c4-2 7-2 10 0"/>',s:36}];
+function subjOf(c){const t=((c&&c.subject)||'').toLowerCase();return SUBJ.find(s=>s.w.some(w=>t.includes(w)))||SUBJ[SUBJ.length-1]}
+const sIc=(c,sz=24)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${subjOf(c).i}</svg>`;
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+/* subject colour; classes of the same subject get close shades */
+ccOf=function(c){if(!c)return SUBJ[SUBJ.length-1].c;const s=subjOf(c),same=S.classes.filter(k=>subjOf(k)===s),j=Math.max(0,same.indexOf(c));
+ const T=[0,.22,-.16,.36,-.28];const t=T[j%T.length];return t>0?mixHex(s.c,'#06231a',t):t<0?mixHex(s.c,'#ffffff',-t):s.c};
+{const st=document.createElement('style');st.textContent=SUBJ.map(s=>{const [w,h]=Array.isArray(s.s)?s.s:[s.s,s.s];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round">${s.m}</g></svg>`;
+ return `[data-subj=${s.k}]{--motif:url("data:image/svg+xml,${encodeURIComponent(svg)}");--ms:${w}px ${h}px}`}).join('\n');document.head.appendChild(st)}
+/* the oasis line: Al-Qara contours, palms, a heritage gate, with a thin network joining the palm crowns */
+const SKY26=(()=>{const P=[[318,120,62],[350,124,84],[392,122,70],[436,126,96],[478,121,66],[520,125,80],[560,123,58]],L=[];let pal='',net='',dots='';
+ for(const [x,b,h] of P){const cx=x+2,cy=b-h;pal+=`<path d="M${x} ${b}Q${x+4} ${b-h/2} ${cx} ${cy}"/>`;
+  for(const [dx,dy] of [[-24,8],[-17,-3],[-8,-11],[8,-11],[17,-3],[24,8]])pal+=`<path d="M${cx} ${cy}q${dx*.45} ${-8+dy*.2} ${dx} ${dy}"/>`;L.push([cx,cy])}
+ L.forEach((p,i)=>{dots+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" class="g"/><circle cx="${p[0]}" cy="${p[1]}" r="1.8" class="d"/>`;if(i)net+=`<path d="M${L[i-1][0]} ${L[i-1][1]}L${p[0]} ${p[1]}"/>`;if(i>1&&i%2==0)net+=`<path d="M${L[i-2][0]} ${L[i-2][1]}L${p[0]} ${p[1]}" opacity=".5"/>`});
+ const qara=[0,9,18].map(o=>`<path d="M${-10+o} 140C40 ${132-o*.2} 62 ${96+o} 104 ${92+o}C132 ${90+o} 140 ${66+o} 176 ${64+o}C214 ${62+o} 222 ${90+o} 250 ${94+o}C280 ${98+o} 296 ${120+o*.3} 318 140"/>`).join('');
+ const gate=`<path d="M206 140v-30h34v30M210 110q13-22 26 0M217 140v-11a6 6 0 0 1 12 0v11M206 110h34M206 104h4v6m6-6h4v6m6-6h4v6m6-6h4v6"/>`;
+ return `<svg class="sky26" viewBox="0 0 600 140" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><g class="ln">${qara}${gate}${pal}</g><g class="nt">${net}</g><g>${dots}</g><path class="hz" d="M0 139.5H600"/></svg>`})();
+function nextTxt(c){const u=(typeof upcoming==='function'&&upcoming(c,1)[0]);if(!u)return 'لا حصص مجدولة';return (u.today?'اليوم':dd2(u.d))+' · الحصة '+(u.p+1)+' · '+tfmt(u.t)}
+/* home: decorate after render */
+{const _ov=openVeil;openVeil=function(){_ov();const v=$('#veil');v.classList.add('v26');
+ const hh=v.querySelector('.home15');if(hh&&!hh.querySelector(':scope>.sky26h'))hh.insertAdjacentHTML('afterbegin',`<div class="sky26h">${SKY26}</div>`);
+ const hero=v.querySelector('.hhero');if(hero){const g=hero.querySelector('[data-vgo]'),c=g&&S.classes.find(k=>k.id===g.dataset.vgo);if(c){hero.dataset.subj=subjOf(c).k;hero.insertAdjacentHTML('afterbegin',`<i class="mot26"></i>${SKY26}<span class="sig26">${sIc(c,34)}</span>`);const hc=hero.querySelector('.hc');if(hc)hc.insertAdjacentHTML('afterbegin',`<span class="sb26">${esc(c.subject||'')}</span>`)}else{hero.dataset.subj='def';hero.insertAdjacentHTML('afterbegin',`<i class="mot26"></i>${SKY26}`)}}
+ v.querySelectorAll('.hr.busy').forEach(b=>{const c=S.classes.find(k=>k.id===b.dataset.per);if(!c)return;b.dataset.subj=subjOf(c).k;const n=b.querySelector('.hn');if(n)n.insertAdjacentHTML('beforeend',`<span class="hsi">${sIc(c,15)}</span>`)});
+ const g=v.querySelector('.hcg');if(g){g.classList.add('arch26');g.innerHTML=S.classes.map(c=>{const s=subjOf(c);return `<button data-vcls="${c.id}" data-subj="${s.k}" style="--cc:${ccOf(c)}"><span class="ar"><i class="mot26"></i><span class="ai">${sIc(c,30)}</span><em>${esc((c.name.split('/')[1]||'').trim())}</em></span><span class="ct"><small>${esc(c.subject||'مادة غير محددة')}</small><b>${esc(c.name)}</b><span class="cm"><span>${ic('people',14)} ${c.students.length}</span><span>${ic('cal',14)} ${perWeek(c)} أسبوعيًا</span></span><span class="cn">${nextTxt(c)}</span></span></button>`}).join('')+`<button class="addc" data-hadd>${ic('plus',22)}<span>فصل جديد</span></button>`}}}
+/* class page hero */
+{const _h=heroHTML;heroHTML=function(c){const s=subjOf(c);return _h(c).replace('<header class="chero"',`<header class="chero" data-subj="${s.k}"`).replace(/<span class="cbadge">([^<]*)<\/span>/,(m,l)=>`<span class="cbadge b26">${sIc(c,30)}<em>${l}</em></span><i class="mot26"></i>${SKY26}`)}}
+{const _rt=renderTop;renderTop=function(){_rt();const t=$('#tray');if(t){t.style.setProperty('--cc',ccOf(cls()));t.dataset.subj=subjOf(cls()).k}}}
+/* demo only: give two sample classes other subjects so the identities show; real classes are untouched */
+function v26mig(){if(!S.v26){S.v26=1;for(const [id,sb] of [['c6a','العلوم'],['c1m','لغتي']]){const c=S.classes.find(k=>k.id===id&&k.sample);if(c)c.subject=sb}saveS()}}

@@ -1,0 +1,25 @@
+/* ===== v26b الرصد ===== */
+.ad26{display:flex;flex-direction:column;gap:12px}
+.adch{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.adch button{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:86px;padding:9px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.adch button b{font-size:14.5px}.adch button small{font-size:12px;color:var(--mut)}.adch button em{font-style:normal;font-size:11.5px;color:var(--g);font-weight:600;margin-top:2px}
+.adch button.un em{color:#9A6206}
+.adch button.on{background:var(--cc,var(--g));border-color:transparent;color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--cc,var(--g)) 55%,#000)}
+.adch button.on small,.adch button.on em{color:#ffffffd0}
+.adh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adh h3{margin:0;font:800 20px 'Alexandria','IBM Plex Sans Arabic',sans-serif;flex:1;min-width:120px}
+.adc{display:flex;gap:8px}.adc span{display:flex;align-items:baseline;gap:5px;padding:5px 12px;border-radius:999px;background:#F2F5F3;font-size:13px}
+.adc b{font:800 16px 'Alexandria',sans-serif}.adc .g b{color:var(--g)}.adc .r b{color:#C2255F}.adc .am b{color:#9A6206}
+.adg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.adr{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 7px;border-radius:16px;background:#F6F8F7;border:1px solid transparent}
+.adr.s-a{background:#FDF0F4;border-color:#F6CADA}.adr.s-l{background:#FDF6E8;border-color:#F3DDAE}
+.adr .nm{all:unset;flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer}
+.adr .nm b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adr .nm:focus-visible{outline:2px solid var(--oasis);border-radius:8px}
+.adr .fc{flex:none;width:36px;height:36px;border-radius:50%;background:var(--av)}
+.adr .seg{flex:none;display:flex;background:#fff;border-radius:12px;padding:3px;box-shadow:inset 0 0 0 1px #E1E7E3}
+.adr .seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mut);padding:7px 10px;border-radius:9px;cursor:pointer;min-height:34px}
+.adr .seg button[data-as=p].on{background:var(--g);color:#fff}.adr .seg button[data-as=a].on{background:#E5397A;color:#fff}.adr .seg button[data-as=l].on{background:#E0A93B;color:#3b2700}
+.frgo{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:11px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--cc,var(--g)) 45%,#fff);background:color-mix(in srgb,var(--cc,var(--g)) 6%,#fff);color:var(--cc,var(--g));font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+@media(max-width:900px){.adg{grid-template-columns:minmax(0,1fr)}}
+/* ===== end v26b ===== */

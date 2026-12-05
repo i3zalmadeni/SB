@@ -1,0 +1,47 @@
+
+/* ===== v36 dynamic home ===== */
+.wvw36{position:fixed;left:0;right:0;bottom:0;height:calc(24vh / var(--k,1));pointer-events:none;z-index:-1;overflow:hidden;opacity:.85}
+.wv36{position:absolute;left:0;bottom:0;width:200%;height:100%}
+.wv36 g{transform-box:view-box;will-change:transform}
+.wv36 .m1{animation:wv36 38s linear infinite}
+.wv36 .m2{animation:wv36r 26s linear infinite}
+.wv36 .m3{animation:wv36 60s linear infinite}
+@keyframes wv36{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
+@keyframes wv36r{from{transform:translateX(-1600px)}to{transform:translateX(0)}}
+/* period strip */
+.home29 .hd29{gap:14px}
+.st36{position:relative;flex:1;max-width:640px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:8px 16px 11px;border-radius:999px;background:#ffffffd9;border:1px solid var(--l-line);box-shadow:var(--l-sh1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;font-size:14px;color:var(--l-ink2);white-space:nowrap}
+.st36 .dy{font-weight:700;color:var(--l-ink)}
+.st36 .pd{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--l-blue-d);background:var(--l-blue-s);padding:3px 11px;border-radius:999px}
+.st36[data-k=gap] .pd{color:#9A6A00;background:var(--l-warn-s)}
+.st36[data-k=end] .pd,.st36[data-k=off] .pd{color:var(--l-ink2);background:#F1F4FA}
+.st36 .tx{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.st36 .rm{font-weight:700;color:var(--l-ink);direction:rtl}
+.st36 .lv{width:8px;height:8px;border-radius:50%;background:var(--l-cy);box-shadow:0 0 0 0 #1FB8E080;animation:pl36 1.8s ease-out infinite}
+.st36 .pb{position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:3px;background:#E9EDF7;overflow:hidden}
+.st36 .pb::after{content:"";position:absolute;inset:0;transform-origin:right;transform:scaleX(var(--p,0));background:var(--l-grad);transition:transform 1s linear}
+@keyframes pl36{0%{box-shadow:0 0 0 0 #1FB8E099}100%{box-shadow:0 0 0 9px #1FB8E000}}
+/* live clock */
+.clk36{display:inline-flex;align-items:baseline;direction:ltr;gap:1px;position:relative}
+.clk36 .cn{font-style:normal;animation:bl36 1s steps(1) infinite;margin:0 1px}
+.clk36 .ss{font:700 .34em/1 'Alexandria',sans-serif;color:var(--l-blue);margin-inline-start:8px;min-width:1.4em;font-variant-numeric:tabular-nums}
+.clk36 .mm.in{display:inline-block;animation:mi36 .6s cubic-bezier(.2,.9,.3,1)}
+.clk36::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:calc(var(--sp,0) * 100%);border-radius:3px;background:var(--l-grad);transition:width 1s linear}
+@keyframes bl36{50%{opacity:.25}}
+@keyframes mi36{from{transform:translateY(-.5em);opacity:0}to{transform:none;opacity:1}}
+/* calm life on the page */
+.home29 .now29{background-size:200% 200%!important;animation:gr36 14s ease-in-out infinite alternate}
+@keyframes gr36{from{background-position:0% 50%}to{background-position:100% 50%}}
+.home29 .now29 .rg .v{transition:stroke-dashoffset 1s linear}
+.home29 .sg29 i.s-now{position:relative;overflow:hidden}
+.home29 .sg29 i.s-now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffffb3,transparent);transform:translateX(-100%);animation:sh36 2.4s ease-in-out infinite}
+@keyframes sh36{to{transform:translateX(100%)}}
+.home29 .cl29{transition:transform .25s var(--ease,ease),box-shadow .25s}
+.home29 .cl29:active{transform:scale(.97)}
+.home29 .t29,.st36{animation-name:up36;animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.9,.3,1);animation-fill-mode:both}
+.home29 .now29{animation:up36 .6s .08s cubic-bezier(.2,.9,.3,1) both,gr36 14s 1s ease-in-out infinite alternate}
+.home29 .cl29:nth-child(2){animation-delay:.05s}.home29 .cl29:nth-child(3){animation-delay:.1s}.home29 .cl29:nth-child(4){animation-delay:.15s}.home29 .cl29:nth-child(5){animation-delay:.2s}
+@keyframes up36{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.st36 .tx{display:none}}
+@media (prefers-reduced-motion:reduce){.wv36 g,.clk36 .cn,.st36 .lv,.home29 .now29,.home29 .sg29 i.s-now::after,.home29 .t29,.st36{animation:none!important}}
+/* ===== end v36 ===== */

@@ -1,0 +1,18 @@
+/* ===== v35 home background image ===== */
+#veil.v29:not([hidden]){background:#fff url("data:image/jpeg;base64,<home-bg.jpg>") left bottom/cover no-repeat!important}
+.home29::after{display:none!important}
+.home29 .t29.wc30{width:min(54%,760px);margin-inline-end:auto;min-height:calc(43vh / var(--k,1) - 86px);background:transparent!important;border:0!important;box-shadow:none!important;padding-inline:8px!important;grid-template-columns:auto minmax(0,1fr)!important;align-content:center;row-gap:14px!important}
+.home29 .wc30 .wd{grid-column:1/-1;flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;justify-content:flex-start;gap:4px 14px!important;min-width:0!important}
+.home29 .wc30 .wd .clk{font-size:44px!important}
+.home29 .wc30 .wd .sg29{flex-basis:100%}
+.home29 .t29:not(.now29):not(.wc30){background:#ffffffeb!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.home29 .hx{background:#ffffffe6!important}
+.home29 .wc30:before{display:none!important}
+.home29 .wc30 .wt h1{font-size:clamp(34px,4vw,48px)!important}
+.home29 .wc30 .wd .sg29{max-width:420px}
+@media (orientation:portrait){
+ #veil.v29:not([hidden]){background:var(--wave34) bottom/100% 200px no-repeat,url("data:image/jpeg;base64,<home-bg.jpg>") left top/auto 52vh no-repeat,#fff!important}
+ .home29 .t29.wc30{width:min(56%,620px);background:radial-gradient(75% 70% at 60% 50%,#ffffffe6 40%,#fff0 100%)!important;min-height:calc(30vh / var(--k,1) - 70px)}
+ .home29 .wc30 .me30{width:64px!important;height:64px!important}
+}
+/* ===== end v35 ===== */
