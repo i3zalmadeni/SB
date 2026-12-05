@@ -83,3 +83,5 @@ TP55.addEventListener('click',e=>{if(e.target===TP55||e.target.closest('[data-tp
 document.addEventListener('click',e=>{if(!TP55.hidden&&e.target.closest('[data-lc-in]'))TP55.hidden=true},true);
 /* ===== v55: classes come only from the teaching assignments: no «new class», no class import ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],label[for=imp],label[for=impC],#imp,#impC');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},true);
+/* ===== v56: class page in the home identity: calm teal waves behind it ===== */
+if(typeof WV36==='string'&&!document.getElementById('wv56'))document.body.insertAdjacentHTML('beforeend','<div id="wv56" aria-hidden="true">'+WV36.replace(/w36a/g,'w56a').replace(/w36b/g,'w56b')+'</div>');
