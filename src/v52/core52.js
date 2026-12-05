@@ -69,6 +69,19 @@ async function pull(){
  saveDirty();LSs('lawh.since',max);return changed}
 async function remoteCount(){const r=await api('/rest/v1/lawh_docs?select=key&limit=1');return (r||[]).length}
 
+/* ---------- teacher photo from the core (core_my_photo): kept as a small data URL so it shows offline ---------- */
+async function fetchPhoto(){
+ const p=await rpc('core_my_photo').catch(()=>null);if(!p||!p.path||!p.bucket)return;
+ const id=p.bucket+'/'+p.path,cur=LS('lawh.photo');if(cur&&cur.id===id)return;
+ const enc=String(p.path).split('/').map(encodeURIComponent).join('/');let url;
+ if(p.public)url=CFG.url+'/storage/v1/object/public/'+p.bucket+'/'+enc;
+ else{const j=await api('/storage/v1/object/sign/'+p.bucket+'/'+enc,{method:'POST',body:JSON.stringify({expiresIn:600})}).catch(()=>null);if(!j||!j.signedURL)return;url=CFG.url+'/storage/v1'+j.signedURL}
+ const r=await fetch(url);if(!r.ok)return;const bm=await createImageBitmap(await r.blob());
+ const s=256,cv=document.createElement('canvas');cv.width=cv.height=s;const k=Math.max(s/bm.width,s/bm.height),w=bm.width*k,h=bm.height*k;
+ cv.getContext('2d').drawImage(bm,(s-w)/2,(s-h)/2,w,h);LSs('lawh.photo',{id,data:cv.toDataURL('image/jpeg',.85)})}
+function applyPhoto(S){const ph=LS('lawh.photo');if(!auth||!ph||!S)return false;S.settings=S.settings||{};const tp=S.settings.teacher=S.settings.teacher||{name:'',spec:'',photo:''};
+ if(tp.photoSrc===ph.id)return false;tp.photo=ph.data;tp.photoSrc=ph.id;return true}
+
 /* ---------- classes from the core (teaching assignments) ---------- */
 async function fetchClasses(){
  const rows=await rpc('lawh_my_classes');const by={},subj=new Set();
@@ -78,7 +91,8 @@ async function fetchClasses(){
  const list=Object.values(by);for(const c of list)c.name=(c.grade?c.grade+'/':'')+c.section+(subj.size>1?' · '+c.subject:'');
  LSs('lawh.classes',{at:Date.now(),list});return list}
 function merge(S){
- const pack=LS('lawh.classes');if(!auth||!pack||!S||!S.classes)return false;
+ const ph=applyPhoto(S);
+ const pack=LS('lawh.classes');if(!auth||!pack||!S||!S.classes)return ph;
  const list=pack.list,ids=new Set(list.map(c=>c.id));let ch=false;
  const keep=S.classes.filter(c=>!(c.sample||(c.core&&!ids.has(c.id))));if(keep.length!==S.classes.length)ch=true;
  for(const n of list){let c=keep.find(x=>x.id===n.id);
@@ -87,12 +101,12 @@ function merge(S){
   const st=n.students.map(s=>({...(old.get(s.id)||{}),id:s.id,name:s.name,...(s.no?{no:s.no}:{})}));
   if(JSON.stringify(st)!==JSON.stringify(c.students)||c.name!==n.name){ch=true;c.students=st;c.name=n.name}
   c.core={section_id:n.section_id,subject_code:n.subject_code,subject:n.subject};if(c.subject!==n.subject){c.subject=n.subject;ch=true}}
- if(!keep.length)return false; // لا إسناد: نترك فصول الجهاز كما هي
+ if(!keep.length)return ph; // لا إسناد: نترك فصول الجهاز كما هي
  S.settings=S.settings||{};const tp=S.settings.teacher=S.settings.teacher||{name:'',spec:'',photo:''};
  if(me&&me.full_name&&!tp.name){tp.name=me.full_name.split(' ').slice(0,2).join(' ');ch=true}
  if(!tp.spec){const sj=[...new Set(list.map(c=>c.subject))].join('، ');if(sj){tp.spec=sj;ch=true}}
  S.classes=keep;if(!S.classes.some(c=>c.id===S.cur?.classId)){S.cur=S.cur||{};S.cur.classId=S.classes[0].id}
- return ch}
+ return ch||ph}
 
 /* ---------- login screen ---------- */
 const CSS=`#lc{position:fixed;inset:0;z-index:99999;background:#f6f7f5;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;color:#111}
@@ -140,14 +154,14 @@ async function afterLogin(){
    if(up){await clearAll();dirty={};saveDirty()}else{for(const k of await allKeys())if(!SKIP.test(k))dirty[k]={t:Date.now(),del:0};saveDirty()}}
   else if(hasRemote){await clearAll()}}
  LSs('lawh.owner',auth.user.id);LSs('lawh.local',null);
- await push();await pull();await fetchClasses().catch(()=>{})}
+ await push();await pull();await fetchClasses().catch(()=>{});await fetchPhoto().catch(()=>{})}
 
 /* ---------- boot: runs inside lawh's start(), after openDB() and before state is read ---------- */
 async function boot(host){H=host;
  if(!auth&&!LS('lawh.local')&&(online()||!LS('lawh.owner'))){if(await loginForm(true))await afterLogin().catch(e=>{lastErr=e.message})}
  else if(auth&&online()){
   const t=new Promise(r=>setTimeout(r,8000));
-  await Promise.race([t,(async()=>{try{await push();await pull();await fetchClasses()}catch(e){lastErr=e.message;status=status==='expired'?status:'err'}})()])}
+  await Promise.race([t,(async()=>{try{await push();await pull();await fetchClasses();await fetchPhoto().catch(()=>{})}catch(e){lastErr=e.message;status=status==='expired'?status:'err'}})()])}
  closeOverlay();hookUI()}
 
 /* ---------- live sync while open ---------- */
@@ -155,7 +169,7 @@ async function boot(host){H=host;
 async function syncNow(manual){
  if(!auth){if(manual)signIn();return}
  if(!online()){if(manual)H.toast('لا يوجد اتصال. ستُرفع التغييرات تلقائيًا عند الاتصال');return}
- await push();let ch=[];try{ch=await pull();if(manual)await fetchClasses()}catch(e){status='err';lastErr=e.message}
+ await push();let ch=[];try{ch=await pull();if(manual){await fetchClasses();await fetchPhoto().catch(()=>{})}}catch(e){status='err';lastErr=e.message}
  let reload=ch.includes('state')||ch.includes('log');
  try{if(manual&&!reload&&merge(H.S())){H.saveS();reload=true}}catch(e){}
  if(reload){if(manual)H.toast('تحدّثت البيانات');setTimeout(()=>location.reload(),manual?700:0)}
@@ -188,7 +202,7 @@ async function signOut(){
  if(ndirty()){if(!online())return H.toast('اتصل بالإنترنت أولًا لرفع تغييراتك قبل الخروج');await push();if(ndirty())return H.toast('تعذّر رفع التغييرات. حاول مرة أخرى')}
  if(!await askChoice('سيُمسح ما على هذا الجهاز من بياناتك، ويبقى محفوظًا في حسابك على النواة.','تسجيل الخروج','إلغاء')){closeOverlay();return}
  try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}
- await clearAll();for(const k of ['lawh.auth','lawh.me','lawh.owner','lawh.dirty','lawh.since','lawh.classes','lawh.lastPush','lawh.local'])LSs(k,null);location.reload()}
+ await clearAll();for(const k of ['lawh.auth','lawh.me','lawh.owner','lawh.dirty','lawh.since','lawh.classes','lawh.lastPush','lawh.local','lawh.photo'])LSs(k,null);location.reload()}
 
 window.LawhCore={boot,merge,mark,push,pull,syncNow,_S:()=>H&&H.S(),_save:()=>H&&H.saveS(),get signedIn(){return !!auth},get me(){return me}};
 })();
