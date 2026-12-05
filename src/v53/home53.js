@@ -17,7 +17,7 @@ I.in53='<path d="M27 8h9a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-9"/><path d="M18 15l9 9
  H.classList.add('l53');$('#veil').classList.add('v53')}}
 /* ===== end v53 ===== */
 /* ===== v54: no top bar (its buttons move to the sidebar), time before the schedule, richer class cards, calm waves ===== */
-I.gear54='<circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/>';
+I.gear54='<path d="M8 14h18M34 14h6M8 24h6M22 24h18M8 34h20M36 34h4"/><circle cx="30" cy="14" r="4"/><circle cx="18" cy="24" r="4"/><circle cx="32" cy="34" r="4"/>';
 I.board54='<rect x="6" y="9" width="36" height="24" rx="4"/><path d="M17 41l7-8 7 8"/>';
 I.arr54='<path d="M30 12L18 24l12 12"/>';
 I.cal54='<rect x="7" y="10" width="34" height="30" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/>';

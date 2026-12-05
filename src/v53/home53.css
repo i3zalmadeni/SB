@@ -160,3 +160,12 @@
 
 /* v55: no «new class» anywhere, no class import */
 [data-hadd],[data-nav=addc],[data-addc],[data-h=addc],.ccard.add,label[for=imp],label[for=impC]{display:none!important}
+
+/* v55: settings without period length and bell times; bigger wordmark with its tagline */
+#drawer .fld:has(#sPer),#drawer .fld:has(#sBells){display:none!important}
+.l54 .hero53 .hbrand{flex-direction:column!important;align-items:flex-start!important;gap:4px!important;top:16px;right:22px}
+.l54 .hero53 .hbrand .lg34 b{font-size:46px;color:#0d2b45;font-family:'Tajawal','Alexandria',sans-serif;font-weight:800}
+.l54 .hero53 .hbrand .lg34 svg{width:50px;height:50px;margin-inline-end:-12px}
+.l54 .hero53 .hbrand .tg34{display:block!important;background:none!important;padding:0!important;font-size:15px!important;font-weight:700;color:#0c6f82!important;letter-spacing:0}
+.l54 .hero53{padding-top:96px}
+@media (orientation:portrait){.l54 .hero53 .hbrand{top:12px;right:16px}.l54 .hero53 .hbrand .lg34 b{font-size:36px}.l54 .hero53 .hbrand .tg34{font-size:13px!important}}
