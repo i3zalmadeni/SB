@@ -41,6 +41,15 @@ function card54(c){const td=today(),u=upcoming(c,1)[0],G=dayGrid(),busy=G.rows.f
  H.querySelectorAll('.cl29').forEach(b=>{const c=S.classes.find(k=>k.id===b.dataset.vcls);if(!c)return;b.classList.add('c54');b.style.setProperty('--cc',ccOf(c));b.innerHTML=card54(c)});
  const old=q('.wvw36');if(old)old.remove();
  if(mn&&typeof WV36==='string')mn.insertAdjacentHTML('beforeend','<div class="wv54" aria-hidden="true">'+WV36+'</div>');
+ if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد، ويمكنك إضافة فصل جديد.':'ادخل بحساب النواة لتظهر فصولك حسب الإسناد، أو أضف فصلًا جديدًا.'}}
  H.classList.add('l54')}}
 /* ===== end v54 ===== */
 
+/* ===== v54: remove the demo classes and student names (classes now come from the core or are added by the teacher) ===== */
+function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample).map(c=>c.id));if(!gone.size)return;
+ S.classes=S.classes.filter(c=>!gone.has(c.id));
+ for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
+ if(S.attDays)for(const id of gone)delete S.attDays[id];
+ if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
+ LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG);
+ if(!S.classes.some(c=>c.id===S.cur.classId))S.cur.classId=S.classes[0]?S.classes[0].id:null;saveS()}

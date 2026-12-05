@@ -3527,10 +3527,10 @@ const get=k=>new Promise(res=>{if(!db)return res(mem[k]);try{const q=db.transact
 const put=(k,v)=>{mem[k]=v;window.LawhCore&&LawhCore.mark(k);if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}};
 
 /* ---------- sample data (until the design is approved) ---------- */
-const NA=["عبدالله الحربي","فيصل العتيبي","خالد الدوسري","سعود الشمري","تركي القحطاني","ماجد الملا","يوسف العفالق","نواف الجبر","راكان النعيم","عمر البوعينين","سلمان الموسى","بدر الحسن","زياد العمير","حمد الصالح","مشعل الخليفة","ريان المبارك","إياد السليم","مازن الراشد"];
-const NB=["أحمد العلي","محمد الناصر","عبدالرحمن الحمد","سلطان العيسى","علي الغانم","حسن البقشي","إبراهيم المطلق","طلال الحسين","هشام الجعفري","وليد الرميح","ناصر العبدالقادر","معاذ الشايب"];
+const NA=[];
+const NB=[];
 const DEF_PENS=()=>({pens:[{c:'#111111',s:2,d:0},{c:'#2246d6',s:2,d:0},{c:'#d23a2b',s:2,d:0},{c:'#0f5a43',s:2,d:0}],hl:{c:'#ffd400',s:2},tx:2,shape:'rect'});
-const SAMPLE=()=>({classes:[{id:'c5a',name:'الخامس/أ',sample:1,time:'07:30',students:NA.map(n=>({id:uid(),name:n}))},{id:'c5b',name:'الخامس/ب',sample:1,time:'09:15',students:NB.map(n=>({id:uid(),name:n}))}],
+const SAMPLE=()=>({classes:[],
 lessons:[
 {id:'l1',unit:'الفصل 6: الكسور',title:'الكسور المتكافئة',pages:'124 – 127',goals:['يتعرّف الكسور المتكافئة باستعمال النماذج','يكتب كسرًا مكافئًا بالضرب أو القسمة','يتحقق من تكافؤ كسرين'],vocab:['الكسور المتكافئة','البسط','المقام'],hw:'تمارين 4 – 12 صفحة 127، وسؤال التفكير الناقد 15'},
 {id:'l2',unit:'الفصل 6: الكسور',title:'تبسيط الكسور',pages:'128 – 131',goals:['يجد القاسم المشترك الأكبر للبسط والمقام','يكتب الكسر في أبسط صورة'],vocab:['أبسط صورة','القاسم المشترك الأكبر'],hw:'تمارين 3 – 10 صفحة 131'},
@@ -7410,9 +7410,18 @@ function card54(c){const td=today(),u=upcoming(c,1)[0],G=dayGrid(),busy=G.rows.f
  H.querySelectorAll('.cl29').forEach(b=>{const c=S.classes.find(k=>k.id===b.dataset.vcls);if(!c)return;b.classList.add('c54');b.style.setProperty('--cc',ccOf(c));b.innerHTML=card54(c)});
  const old=q('.wvw36');if(old)old.remove();
  if(mn&&typeof WV36==='string')mn.insertAdjacentHTML('beforeend','<div class="wv54" aria-hidden="true">'+WV36+'</div>');
+ if(!S.classes.length&&hero){const n=hero.querySelector('.now29');if(n){const ch=n.querySelector('.chip'),h=n.querySelector('h2'),p=n.querySelector('.nx p');if(ch)ch.textContent='مرحبًا بك في لوح';if(h)h.textContent='لا فصول بعد';if(p)p.textContent=window.LawhCore&&LawhCore.signedIn?'لا يوجد لك إسناد تدريس في النواة بعد، ويمكنك إضافة فصل جديد.':'ادخل بحساب النواة لتظهر فصولك حسب الإسناد، أو أضف فصلًا جديدًا.'}}
  H.classList.add('l54')}}
 /* ===== end v54 ===== */
 
+/* ===== v54: remove the demo classes and student names (classes now come from the core or are added by the teacher) ===== */
+function v54clean(){const gone=new Set(S.classes.filter(c=>c.sample).map(c=>c.id));if(!gone.size)return;
+ S.classes=S.classes.filter(c=>!gone.has(c.id));
+ for(const o of [S.att,S.late])if(o)for(const k of Object.keys(o))if(gone.has(k.split(':').pop()))delete o[k];
+ if(S.attDays)for(const id of gone)delete S.attDays[id];
+ if(S.arch)for(const k of Object.keys(S.arch))if([...gone].some(id=>k.includes(id)))delete S.arch[k];
+ LOG=LOG.filter(l=>!gone.has(l.classId));put('log',LOG);
+ if(!S.classes.some(c=>c.id===S.cur.classId))S.cur.classId=S.classes[0]?S.classes[0].id:null;saveS()}
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -7423,7 +7432,7 @@ function card54(c){const td=today(),u=upcoming(c,1)[0],G=dayGrid(),busy=G.rows.f
  saveS();
  LOG=(await get('log'))||[];sess=await get('sess');seedHistory();
  if(!S.v6){S.v6=1;for(const b of S.behaviors.neg)if(RENAME[b.n])b.n=RENAME[b.n];for(const l of LOG)if(RENAME[l.reason])l.reason=RENAME[l.reason];S.behaviors.neg=S.behaviors.neg.filter((b,i,a)=>a.findIndex(x=>x.n===b.n)===i);for(const c of S.classes)if(c.sample&&!c.time)c.time=c.id==='c5b'?'09:15':'07:30';put('log',LOG);saveS()}
- v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();lay26();await openBoard();wakeUI();openVeil();
+ v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();
  if(document.fonts)document.fonts.ready.then(redraw);
 })();
 {const _l=lay26;lay26=function(){if(!S||!S.settings)return;return _l.apply(this,arguments)}}
