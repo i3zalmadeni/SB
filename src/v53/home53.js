@@ -294,3 +294,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [d
 document.addEventListener('click',e=>{if(e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
 {const _s=startPeriod;startPeriod=function(cid){const r=_s.apply(this,arguments),c=S.classes.find(x=>x.id===cid);
  Promise.resolve(r).then(()=>{try{if(c&&c.students.length&&$('#attF').hidden)attFull()}catch(_){}});return r}}
+/* ===== v66: pages opened from «المزيد» show only their content (no second set of class tabs) ===== */
+{const _r=renderCP44;renderCP44=function(){const r=_r.apply(this,arguments);const m=document.querySelector('#mr44');if(m&&!m.dataset.m66){m.dataset.m66=1;
+ m.querySelectorAll('[data-a="old"][data-v="arch"]').forEach(x=>x.remove());
+ const L=m.querySelector('[data-a="old"][data-v="lessons"] b');if(L)L.textContent='الدروس وخطة الوحدة والأرشيف';
+ const T=m.querySelector('[data-a="old"][data-v="seats"] b');if(T)T.textContent='ترتيب المقاعد'}return r}}
+{const _rc=renderClassv;renderClassv=function(){_rc.apply(this,arguments);const sw=$('#classv .sw');if(!sw)return;sw.classList.toggle('old66',!!CP.old);if(!CP.old)return;
+ const ttl={lessons:'الدروس وخطة الوحدة',arch:'أرشيف الدروس',seats:'ترتيب المقاعد',stu:'ترتيب المقاعد'}[ctab]||'';sw.dataset.t66=ctab;
+ const bk=sw.querySelector('.bk44c');if(bk&&!bk.querySelector('h2')&&ttl)bk.insertAdjacentHTML('beforeend',`<h2 class="t66">${ttl}</h2>`)}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-a="old"][data-v="seats"]')){cSeatEdit=true;cSeatPick=null}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('#classv .sw.old66 [data-sid2]');if(!b||cSeatEdit)return;e.stopPropagation();e.preventDefault();const id=b.dataset.sid2;CP.old=false;openCP44(cvId,{keep:1});CP.tab='stu';CP.stu=id;CP.ssec='info';renderCP44()},true);
