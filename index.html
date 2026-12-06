@@ -7876,7 +7876,7 @@ function bookSec72(c){const B=S.books||[],bk=bk72(c),T=toc72(c),ed=P72.edit===c.
  return `<section class="sx72"><h4>${ic('book',18)} كتاب الفصل وفهرسه</h4><p>ارفع كتاب الطالب PDF، ثم استخرج فهرسه، فتختار في تبويب «الدروس» درس كل حصة من وحدات الكتاب.</p>
  <div class="bf72"><label>الكتاب<select data-bk72>${B.length?'':'<option value="">لا يوجد كتاب بعد</option>'}${B.length?'<option value="">بلا كتاب</option>':''}${B.map(b=>`<option value="${b.id}" ${c.bookId===b.id?'selected':''}>${esc(b.name)} (${ar(b.n)} صفحة)</option>`).join('')}</select></label>
  <label class="up72">${ic('plus',16)} رفع كتاب PDF<input type="file" data-bku72 accept="application/pdf,.pdf" hidden></label>
- ${bk?`<label>الصفحة ١ في الكتاب المطبوع هي صفحة رقم … في الملف<input data-bko72 inputmode="numeric" value="${ar((bk.off||0)+1)}"></label>`:''}</div>
+ ${bk?`<label>الصفحة ١ في الكتاب المطبوع هي صفحة رقم … في الملف<input data-bko72 inputmode="numeric" value="${ar((bk.off||0)+1)}">${!bk.offSet&&bk.off?'<small class="ok82">عُرفت من أرقام صفحات الكتاب تلقائيًا</small>':''}</label>`:''}</div>
  ${bk?`<div class="tc72"><div class="th72"><b>الفهرس</b><small>${T.length?`${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} · ${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}`:'لم يُستخرج بعد'}</small>
   <span>${ed?'':`<button class="pr" data-tx72="auto" ${P72.busy?'disabled':''}>${P72.busy?'جارٍ القراءة…':T.length?'أعد الاستخراج من الكتاب':'استخرج الفهرس من الكتاب'}</button><button data-tx72="ed">${T.length?'تعديل':'اكتبه بنفسك'}</button>`}</span></div>
   ${ed?`<div class="ed72${PDFok72(bk)?' two':''}"><div><textarea data-tt72 rows="12" dir="rtl" placeholder="# الوحدة الأولى: الأعداد النسبية&#10;الأعداد النسبية | 12&#10;جمع الأعداد النسبية وطرحها | 16">${esc(P72.draft!=null?P72.draft:tocTxt72(T))}</textarea>
@@ -7889,7 +7889,7 @@ function reSec72(){const c=C44(),s=SCH59.querySelector('.sx72');if(c&&s)s.outerH
 const PDFok72=bk=>!!(bk&&(mem['pdf:'+bk.id]||pdfDocs[bk.id]||bk.n));
 SCH59.addEventListener('change',async e=>{const t=e.target,c=C44();if(!c)return;
  if(t.matches('[data-bk72]')){c.bookId=t.value||'';P72.edit=null;P72.draft=null;sv44();reSec72();const bk=bk72(c);if(bk&&!toc72(c).length){toast('جارٍ قراءة فهرس الكتاب…');auto72(c,bk)}return}
- if(t.matches('[data-bko72]')){const bk=bk72(c);if(!bk)return;bk.off=Math.max(0,(+digits(t.value)||1)-1);try{Object.keys(LT45).forEach(k=>{if(k.startsWith(bk.id+':'))delete LT45[k]})}catch(_){}sv44();return toast('حُفظت مطابقة الصفحات')}
+ if(t.matches('[data-bko72]')){const bk=bk72(c);if(!bk)return;bk.off=Math.max(0,(+digits(t.value)||1)-1);bk.offSet=1;try{Object.keys(LT45).forEach(k=>{if(k.startsWith(bk.id+':'))delete LT45[k]})}catch(_){}sv44();return toast('حُفظت مطابقة الصفحات')}
  if(t.matches('[data-bku72]')&&t.files[0]){const f=t.files[0];toast('جارٍ تجهيز الكتاب…');
   try{const buf=await f.arrayBuffer(),id='k'+uid();put('pdf:'+id,buf);mem['pdf:'+id]=buf;await loadPdf();const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;pdfDocs[id]=doc;
    S.books=S.books||[];const bk={id,name:f.name.replace(/\.pdf$/i,''),n:doc.numPages,off:0};S.books.push(bk);c.bookId=id;sv44();reSec72();toast('أُضيف الكتاب: '+ar(doc.numPages)+' صفحة، وجارٍ قراءة فهرسه…');await auto72(c,bk)}
@@ -7916,7 +7916,14 @@ async function auto72(c,bk,quiet){if(P72.busy)return;P72.busy=1;reSec72();let R=
 
 const nrm72=s=>digits(String(s||'').normalize('NFKC')).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ـ/g,'').replace(/[‎‏‪-‮⁦-⁩]/g,'').replace(/\s+/g,' ').trim();
 const isU72=t=>/^(ال)?(وحدة|فصل|باب)(\s|$)|^(الوحدة|الفصل|الباب)/.test(t);
+/* v82: the printed page number of the book, read from the pages themselves (the lone number at the top or bottom of a page).
+   The difference «file page − printed page» that most pages agree on is the book's offset; a value the teacher typed is kept. */
+async function off82(d){const n=d.numPages,ps=[];const a=Math.min(n,Math.max(6,Math.round(n*.08))),z=Math.max(a,n-3);for(let k=0;k<14;k++){const i=Math.round(a+(z-a)*k/13);if(!ps.includes(i))ps.push(i)}
+ const F={};for(const i of ps){try{const pg=await d.getPage(i),H=pg.view[3]-pg.view[1],tc=await pg.getTextContent(),seen=new Set();
+  for(const it of tc.items){const v=nrm72(it.str);if(!/^\d{1,3}$/.test(v))continue;const y=it.transform[5]-pg.view[1];if(y>H*.1&&y<H*.9)continue;const df=i-(+v);if(df<0||df>60||seen.has(df))continue;seen.add(df);F[df]=(F[df]||0)+1}}catch(e){}}
+ const best=Object.entries(F).sort((x,y)=>y[1]-x[1])[0];return best&&best[1]>=3&&best[1]>=ps.length*.3?+best[0]:null}
 async function readToc72(bk){let d;try{d=await pdfDoc(bk.id)}catch(e){return null}
+ if(!bk.offSet){const o=await off82(d).catch(()=>null);if(o!==null&&o!==(bk.off||0)){bk.off=o;try{Object.keys(LT45).forEach(k=>{if(k.startsWith(bk.id+':'))delete LT45[k]})}catch(_){}}}
  let T=await outline72(d,bk).catch(()=>null);if(T&&T.length)return{T,why:'',page:0};
  return await text72(d,bk).catch(()=>({T:[],why:'err'}))}
 async function outline72(d,bk){const o=await d.getOutline();if(!o||!o.length)return[];
@@ -7925,12 +7932,24 @@ async function outline72(d,bk){const o=await d.getOutline();if(!o||!o.length)ret
   if(kids.length&&kids.every(k=>!(k.items||[]).length)){const u={u:par&&!isU72(t)?par+' · '+t:t,ls:[]};for(const k of kids)u.ls.push({t:nrm72(k.title),p:await pg(k)});T.push(u)}
   else if(kids.length)await walk(kids,t);
   else{if(isU72(t)||!T.length)T.push({u:t,ls:[]});else T[T.length-1].ls.push({t,p:await pg(it)})}}};
- await walk(o,'');return T.filter(u=>u.ls.length&&!/^(الفهرس|المحتويات|المقدمة|مقدمة)$/.test(u.u))}
+ await walk(o,'');
+ /* «١-٢ القوى والأسس» → lesson number apart from its title; pages to the page before the next entry */
+ T.forEach(u=>u.ls.forEach(l=>{const m=l.t.match(/^(\d{1,2})\s?[-–]\s?(\d{1,2})\s+(.+)$/);if(m){l.n=m[1]+'-'+m[2];l.t=m[3]}}));
+ const fl=T.flatMap(u=>u.ls);fl.forEach((l,i)=>{const nx=fl.slice(i+1).find(z=>z.p>l.p);if(l.p)l.e=nx?Math.max(l.p,nx.p-1):l.p});
+ return T.filter(u=>u.ls.length&&!/^(الفهرس|المحتويات|المقدمة|مقدمة)$/.test(u.u))}
 /* one page as lines; parts of a line far apart (two columns, or a title and its page number) are kept apart by «¦» */
-async function lines72(d,i){const pg=await d.getPage(i),tc=await pg.getTextContent(),W2=(pg.view[2]+pg.view[0])/2,items=tc.items.filter(it=>it.str&&it.str.trim());
- const mk=xs=>{const R={};for(const it of xs){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||[]).push(it)}
-  return Object.keys(R).map(Number).sort((a,b)=>b-a).map(y=>{const row=R[y].sort((a,b)=>b.transform[4]-a.transform[4]);let s='',prev=null;
-   for(const it of row){const h=Math.abs(it.transform[3])||10;if(prev!==null){const gap=prev-(it.transform[4]+(it.width||0));s+=gap>h*2.2?' ¦ ':' '}s+=it.str;prev=it.transform[4]}return s})};
+/* some files keep Arabic in drawing order (letters reversed). Words start with «ال» and end with «ة/ى», never the reverse:
+   the page is read the way that scores higher, piece by piece, so the order of the pieces is kept */
+const flip82=x=>arN72(x)<2?x:[...digits(x)].reverse().join('').replace(/\d+(?:[\-.\/]\d+)*/g,m=>[...m].reverse().join(''));
+const sc82=x=>(x.match(/(^|\s)(ال|وال|بال|لل)/g)||[]).length+(x.match(/[ةى](?=[\s:،)]|$)/g)||[]).length-(x.match(/(^|\s)[ةى]/g)||[]).length-(x.match(/(\S)(لا|لاو|لاب)(?=\s|$)/g)||[]).length;
+async function lines72(d,i){const pg=await d.getPage(i),tc=await pg.getTextContent(),W2=(pg.view[2]+pg.view[0])/2;let items=tc.items.filter(it=>it.str&&it.str.trim());
+ {let a=0,b=0;for(const it of items){const t=it.str.normalize('NFKC');if(arN72(t)<2)continue;a+=sc82(t);b+=sc82(flip82(t))}if(b>a)items=items.map(it=>Object.assign({},it,{str:flip82(it.str.normalize('NFKC'))}))}
+ /* rows: items whose baselines are within half a line of each other (a word split into pieces stays on one row);
+    in a row, right to left by each piece's right edge; touching pieces are joined without a space */
+ const mk=xs=>{const rows=[];for(const it of [...xs].sort((a,b)=>b.transform[5]-a.transform[5])){const h=Math.abs(it.transform[3])||10,r=rows.find(r=>Math.abs(r.y-it.transform[5])<=Math.max(r.h,h)*.5);
+   if(r){r.its.push(it);r.h=Math.max(r.h,h)}else rows.push({y:it.transform[5],h,its:[it]})}
+  return rows.map(r=>{const row=r.its.sort((a,b)=>(b.transform[4]+(b.width||0))-(a.transform[4]+(a.width||0)));let s='',prev=null;
+   for(const it of row){const h=Math.abs(it.transform[3])||10;if(prev!==null){const gap=prev-(it.transform[4]+(it.width||0));s+=gap>h*2.2?' ¦ ':gap>h*.15?' ':''}s+=it.str;prev=it.transform[4]}return s})};
  /* two columns: several rows have Arabic text on both halves of the page; read the right column first */
  const cx=it=>it.transform[4]+(it.width||0)/2,R={};for(const it of items){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||{r:0,l:0});if(arN72(it.str)>=3)R[y][cx(it)>W2?'r':'l']++}
  if(Object.values(R).filter(v=>v.r&&v.l).length>=3)return[...mk(items.filter(it=>cx(it)>W2)),...mk(items.filter(it=>cx(it)<=W2))];
@@ -7980,9 +7999,7 @@ async function text72(d,bk){const n=d.numPages,idx=[];for(let i=1;i<=Math.min(n,
  if(!start)start=guess;
  if(!start)return{T:[],why:letters<400?'scan':'notoc',page:0};
  const all=[];for(let i=start;i<=Math.min(n,start+6);i++){const L=P[i]||(await lines72(d,i)).map(nrm72);if(i>start&&!tocLike72(L))break;all.push(...L)}
- const J=all.join(' '),rev=(J.match(/ةدحولا|سردلا|لصفلا|سرهفلا|تايوتحملا/g)||[]).length>(J.match(/الوحدة|الدرس|الفصل|الفهرس|المحتويات/g)||[]).length;
- const fix=s=>rev?s.split('¦').map(x=>[...x].reverse().join('').replace(/\d+(?:[\-.\/]\d+)*/g,m=>[...m].reverse().join(''))).join('¦'):s;
- const out=rows81(all.map(fix),bk,n);return{T:out,why:out.length?'':'notoc',page:start}}
+ const out=rows81(all,bk,n);return{T:out,why:out.length?'':'notoc',page:start}}
 /* a picture of one page of the book, for the editor */
 const PV72={};
 async function pv72(bk,i){const k=bk.id+':'+i;if(PV72[k])return PV72[k];const d=await pdfDoc(bk.id),pg=await d.getPage(Math.max(1,Math.min(d.numPages,i))),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1100/v0.width}),cv=document.createElement('canvas');
@@ -8895,6 +8912,7 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .lz72 .k.n81{width:auto;min-width:24px;padding:0 6px;border-radius:99px;direction:ltr;font-size:11.5px}
 .tl72 li i em{font-style:normal;font-weight:800;color:#0f8a94;direction:ltr;unicode-bidi:isolate}
 .tl72 li i.x81{background:#f4f6f7;color:#5d7380}
+.bf72 .ok82{font-weight:600;color:#2f7a4b;font-size:11.5px}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
