@@ -1,0 +1,10 @@
+/* ===== v78: أمواج السبورة المتحركة (نفس أمواج الرئيسية، بألوان النواة) ===== */
+html.wv78on #ws26::before{display:none}
+.wv78{position:absolute;left:0;right:0;bottom:0;height:min(24%,190px);pointer-events:none;z-index:0;overflow:hidden;opacity:.75}
+.wv78 .wv36{height:100%}
+.wv78 #w78a stop:nth-child(1),.wv78 #w78a stop:nth-child(5){stop-color:#7fd6d3}
+.wv78 #w78a stop:nth-child(2),.wv78 #w78a stop:nth-child(4){stop-color:#0f8a94}
+.wv78 #w78a stop:nth-child(3){stop-color:#f0b34a}
+.wv78 #w78b stop{stop-color:#18a4ab}
+body[data-bgd="1"] .wv78{display:none}
+@media (prefers-reduced-motion:reduce){.wv78 g{animation:none!important}}

@@ -8023,8 +8023,14 @@ PK76.addEventListener('click',e=>{if(e.target===PK76||e.target.closest('[data-pk
  saveS();PK76.hidden=true;const c=S.classes.find(x=>x.id===id);toast(c?`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c.name}`:`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: فراغ`);re76()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!PK76.hidden)PK76.hidden=true});
 /* ===== end v76 ===== */
+/* ===== v78: أمواج السبورة تتحرك كأمواج الرئيسية ===== */
+{const ws=document.getElementById('ws26');
+ if(ws&&typeof WV36==='string'&&!ws.querySelector('.wv78')){
+  const svg=WV36.replace(/w36a/g,'w78a').replace(/w36b/g,'w78b');
+  ws.insertAdjacentHTML('afterbegin','<div class="wv78" aria-hidden="true">'+svg+'</div>');
+  document.documentElement.classList.add('wv78on')}}
 /* v77-begin */
-/* ===== v77: صفحتا «الواجبات» و«التقويم» في صفحة الفصل بهوية لوح (تركواز، كحلي، ذهبي، Tajawal).
+/* ===== v77 (sw v79): صفحتا «الواجبات» و«التقويم» في صفحة الفصل بهوية لوح (تركواز، كحلي، ذهبي، Tajawal).
    بطاقات ملخص ملونة، تصفية بالحالة، بطاقات واجبات وتقويمات في شبكة، وصفحة واجب/تقويم برأس تركوازي وجدول طلاب بنمط جدول الطلاب.
    يُعيد كتابة hwHTML44 / hwOne44 / asHTML44 / asOne44 / gbook44 ويستعمل نفس data-a فتبقى الأحداث والحفظ كما هي. ===== */
 const F77={hw:'all',as:'all',hs:'all'};
@@ -9208,5 +9214,16 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
  .x77 .tb77.gr td:nth-child(3){grid-column:1;text-align:start}
  .x77 .gb77{font-size:13px}
 }
+</style>
+<style id="v78">/* ===== v78: أمواج السبورة المتحركة (نفس أمواج الرئيسية، بألوان النواة) ===== */
+html.wv78on #ws26::before{display:none}
+.wv78{position:absolute;left:0;right:0;bottom:0;height:min(24%,190px);pointer-events:none;z-index:0;overflow:hidden;opacity:.75}
+.wv78 .wv36{height:100%}
+.wv78 #w78a stop:nth-child(1),.wv78 #w78a stop:nth-child(5){stop-color:#7fd6d3}
+.wv78 #w78a stop:nth-child(2),.wv78 #w78a stop:nth-child(4){stop-color:#0f8a94}
+.wv78 #w78a stop:nth-child(3){stop-color:#f0b34a}
+.wv78 #w78b stop{stop-color:#18a4ab}
+body[data-bgd="1"] .wv78{display:none}
+@media (prefers-reduced-motion:reduce){.wv78 g{animation:none!important}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
