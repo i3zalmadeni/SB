@@ -8426,6 +8426,17 @@ C.addEventListener('pointermove',e=>{if(!act||act.k!=='stroke'||act.id!==e.point
 /* منع المكبّر وقائمة التحديد في iPadOS (كانت تُلغي الضربة أحيانًا) */
 for(const n of ['touchstart','touchmove'])C.addEventListener(n,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 /* ===== end v90 ===== */
+/* ===== v93: حذف الدروس المحضرة سابقًا (مرة واحدة، بطلب المعلم 2026-12-06) =====
+   يحذف تحضير الحصص (c.plan و c.pp72) وكل الدروس المحفوظة (S.lessons) وكتابة السبورة عليها (مفاتيح b: و rs50:b:).
+   يبقى الأرشيف (a:) والحضور والواجبات والدرجات والسجل والكتب وفهارسها وسبورة «حصة حرة».
+   العلامة S.wipe93 تتزامن مع السحابة فلا يتكرر الحذف على جهاز آخر. */
+function wipe93(){if(S.wipe93)return;S.wipe93=Date.now();
+ S.lessons=[];for(const c of S.classes){c.plan={};c.pp72={}}
+ if(S.cur)S.cur.lessonId=null;saveS();
+ const board=k=>{const m=/^(?:rs50:)?b:[^:]+:(.+)$/.exec(k);return !!m&&!/^free(\||$)/.test(m[1])};
+ for(const k of Object.keys(mem))if(board(k))delD50(k);
+ try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(board(k))delD50(k)}}catch(_){}}
+/* ===== end v93 ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8436,7 +8447,7 @@ for(const n of ['touchstart','touchmove'])C.addEventListener(n,e=>{if(e.cancelab
  saveS();
  LOG=(await get('log'))||[];sess=await get('sess');seedHistory();
  if(!S.v6){S.v6=1;for(const b of S.behaviors.neg)if(RENAME[b.n])b.n=RENAME[b.n];for(const l of LOG)if(RENAME[l.reason])l.reason=RENAME[l.reason];S.behaviors.neg=S.behaviors.neg.filter((b,i,a)=>a.findIndex(x=>x.n===b.n)===i);for(const c of S.classes)if(c.sample&&!c.time)c.time=c.id==='c5b'?'09:15':'07:30';put('log',LOG);saveS()}
- v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
+ v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();wipe93();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
  if(document.fonts)document.fonts.ready.then(redraw);
 })().catch(e=>{window.sp74done&&sp74done();throw e});
 {const _l=lay26;lay26=function(){if(!S||!S.settings)return;return _l.apply(this,arguments)}}
