@@ -8368,4 +8368,55 @@ html:not(.ph68) #tray .pg68{display:none!important}
 .ph68 #top26 #rs50 .rt50{width:40px}
 .ph68 #top26 #stu31{width:auto!important;padding:0 8px!important;gap:4px}
 </style>
+<style id="v70">/* ===== v70: شاشة «من الحاضر اليوم؟» تتسع للشاشة (آيباد 11 والجوال) وزر البدء ظاهر دائمًا ===== */
+#attF.attF{overflow:hidden}
+#attF .afw{height:100%;height:100dvh;display:flex;flex-direction:column;padding-bottom:0;box-sizing:border-box}
+#attF .afh{flex:none;margin-bottom:12px;align-items:center}
+#attF .room{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-bottom:0;padding:12px 12px 16px;-webkit-overflow-scrolling:touch}
+#attF .rfront{margin-bottom:14px}
+#attF .chalk{height:46px}#attF .tdesk{height:38px}
+#attF .desks{gap:12px 8px}
+#attF .desk{min-width:0}
+#attF .desk .chair{margin:0 0 -12px!important}
+#attF .desk .chair i{width:38px!important;height:38px!important;font-size:14px}
+#attF .desk .top{min-height:58px!important;padding:15px 4px 7px!important;width:100%;box-sizing:border-box}
+#attF .desk .top b{font-size:13.5px!important;line-height:1.25!important;word-break:break-word}
+#attF .desk .mk3{top:-6px;left:-4px}
+#attF .aff{position:relative;z-index:5;flex:none;margin-top:auto!important;left:auto;right:auto;bottom:auto;margin:0 calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-top:12px;background:linear-gradient(0deg,#fbfbfa 75%,#fbfbfa00)}
+/* شاشة قصيرة (آيباد أفقي): ترويسة مضغوطة */
+@media(max-height:900px){
+ #attF .afw{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+ #attF .afh p{display:none}
+ #attF .afh h2{font-size:24px;margin:2px 0 0}
+ #attF .afc span{flex-direction:row;gap:6px;min-width:0;padding:6px 12px;align-items:baseline}
+ #attF .afc b{font-size:20px}
+ #attF .aff .btn,#attF .aff .go{min-height:48px}
+}
+@media(max-height:700px){#attF .rfront{display:none}}
+/* الجوال: ثلاثة أعمدة بأسماء كاملة بدل ستة مضغوطة */
+@media(max-width:600px){
+ #attF .afw{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ #attF .afh{gap:10px;margin-bottom:10px}
+ #attF .afh h2{font-size:24px}
+ #attF .afh p{font-size:13.5px}
+ #attF .afc{width:100%}
+ #attF .afc span{flex:1;flex-direction:row;justify-content:center;gap:6px;align-items:baseline;min-width:0;padding:6px 8px}
+ #attF .afc b{font-size:20px}
+ #attF .room{padding:10px 8px 14px;border-radius:20px}
+ #attF .rfront{gap:8px;margin-bottom:12px}
+ #attF .chalk{height:38px}#attF .chalk span{font-size:19px}#attF .tdesk{width:76px;height:32px;font-size:12px}
+ #attF .desks{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px}
+ #attF .desk.aisle{margin-inline-end:0}
+ #attF .desk.empty{display:none}
+ #attF .aff{margin:0 calc(-1 * max(12px,env(safe-area-inset-left,0px)));padding-left:12px;padding-right:12px}
+ #attF .aff .btn{padding:0 16px}
+ #attF .aff .go{flex:1;justify-content:center;padding:0 16px;max-width:260px}
+}
+/* جدول اليوم: الحصة الحالية بلون مميز (ذهبي الهوية) */
+.l53 .sd37 .pr29.s-now{background:linear-gradient(135deg,#f7c766,#f0b34a)!important;box-shadow:0 0 0 2px #fff,0 12px 24px -12px #0009!important;opacity:1!important;position:relative;z-index:1}
+.l53 .sd37 .pr29.s-now b,.l53 .sd37 .pr29.s-now .tt,.l53 .sd37 .pr29.s-now .nm,.l53 .sd37 .pr29.s-now .nm em,.l53 .sd37 .pr29.s-now .st{color:#17414f!important}
+.l53 .sd37 .pr29.s-now .st{font-weight:800!important}
+.l53 .sd37 .pr29.s-now .lv{background:#17414f!important}
+.l53 .sd37 .pr29.free.s-now{background:linear-gradient(135deg,#f7c766d9,#f0b34ad9)!important}
+</style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
