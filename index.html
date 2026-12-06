@@ -8367,7 +8367,16 @@ const ART86=`<svg class="art86" viewBox="0 0 420 210" role="img" aria-label="س�
  <g class="hd86"><path d="M370 82 l0 -14" stroke="#0c6f82" stroke-width="3" stroke-linecap="round"/><circle cx="370" cy="64" r="5" fill="#f0b34a"/></g>
  <path class="sp86" d="M52 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f0b34a"/>
 </svg>`;
-function art86(){const h=document.querySelector('.hero53');if(!h||h.querySelector('.art86'))return;h.insertAdjacentHTML('afterbegin',ART86)}
+function art86(){const h=document.querySelector('.hero53');if(!h)return;if(!h.querySelector('.art86'))h.insertAdjacentHTML('afterbegin',ART86);wire86(h)}
+/* تفاعل: الرسم يتبع حركة اليد/المؤشر (عمق)، لمس السبورة يعيد الرسم مع شرارات، ولمس طالب يجعله يقفز ويرفع يده */
+function wire86(h){if(h.dataset.w86)return;h.dataset.w86=1;
+ const mv=e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))};
+ h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',()=>{h.style.setProperty('--mx',0);h.style.setProperty('--my',0)});
+ h.addEventListener('click',e=>{const a=e.target.closest('.art86');if(!a)return;const st=e.target.closest('.s1,.s2,.s3');
+  if(st){st.classList.remove('up86');void st.getBoundingClientRect();st.classList.add('up86');burst86(h,e,6);return}
+  const n=document.createElement('div');n.innerHTML=ART86;a.replaceWith(n.firstElementChild);burst86(h,e,12)})}
+function burst86(h,e,k){const r=h.getBoundingClientRect();for(let i=0;i<k;i++){const d=document.createElement('i'),g=Math.PI*2*i/k,l=40+Math.random()*40;d.className='bu86';
+ d.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--dx:${Math.cos(g)*l}px;--dy:${Math.sin(g)*l}px;background:${i%3?'#f0b34a':'#5fd3d9'}`;h.append(d);setTimeout(()=>d.remove(),900)}}
 {const _v=openVeil;openVeil=function(){const r=_v.apply(this,arguments);try{art86()}catch(_){}return r}}
 /* ===== end v87 art ===== */
 (async function start(){
@@ -9387,6 +9396,28 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
 @media (prefers-reduced-motion:reduce){.art86 *{animation:none!important}.art86 .ln86{stroke-dashoffset:0}.art86 .ck86,.art86 .tx86,.art86 .hd86{opacity:1}}
 @media (orientation:portrait){.hero53 .art86{left:50%;top:60px;translate:-50% 0;height:136px;max-width:90%}.l54 .hero53{padding-top:206px!important}}
 .ph68 .hero53 .art86{left:50%;top:60px;translate:-50% 0;height:140px;max-width:92%}.ph68 .l54 .hero53,.ph68 .hero53{padding-top:206px!important}
+
+/* v87: هيدر أكبر قليلًا وداكن، ومتفاعل كله */
+.l54 .hero53{padding:96px 0 22px!important;border:0!important;color:#fff;
+ background:radial-gradient(120% 140% at calc(20% + var(--mx,0)*30%) calc(30% + var(--my,0)*30%),#1b6f86 0,#123a55 45%,#0b2236 100%)!important;box-shadow:0 18px 40px -22px #0b2236!important}
+.l54 .hero53::before,.l54 .hero53::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0;transition:transform .4s ease-out}
+.l54 .hero53::before{width:260px;height:260px;left:-60px;top:-80px;background:#18a4ab66;transform:translate(calc(var(--mx,0)*40px),calc(var(--my,0)*30px));animation:gl86 9s ease-in-out infinite alternate}
+.l54 .hero53::after{width:200px;height:200px;right:30%;bottom:-110px;background:#f0b34a40;transform:translate(calc(var(--mx,0)*-50px),calc(var(--my,0)*-30px));animation:gl86 11s ease-in-out infinite alternate-reverse}
+@keyframes gl86{0%{scale:1}100%{scale:1.25}}
+.l54 .hero53 .hbrand .lg34 b{color:#fff!important}.l54 .hero53 .hbrand .tg34{color:#9fe3e6!important}
+.l54 .hero53 .now29{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -20px #000a!important;transition:transform .3s ease-out}
+.l54 .hero53 .now29:hover{transform:translateY(-2px)}
+.hero53 .art86{max-height:230px;pointer-events:auto;cursor:pointer;transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*10px));transition:transform .25s ease-out;filter:drop-shadow(0 16px 24px #0006)}
+.art86 .fl86{transform:translate(calc(var(--mx,0)*-26px),calc(var(--my,0)*-16px));transition:transform .3s ease-out}
+.art86 .st86{transform:translate(calc(var(--mx,0)*10px),0);transition:transform .3s ease-out}
+.art86 .fl86 circle{opacity:.35}
+.art86 .up86{animation:up86 .9s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes up86{0%{translate:0 0}35%{translate:0 -16px}70%{translate:0 2px}100%{translate:0 0}}
+.hero53 .bu86{position:absolute;z-index:3;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;animation:bu86 .9s ease-out forwards}
+@keyframes bu86{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (orientation:portrait){.l54 .hero53{padding-top:226px!important}}
+.ph68 .l54 .hero53,.ph68 .hero53{padding-top:222px!important}
+@media (prefers-reduced-motion:reduce){.l54 .hero53::before,.l54 .hero53::after{animation:none}}
 </style>
 <style id="v77">/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
 #cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}

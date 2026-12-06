@@ -18,6 +18,15 @@ const ART86=`<svg class="art86" viewBox="0 0 420 210" role="img" aria-label="س�
  <g class="hd86"><path d="M370 82 l0 -14" stroke="#0c6f82" stroke-width="3" stroke-linecap="round"/><circle cx="370" cy="64" r="5" fill="#f0b34a"/></g>
  <path class="sp86" d="M52 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f0b34a"/>
 </svg>`;
-function art86(){const h=document.querySelector('.hero53');if(!h||h.querySelector('.art86'))return;h.insertAdjacentHTML('afterbegin',ART86)}
+function art86(){const h=document.querySelector('.hero53');if(!h)return;if(!h.querySelector('.art86'))h.insertAdjacentHTML('afterbegin',ART86);wire86(h)}
+/* تفاعل: الرسم يتبع حركة اليد/المؤشر (عمق)، لمس السبورة يعيد الرسم مع شرارات، ولمس طالب يجعله يقفز ويرفع يده */
+function wire86(h){if(h.dataset.w86)return;h.dataset.w86=1;
+ const mv=e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))};
+ h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',()=>{h.style.setProperty('--mx',0);h.style.setProperty('--my',0)});
+ h.addEventListener('click',e=>{const a=e.target.closest('.art86');if(!a)return;const st=e.target.closest('.s1,.s2,.s3');
+  if(st){st.classList.remove('up86');void st.getBoundingClientRect();st.classList.add('up86');burst86(h,e,6);return}
+  const n=document.createElement('div');n.innerHTML=ART86;a.replaceWith(n.firstElementChild);burst86(h,e,12)})}
+function burst86(h,e,k){const r=h.getBoundingClientRect();for(let i=0;i<k;i++){const d=document.createElement('i'),g=Math.PI*2*i/k,l=40+Math.random()*40;d.className='bu86';
+ d.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--dx:${Math.cos(g)*l}px;--dy:${Math.sin(g)*l}px;background:${i%3?'#f0b34a':'#5fd3d9'}`;h.append(d);setTimeout(()=>d.remove(),900)}}
 {const _v=openVeil;openVeil=function(){const r=_v.apply(this,arguments);try{art86()}catch(_){}return r}}
 /* ===== end v87 art ===== */
