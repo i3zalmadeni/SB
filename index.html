@@ -7710,9 +7710,9 @@ ph68();addEventListener('resize',ph68);
 /* شريط أدوات السبورة على الجوال: أدوات بحجمها الكامل، والظاهر منها القلم والممحاة والتراجع،
    وزر «المزيد» يُظهر البقية. وإدارة الصف زر مستقل خارج الشريط. */
 {const tr=document.getElementById('tray');
- const more=()=>{const w=tr.querySelector('.g31.w');if(w&&!w.querySelector('[data-mr68]'))w.insertAdjacentHTML('beforeend',`<button class="tb mr68" data-mr68 aria-label="المزيد من الأدوات" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`)};
+ const more=()=>{const w=tr.querySelector('.g31.w');if(w&&!w.querySelector('[data-mr68]'))w.insertAdjacentHTML('beforeend',`<button class="tb pg68" data-pg68 aria-label="الصفحات"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7"/></svg></button><button class="tb mr68" data-mr68 aria-label="المزيد من الأدوات" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`)};
  new MutationObserver(more).observe(tr,{childList:true,subtree:true});more();
- tr.addEventListener('click',e=>{const b=e.target.closest('[data-mr68]');if(b){e.stopPropagation();const on=tr.classList.toggle('x68');b.setAttribute('aria-expanded',on);return}
+ tr.addEventListener('click',e=>{if(e.target.closest('[data-pg68]')){e.stopPropagation();tr.classList.remove('x68');document.querySelector('#pages [data-p="nav"]')?.click();return}const b=e.target.closest('[data-mr68]');if(b){e.stopPropagation();const on=tr.classList.toggle('x68');b.setAttribute('aria-expanded',on);return}
   if(PH68()&&tr.classList.contains('x68')&&e.target.closest('.g31.w .tb'))setTimeout(()=>tr.classList.remove('x68'),0)},true);
  document.body.insertAdjacentHTML('beforeend',`<button id="ct68" class="ui" aria-label="إدارة الصف"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.6.7 2.6 2.2 3 4.6"/></svg><span>إدارة الصف</span></button>`);
  {const c=document.getElementById('ct68');c.addEventListener('click',e=>{e.stopPropagation();pop31('ct',c)})}}
@@ -8345,5 +8345,27 @@ html.ph68 body #tray.x68 .g31.w{flex-wrap:wrap;justify-content:center;width:100%
 .ph68 body.ws26 #ct68{display:flex;position:fixed;z-index:31;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:60px;align-items:center;gap:6px;padding:0 12px;border:0;border-radius:20px;background:linear-gradient(135deg,#f6c15a,#f0b34a);color:#17414f;font:800 13px 'Tajawal',sans-serif;box-shadow:0 14px 30px -14px #8a5a0080}
 .ph68 body.ws26 #ct68 span{white-space:nowrap}
 html:not(.ph68) #tray .mr68{display:none!important}
+/* السبورة على الجوال: الشريط العلوي بحجمه الكامل */
+html.ph68 body #top26#top26{zoom:1!important}
+html.ph68 body #ws26#ws26{top:var(--tbh)!important}
+.ph68 #top26 #pages,.ph68 #top26 #rs50 .ad50,.ph68 #top26 #mr47>span,.ph68 #top26 #clock .chv{display:none!important}
+.ph68 #top26{padding-inline:8px!important;gap:6px!important}
+.ph68 #top26 .t26r{min-width:0;overflow:hidden}
+.ph68 #top26 #homeB,.ph68 #top26 #stu31,.ph68 #top26 #acts .ib,.ph68 #top26 #mr47{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;justify-content:center;border-radius:14px!important;flex:none}
+.ph68 #top26 #clock{height:44px!important;padding:0 10px!important;min-width:0;flex:0 1 auto}
+.ph68 #top26 #rs50{height:44px;flex:none}
+.ph68 #top26 #rs50 .rt50{height:38px!important;min-width:38px;padding:0 8px!important}
+.ph68 #top26 #rs50 .rt50:not(.on) span,.ph68 #top26 #rs50 .rt50 b{font-size:13px}
+html:not(.ph68) #tray .pg68{display:none!important}
+.ph68 #top26 #rs50 .rt50{font-size:0!important;gap:0!important;width:44px;justify-content:center}
+.ph68 #top26 #rs50 .rt50 svg{width:22px;height:22px}
+.ph68 #top26 #clock{flex:none!important}
+.ph68 #top26 #clock .ccl{font-size:16px!important}
+.ph68 #top26 #clock #cRing{display:none!important}
+.ph68 #top26 #clock{padding:0 8px!important;gap:4px!important}
+.ph68 #top26{gap:4px!important;padding-inline:6px!important}
+.ph68 #top26 .t26r,.ph68 #top26 .t26l{gap:4px!important}
+.ph68 #top26 #rs50 .rt50{width:40px}
+.ph68 #top26 #stu31{width:auto!important;padding:0 8px!important;gap:4px}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
