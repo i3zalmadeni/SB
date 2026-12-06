@@ -146,3 +146,17 @@ i.pv84{display:inline;background:#fff3d6;color:#a8730f;border:0;padding:2px 8px;
 .go84 small{font-size:11.5px;color:#fff!important}.go84 svg{stroke:#fff!important;color:#fff}
 .pk72 .pv84>button{width:auto!important;flex:none!important}
 @media (max-width:599px){.pv84{flex-wrap:wrap}.pv84>div{flex-basis:100%}.pk72 .pv84>button{width:100%!important}}
+/* v86: the «درس اليوم» card under the planner is not wanted (the planner and «افتح» cover it) */
+#cp44 .ls67 .gr32{display:none!important}
+/* v86: lesson picker opened from «جدولي» on the home page, like the teacher page */
+#pk84{position:fixed;inset:0;z-index:9000;background:rgba(13,43,69,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+#pk84[hidden]{display:none}
+#pk84 .pk72{width:min(680px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#f4f9fa;border-radius:28px;box-shadow:0 30px 80px -30px #0d2b45;padding:0 16px 18px;border:0}
+#pk84 .pk72>header{margin:0 -16px 4px;padding:18px 20px 16px;background:linear-gradient(135deg,#0f8a94,#0c6f82);color:#fff;border-radius:28px 28px 0 0;position:sticky;top:0;z-index:2}
+#pk84 .pk72>header small{color:#d8f1f2}#pk84 .pk72>header h4{color:#fff}
+#pk84 .x72{background:#ffffff26;color:#fff;border:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+#pk84 .ot72{display:none}
+#pk84 .hint84{margin:2px 2px 0;color:#5d7380;font-size:12.5px}
+@media (max-width:599px){#pk84{align-items:flex-end;padding:0}#pk84 .pk72{width:100%;max-height:90dvh;border-radius:24px 24px 0 0}#pk84 .pk72>header{border-radius:24px 24px 0 0}}
+#pk84 .pr{background:#0f8a94!important;border-color:#0f8a94!important;color:#fff!important}#pk84 .pr svg{stroke:#fff}
+#pk84 .gh{background:none!important;border-color:transparent!important;color:#5d7380!important}

@@ -357,3 +357,25 @@ function fill75(){const P=$('#cp44');if(!P||P.hidden||CP.tab!=='ls')return;P.que
  if(!b){el.innerHTML='<p class="e31">لم تُكتب سبورة في هذه الحصة.</p>';return}el.innerHTML='';b.pages.forEach((pg,i)=>{const bt=document.createElement('button');bt.className='th31';bt.dataset.vw75=i;const tc=thumb(pg);tc.style.background=bgCss31(pg.bgK||b.bg,180/W);bt.append(tc);const s=document.createElement('span');s.textContent=pg.nm||('صفحة '+(i+1));bt.append(s);bt.onclick=()=>viewer31(b,i);el.append(bt)})})}
 {const _rt=rtab44;rtab44=function(){const r=_rt.apply(this,arguments);try{fill75()}catch(_){}return r}}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp44 .ls67 .bd31 .th31');if(!b)return;e.stopPropagation();e.preventDefault();b.onclick&&b.onclick()},true);
+/* v86: tapping a period in «جدولي» on the home page opens the lesson picker in place (styled like the teacher page).
+   Choosing a lesson prepares the period; for a period today it then goes straight into the period */
+const PK84=document.createElement('div');PK84.id='pk84';PK84.hidden=true;document.body.appendChild(PK84);
+function pickHome84(c,k,p){P72.w=0;P72.day=k;P72.slot=c.id+':'+p;P72.u=null;ren84()}
+function ren84(){const D=pd31d(P72.day);D.setHours(12);const td=P72.day===today(),y=PK84.firstElementChild?PK84.firstElementChild.scrollTop:0;
+ PK84.innerHTML=pick72(D).replace('</header>',`</header><p class="hint84">${td?'اختر الدرس فتبدأ الحصة مباشرة.':'اختر الدرس فيُحضَّر لهذه الحصة.'}</p>`);PK84.hidden=false;if(PK84.firstElementChild)PK84.firstElementChild.scrollTop=y}
+function close84(){PK84.hidden=true;PK84.innerHTML='';P72.slot=null}
+function fin84(c,l){const k=P72.day;close84();if(k===today())return startPeriod(c.id,l.id,true);
+ toast('حُضّر «'+l.title+'» لـ'+c.name+' يوم '+DAYS[pd31d(k).getDay()]);try{if(typeof re76==='function')re76()}catch(_){}}
+PK84.addEventListener('click',e=>{if(e.target===PK84)return close84();
+ const t=e.target.closest('[data-p72c],[data-p72u],[data-p72l],[data-p84c],[data-p84b],[data-p72x],[data-p72e],[data-p72go],[data-p72set]');if(!t)return;e.stopPropagation();const d=t.dataset;
+ if('p72c' in d)return close84();
+ const [cid,ps]=(P72.slot||'').split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return close84();
+ if(d.p72u!==undefined){P72.u=P72.u===+d.p72u?-1:+d.p72u;return ren84()}
+ if(d.p72l){const [i,j]=d.p72l.split(':').map(Number),l=lessonOf72(c,i,j);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
+ if(d.p84c){const l=S.lessons.find(x=>x.id===d.p84c);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
+ if(d.p84b){c.bookId=d.p84b;delete c.noBook84;share84(c);sv44();P72.u=null;return ren84()}
+ const l=slotL72(c,P72.day,p);
+ if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();ren84();try{if(typeof re76==='function')re76()}catch(_){}return}
+ if('p72go' in d&&l){close84();return startPeriod(c.id,l.id,true)}
+ if('p72e' in d&&l){close84();return editLesson(l)}
+ if(d.p72set){close84();openCP44(c.id,{tab:'ls'});return sched59()}});

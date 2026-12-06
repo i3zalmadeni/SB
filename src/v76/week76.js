@@ -33,6 +33,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#veil'))return;
 function go76(c,d,p){const x=st76(c,d,p);
  if(x.l&&x.past&&!x.att){openCP44(c.id,{tab:'att'});CP.sub.att='reg';CP.day=x.k===today()?null:x.k;CP.draft=null;return renderCP44()}
  if(x.l&&x.k===today())return startPeriod(c.id,x.l.id,true);
+ if(typeof pickHome84==='function')return pickHome84(c,x.k,p);
  if(typeof P72==='object'){P72.w=0;P72.day=x.k;P72.slot=c.id+':'+p}openCP44(c.id,{tab:'ls'})}
 const PK76=document.createElement('div');PK76.className='pk76';PK76.hidden=true;document.body.append(PK76);
 function pick76(d,p){const cur=at76(d,p),t=bells()[p];
