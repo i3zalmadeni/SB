@@ -6689,7 +6689,7 @@ function renderCP44(){const c=C44(),P=$('#cp44');if(!c)return;const sj=subjOf(c)
  <div class="cpt"><button class="bt44 gh" data-a="${fb?'toboard':'home'}">${ic(fb?'board':'home',18)}<span>${fb?'العودة إلى السبورة':'الرئيسية'}</span></button>
   <div class="sw44"><button class="bt44 gh" data-a="clsw" aria-haspopup="listbox" aria-expanded="false">${ic('list',18)}<span>فصولي</span>${ic('chev',14)}</button><div class="swl44" id="swl44" hidden role="listbox">${S.classes.map(k=>`<button role="option" data-a="cls" data-v="${k.id}" class="${k.id===c.id?'on':''}" aria-selected="${k.id===c.id}"><i style="background:${ccOf(k)}"></i><b>${esc(k.name)}</b><small>${esc(k.subject||'')}${k.subject?' · ':''}${k.students.length} طالبًا</small></button>`).join('')}</div></div>
   <span class="sp"></span><span class="sv44" id="sv44" role="status">${ic('check',15)} محفوظ على الجهاز</span>
-  <div class="sw44"><button class="bt44 gh" data-a="more" aria-haspopup="menu" aria-label="المزيد">${ic('dots',18)}<span>المزيد</span></button><div class="swl44 mr" id="mr44" hidden role="menu"><button data-a="old" data-v="lessons">${ic('cal',18)}<b>الدروس وخطة الوحدة</b></button><button data-a="old" data-v="arch">${ic('archive',18)}<b>أرشيف الدروس</b></button><button data-a="old" data-v="seats">${ic('seat',18)}<b>المقاعد</b></button><button data-a="old" data-v="setup">${ic('gear',18)}<b>إعداد الفصل والجدول والاستيراد من نور</b></button><button data-a="meta">${ic('pencil',18)}<b>بيانات الفصل: المادة والصف والفصل الدراسي</b></button></div></div></div>
+  <div class="sw44"><button class="bt44 gh" data-a="more" aria-haspopup="menu" aria-label="المزيد">${ic('dots',18)}<span>المزيد</span></button><div class="swl44 mr" id="mr44" hidden role="menu"><button data-a="old" data-v="lessons">${ic('cal',18)}<b>الدروس وخطة الوحدة</b></button><button data-a="old" data-v="arch">${ic('archive',18)}<b>أرشيف الدروس</b></button><button data-a="old" data-v="seats">${ic('seat',18)}<b>المقاعد</b></button><button data-sch59o>${ic('cal',18)}<b>جدول حصص الفصل</b></button><button data-a="meta">${ic('pencil',18)}<b>بيانات الفصل: المادة والصف والفصل الدراسي</b></button></div></div></div>
  <header class="cph"><span class="sq" style="background:${ccOf(c)}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sj.i||''}</svg></span>
   <div class="tt44"><h1>${esc(c.name.replace('/',' / '))}</h1><p>${c.subject?`<b>${esc(c.subject)}</b>`:`<button class="ln" data-a="meta">أضف المادة</button>`}<span>${c.students.length} طالبًا</span>${stg?`<span>${esc(stg)}</span>`:''}${term?`<span>${esc(term)}</span>`:`<button class="ln" data-a="meta">حدّد الفصل الدراسي</button>`}${live?'<span class="lv">الحصة جارية الآن</span>':''}</p></div>
   <button class="go44" data-a="${fb?'toboard':'board'}"><span class="i">${ic('board',24)}</span><span><b>${fb?'العودة إلى السبورة':'الدخول إلى السبورة'}</b><small>${fb?'الحصة مستمرة':'الدرس: '+esc(l?l.title:'')}</small></span></button></header>
@@ -6707,7 +6707,7 @@ const empty44=(t,s,btn)=>`<div class="emp44"><b>${t}</b>${s||''}${btn||''}</div>
    ===================================================================== */
 function ovHTML44(c){const k=today(),tk=taken44(c,k),ab=S.att[k+':'+c.id]||[],ex=(S.exc44||{})[k+':'+c.id]||[],lt=(S.late||{})[k+':'+c.id]||[];
  const hwF=(c.hw||[]).filter(h=>['fix','now'].includes(hwGroup44(h))).length,asN=(c.assess||[]).filter(a=>!a.draft&&!a.auto&&['next','now'].includes(asGroup44(c,a))).length,pt=clog44(c).filter(l=>l.day===k&&isPart44(l)).length;
- const tiles=[[ 'people','إجمالي الطلاب',c.students.length,'','stu'],['check','الحضور اليوم',tk?(c.students.length-ab.length):'—',tk?`من ${c.students.length}`:'لم يُسجَّل بعد','att'],['alert','الغياب والتأخر',tk?`${ab.length} · ${lt.length}`:'—',tk?`غائب${ex.length?` (${ex.length} معتذر)`:''} · متأخر`:'','att'],['pencil','واجبات للمتابعة',hwF,'حالية أو تحتاج مراجعة','hw'],['chart','تقويمات قادمة',asN,'اليوم وما بعده','as'],['star','مشاركات اليوم',pt,'مسجلة اليوم','pb']];
+ const tiles=[[ 'people','إجمالي الطلاب',c.students.length,'','stu'],['check','الحضور اليوم',tk?(c.students.length-ab.length):'—',tk?`من ${c.students.length}`:'لم يُسجَّل بعد','att'],['alert','الغياب والتأخر',tk?`${ab.length} · ${lt.length}`:'—',tk?`غائب${ex.length?` (${ex.length} معتذر)`:''} · متأخر`:'','att'],['pencil','واجبات للمتابعة',hwF,'حالية أو تحتاج مراجعة','hw'],['chart','تقويمات قادمة',asN,'اليوم وما بعده','as'],['star','مشاركات اليوم',pt,'مسجلة اليوم','stu']];
  const sum=CP.sum&&CP.sum.cid===c.id?`<div class="sm44" role="status"><div><b>${ic('check',18)} انتهت الحصة وحُفظت: ${esc(CP.sum.lesson)}</b><span>حضر ${CP.sum.present} من ${CP.sum.total}</span><span>${CP.sum.part} مشاركة</span><span>${CP.sum.beh} ملاحظة سلوكية</span><span>${CP.sum.hw?'الواجب: '+esc(CP.sum.hw):'لم يُسند واجب'}</span><span>${CP.sum.pages} صفحات على السبورة</span></div><button class="bt44 gh sm" data-a="sumx" aria-label="إخفاء الملخص">${ic('x',16)}</button></div>`:'';
  const G=dayGrid(),rows=G.rows.filter(r=>r.c),SS={done:['مكتملة','mut'],now:['جارية','ok'],next:['قادمة','info']};
  const per=rows.length?`<ol class="pr44">${rows.map(r=>`<li class="s-${r.st}${r.c.id===c.id?' me44':''}"><span class="n">${ORD36&&ORD36[r.i]?ORD36[r.i]:'الحصة '+(r.i+1)}<small>${tfmt(r.t)}</small></span><span class="d"><b>${esc(r.c.subject||r.c.name)} · ${esc(r.c.name)}</b><small>${esc(r.l?r.l.title:'')}</small></span>${chip44(SS[r.st])}<span class="b"><button class="bt44 sm gh" data-a="plan" data-v="${r.l?r.l.id:''}" aria-label="خطة الدرس">${ic('book',16)}<span>الخطة</span></button>${r.st!=='done'?`<button class="bt44 sm ${r.st==='now'?'pri':''}" data-a="per" data-v="${r.c.id}" data-l="${r.l?r.l.id:''}">${ic('board',16)}<span>السبورة</span></button>`:''}</span></li>`).join('')}</ol>`:empty44(G.off?'لا حصص اليوم':'لا حصص لك اليوم','',G.off?'':'');
@@ -6734,16 +6734,16 @@ function activity44(c){const L=[];const TY={att:'check',hw:'pencil',as:'chart',g
    2. الطلاب
    ===================================================================== */
 function stuHTML44(c){if(CP.stu&&c.students.find(s=>s.id===CP.stu))return fileHTML44(c,CP.stu);
- const q=CP.q.stu||{s:'',o:'num',f:'all'},k=today(),qs=N43?N43(q.s):q.s;
+ const q=CP.q.stu||{s:'',o:'name',f:'all'},k=today(),qs=N43?N43(q.s):q.s;
  let L=c.students.map((s,i)=>({s,i,st:stOf44(c,k,s.id),f:flags44(c,s.id),av:stuAvg44(c,s.id)}));
  if(qs)L=L.filter(x=>(N43?N43(x.s.name):x.s.name).includes(qs));
  if(q.f==='flag')L=L.filter(x=>x.f.length);else if(q.f!=='all')L=L.filter(x=>(x.st||'none')===q.f);
- if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));
+ if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
  const last=a=>{const A=(c.assess||[]).filter(x=>!x.draft&&gOf44(c,x,a.s.id)!==null);const x=A[A.length-1];return x?`${gOf44(c,x,a.s.id)}/${x.max} <small>${esc(x.name)}</small>`:'—'};
  const sel=CP.sel,ns=[...sel].filter(id=>c.students.find(s=>s.id===id)).length;
  const F=[['all','الكل'],['pres','حاضر'],['abs','غائب'],['late','متأخر'],['exc','معتذر'],['flag','يحتاجون متابعة']];
  return `<div class="tb44"><label class="sr44">${ic('search',18)}<input type="search" data-i="stus" value="${esc(q.s)}" placeholder="ابحث باسم الطالب" aria-label="ابحث باسم الطالب"></label>
- <div class="sg44" role="group" aria-label="الترتيب"><button class="${q.o==='num'?'on':''}" data-a="so" data-v="num">بالرقم</button><button class="${q.o==='name'?'on':''}" data-a="so" data-v="name">بالاسم</button></div>
+ <div class="sg44" role="group" aria-label="الترتيب"><button class="${q.o==='name'?'on':''}" data-a="so" data-v="name">بالاسم</button><button class="${q.o==='seat'?'on':''}" data-a="so" data-v="seat">بالمقعد</button></div>
  <div class="fc44">${F.map(([v,n])=>`<button class="${q.f===v?'on':''}" data-a="sf" data-v="${v}">${n}</button>`).join('')}</div>
  <button class="bt44 ${CP.bulk?'pri':''}" data-a="bulk">${ic('check',17)}<span>${CP.bulk?'إنهاء التحديد':'تحديد طلاب'}</span></button></div>
  ${CP.bulk?`<div class="bk44"><b>${ns?`حُدد ${ns}`:'المس الطلاب لتحديدهم'}</b><button class="bt44 sm gh" data-a="selall">تحديد الكل الظاهر</button>${ns?`<span class="sp"></span><button class="bt44 sm" data-a="q" data-v="part">${ic('star',16)}<span>تسجيل مشاركة</span></button><button class="bt44 sm" data-a="q" data-v="note">${ic('chat',16)}<span>إضافة ملاحظة</span></button><button class="bt44 sm" data-a="bulkatt" data-v="pres">حاضر</button><button class="bt44 sm" data-a="bulkatt" data-v="abs">غائب</button><button class="bt44 sm" data-a="bulkatt" data-v="late">متأخر</button><button class="bt44 sm" data-a="bulkatt" data-v="exc">معتذر</button>`:''}</div>`:''}
@@ -6929,8 +6929,8 @@ function onA44(e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.da
  case 'file':CP.tab='stu';CP.stu=v;CP.ssec=b.dataset.w||'info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0;return;
  case 'fileback':CP.stu=null;return rtab44();
  case 'ssec':CP.ssec=v;return rtab44();
- case 'so':(CP.q.stu=CP.q.stu||{s:'',o:'num',f:'all'}).o=v;return rtab44();
- case 'sf':(CP.q.stu=CP.q.stu||{s:'',o:'num',f:'all'}).f=v;return rtab44();
+ case 'so':(CP.q.stu=CP.q.stu||{s:'',o:'name',f:'all'}).o=v;return rtab44();
+ case 'sf':(CP.q.stu=CP.q.stu||{s:'',o:'name',f:'all'}).f=v;return rtab44();
  case 'bulk':CP.bulk=!CP.bulk;CP.sel=new Set();return rtab44();
  case 'pick':CP.sel.has(v)?CP.sel.delete(v):CP.sel.add(v);return rtab44();
  case 'selall':$$('#cp44 .sl44 [data-a="pick"]').forEach(x=>CP.sel.add(x.dataset.v));return rtab44();
@@ -6972,7 +6972,7 @@ function markAttDay44(c,k){S.attDays=S.attDays||{};const ds=S.attDays[c.id]=S.at
 let it44=0;
 $('#cp44').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(!i)return;const c=C44();
  const keep=()=>{const sel=`[data-i="${i}"]`,pos=t.selectionStart;rtab44();const n=$('#cp44 '+sel);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}};
- if(i==='stus'){(CP.q.stu=CP.q.stu||{s:'',o:'num',f:'all'}).s=t.value;clearTimeout(it44);it44=setTimeout(keep,180);return}
+ if(i==='stus'){(CP.q.stu=CP.q.stu||{s:'',o:'name',f:'all'}).s=t.value;clearTimeout(it44);it44=setTimeout(keep,180);return}
  if(i==='atts'){CP.q.att=t.value;clearTimeout(it44);it44=setTimeout(keep,180);return}
  if(i==='pbs'){(CP.q.pb=CP.q.pb||{s:'',r:'all',l:'',o:''}).s=t.value;clearTimeout(it44);it44=setTimeout(keep,180);return}
  if(i==='attn'){CP.draft.n[t.dataset.s]=t.value;if(!CP.draft.dirty){CP.draft.dirty=true;const bar=$('#cp44 .sv44b');if(bar){bar.classList.add('dirty');bar.querySelector('span').textContent='لديك تعديلات لم تُعتمد';bar.querySelector('button').disabled=false}}return}
@@ -7465,11 +7465,11 @@ function attWeek58(c){const D=days58(c),W=week(wk58),lbl=wk58===0?'هذا الأ
  const foot=D.map(x=>{if(!taken44(c,x.k))return `<td class="f58">${x.fut?'':'—'}</td>`;let p=0,a=0;c.students.forEach(s=>{const v=stOf44(c,x.k,s.id);if(v==='pres'||v==='late')p++;else a++});return `<td class="f58"><span class="p">${p}</span><span class="a">${a}</span></td>`}).join('');
  const rate=tot.pres+tot.late+tot.abs+tot.exc?Math.round((tot.pres+tot.late)/(tot.pres+tot.late+tot.abs+tot.exc)*100):null;
  return `<div class="wk58">
- <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}</div>
+ <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}<button class="bt44 sm sb59" data-sch59o>${ic('cal',16)}<span>جدول الفصل</span></button></div>
  <div class="sm58"><span class="n"><b>${per}</b>حصص الأسبوع</span><span class="n"><b>${taken.length}/${D.length}</b>أيام سُجّلت</span><span class="p"><b>${tot.pres+tot.late}</b>حضور</span><span class="a"><b>${tot.abs+tot.exc}</b>غياب</span><span class="l"><b>${tot.late}</b>تأخر</span><span class="r"><b>${rate===null?'—':rate+'%'}</b>نسبة الحضور</span></div></div>
  ${D.length?`<div class="tw58"><table class="tb58"><thead><tr><th>الطالب</th>${D.map(x=>`<th><button class="dh58${x.k===today()?' td':''}" data-w58d="${x.k}" ${x.fut?'disabled':''} title="الكل حاضر في هذا اليوم"><b>${DAYS[x.d.getDay()]}</b><small>${hd(x.d,{day:'numeric',month:'short'})}</small><i>${x.ps.map(p=>'ح'+(p+1)).join('، ')}</i></button></th>`).join('')}<th class="t58 p">حضور</th><th class="t58 a">غياب</th><th class="t58 r">النسبة</th></tr></thead>
  <tbody>${rows}</tbody><tfoot><tr><th>المجموع اليومي</th>${foot}<td class="t58 p">${tot.pres+tot.late}</td><td class="t58 a">${tot.abs+tot.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr></tfoot></table></div>
- <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← متأخر ← معتذر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:'<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع. أضف أيام الحصص من إعداد الفصل.</p>'}</div>`}
+ <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← متأخر ← معتذر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:`<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع.</p><button class="bt44 pri" data-sch59o>${ic('cal',16)} حدّد جدول الفصل</button>`}</div>`}
 attHTML44=function(c){const v=CP.sub.att||'wk';const SB=[['wk','التحضير الأسبوعي'],['reg','تسجيل يوم'],['log','السجل'],['sum','الملخص']];
  return `<nav class="sb44">${SB.map(([k,n])=>`<button class="${v===k?'on':''}" data-a="sub" data-v="${k}">${n}</button>`).join('')}</nav>`+(v==='wk'?attWeek58(c):v==='reg'?attReg44(c):v==='log'?attLog44(c):attSum44(c))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data-w58s],[data-w58d],[data-w58n]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();
@@ -7479,6 +7479,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data
  else if(d.w58d){markDay58(c,d.w58d);c.students.forEach(s=>setSt44(c,d.w58d,s.id,'pres'))}
  else if(d.w58s){const D=days58(c).filter(x=>!x.fut),allP=D.every(x=>!taken44(c,x.k)||['pres','late'].includes(stOf44(c,x.k,d.w58s)));D.forEach(x=>{markDay58(c,x.k);setSt44(c,x.k,d.w58s,allP?'abs':'pres')})}
  CP.draft=null;saveS();const y=$('#cp44').scrollTop,tw=$('#cp44 .tw58'),sx=tw?tw.scrollLeft:0;rtab44();$('#cp44').scrollTop=y;const t2=$('#cp44 .tw58');if(t2)t2.scrollLeft=sx},true);
+/* ===== v59: students hold participation & behaviour (no separate tab), one-page student file, class schedule editor ===== */
+{const i=TABS44.findIndex(t=>t[0]==='pb');if(i>=0)TABS44.splice(i,1)}
+function pbc59(c,sid){const L=clog44(c).filter(l=>l.sid===sid);let p=0,n=0,pp=0;for(const l of L){if(isPart44(l)){p++;pp+=+lv(l)||0}else if(isBeh44(l))n++}return{p,n,pp}}
+const SEC59=[['att','الحضور','check','#1f9d63'],['part','المشاركات','star','#5b6fd6'],['beh','السلوك والملاحظات','chat','#d9534f'],['hw','الواجبات','pencil','#c58a12'],['as','التقويمات','chart','#0c6f82'],['fol','المتابعة','alert','#8a5cc2'],['info','البيانات','people','#17414f']];
+{const _f=fileHTML44;fileHTML44=function(c,sid){const keep=CP.ssec,part=k=>{CP.ssec=k;const h=_f(c,sid),i=h.lastIndexOf('<div class="cd44 fb">');return i<0?'':h.slice(i+21,-6)};
+ const s=c.students.find(x=>x.id===sid),idx=c.students.indexOf(s),all=daysIn44(c),a=attStats44(c,all,sid),pb=pbc59(c,sid),H=(c.hw||[]).filter(h=>hwTargets44(c,h).includes(s)),hd=H.filter(h=>(h.st||{})[sid]==='done').length,av=stuAvg44(c,sid),f=flags44(c,sid);
+ const secs=SEC59.map(([k,n,icn,col])=>`<section class="fx59" style="--fc:${col}"><h3>${ic(icn,18)} ${n}</h3><div class="fb59">${part(k)}</div></section>`).join('');CP.ssec=keep;
+ const ix=c.students.length,prev=c.students[(idx-1+ix)%ix],next=c.students[(idx+1)%ix];
+ return `<div class="fh44 fh59"><button class="bt44 gh" data-a="fileback">${ic('chev',16)}<span>كل الطلاب</span></button><span class="sp"></span><button class="bt44 gh sm" data-a="file" data-v="${prev.id}" aria-label="الطالب السابق">› ${esc(prev.name.split(' ')[0])}</button><button class="bt44 gh sm" data-a="file" data-v="${next.id}" aria-label="الطالب التالي">${esc(next.name.split(' ')[0])} ‹</button></div>
+ <header class="hr59"><span class="fc" style="--av:${avc(sid)}">${faceOf(sid)}</span><div class="ht59"><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''} · رقم ${s.num||idx+1}</small><h2>${esc(s.name)}</h2>${f.length?`<span class="fg59">${f.map(x=>esc(x[1])).join('، ')}</span>`:''}</div>
+  <div class="ac59"><button data-a="q1" data-v="part" data-s="${sid}">${ic('star',18)}<span>مشاركة</span></button><button data-a="q1" data-v="note" data-s="${sid}">${ic('chat',18)}<span>ملاحظة</span></button></div></header>
+ <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span><span class="b"><b>${pb.p}</b>مشاركة${pb.pp?` · ${pts(pb.pp)}`:''}</span><span class="r"><b>${pb.n}</b>ملاحظة سلوكية</span><span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
+ <div class="fg59w">${secs}</div>`}}
+{const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.stu&&c.students.find(s=>s.id===CP.stu))return h;
+ return h.replace(/<span class="rs">/g,'<span class="pb59"></span><span class="rs">')}}
+/* fill the participation / behaviour counters after render, by student id */
+function paint59(){const c=C44&&C44();if(!c)return;document.querySelectorAll('#cp44 .sr44r').forEach(r=>{const b=r.querySelector('.m[data-v]'),x=r.querySelector('.pb59');if(!b||!x)return;const k=pbc59(c,b.dataset.v);x.innerHTML=`<i class="p" title="مشاركات">${ic('star',13)}${k.p}</i><i class="n" title="ملاحظات سلوكية">${ic('chat',13)}${k.n}</i>`})}
+{const _r=rtab44;rtab44=function(){_r();paint59()}}
+{const _r=renderCP44;renderCP44=function(){const r=_r.apply(this,arguments);paint59();return r}}
+/* class schedule editor: days × periods */
+const SCH59=document.createElement('div');SCH59.id='sch59';SCH59.hidden=true;document.body.appendChild(SCH59);
+function sched59(){const c=C44();if(!c)return;c.sched=c.sched||{};const B=bells(),days=[0,1,2,3,4];
+ const n=days.reduce((a,d)=>a+((c.sched[d]||[]).length),0);
+ SCH59.innerHTML=`<div class="sc59" role="dialog" aria-label="جدول حصص الفصل"><header><div><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</small><h3>جدول حصص الفصل</h3></div><b class="n59">${n} حصص أسبوعيًا</b><button class="x59" data-sch59x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <p>المس الخانة لإضافة الحصة أو إزالتها. يعتمد عليه التحضير الأسبوعي والرئيسية.</p>
+ <div class="gw59"><table class="g59"><thead><tr><th></th>${days.map(d=>`<th>${DAYS[d]}</th>`).join('')}</tr></thead><tbody>${B.map((t,p)=>`<tr><th><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>${days.map(d=>{const on=(c.sched[d]||[]).includes(p);return `<td><button class="${on?'on':''}" data-sch59="${d}:${p}" aria-pressed="${on}" aria-label="${DAYS[d]} الحصة ${p+1}">${on?ic('check',18):''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="ft59"><button class="bt44 pri" data-sch59x>تم</button></div></div>`;SCH59.hidden=false}
+SCH59.addEventListener('click',e=>{if(e.target===SCH59||e.target.closest('[data-sch59x]')){SCH59.hidden=true;try{rtab44()}catch(_){}return}
+ const b=e.target.closest('[data-sch59]');if(!b)return;const c=C44(),[d,p]=b.dataset.sch59.split(':').map(Number);const a=c.sched[d]=(c.sched[d]||[]).slice();const i=a.indexOf(p);if(i>=0)a.splice(i,1);else{a.push(p);a.sort((x,y)=>x-y)}saveS();sched59()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sch59o]');if(!b)return;e.stopPropagation();const m=document.querySelector('#mr44');if(m)m.hidden=true;sched59()},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -7822,5 +7852,53 @@ body.cp44on #wv56{display:block}
 .t58{font-weight:800;min-width:56px}.t58.p{color:#1f9d63}.t58.a{color:#d9534f}.t58.r{color:#0c6f82}
 .f58 span{display:inline-block;min-width:22px;padding:0 6px;border-radius:8px;font-size:12.5px;margin:0 1px}.f58 .p{background:#e6f6ee;color:#1f9d63}.f58 .a{background:#fdeceb;color:#d9534f}
 .hn58{margin:0;font-size:12.5px;color:#71859a}
+
+/* ===== v59: student rows, one-page student file, schedule editor ===== */
+#cp44 .sb44 button.on{color:#0c6f82!important;border-color:#0f8a94!important}
+#cp44 .sr44r{border-radius:16px!important;border-color:#e2edf1!important;box-shadow:0 6px 16px -14px rgba(13,59,102,.3)}
+#cp44 .sr44r .m{align-items:center}
+.pb59{display:inline-flex;gap:6px}
+.pb59 i{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px}
+.pb59 .p{background:#eef0fc;color:#5b6fd6}.pb59 .n{background:#fdeceb;color:#d9534f}
+.pb59 svg{width:13px;height:13px}
+.sb59{color:#0c6f82!important;border-color:#bfe3e5!important;background:#e3f6f7!important}
+/* student file */
+.hr59{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#1aa3aa 0%,#0c6f82 55%,#17414f 100%);box-shadow:0 22px 44px -26px #0c6f82;margin-bottom:12px}
+.hr59::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1.5px dashed #ffffff2e;top:-130px;left:12%}
+.hr59>*{position:relative}
+.hr59 .fc{width:88px!important;height:88px!important;border:4px solid #fff;box-shadow:0 12px 26px -12px #0008;flex:none}
+.ht59{flex:1;min-width:0}.ht59 small{color:#ffffffc7;font-size:13px}.ht59 h2{margin:2px 0 4px;font-size:30px;font-weight:800;color:#fff}
+.fg59{display:inline-block;font-size:12.5px;background:#f0b34a33;border:1px solid #f0b34a80;color:#ffe3a8;border-radius:999px;padding:1px 12px}
+.ac59{display:flex;gap:8px}.ac59 button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;padding:10px 12px;border-radius:16px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ac59 button:active{scale:.96}
+.kp59{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kp59 span{--k:#0f8a94;display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:18px;font-size:12px;color:#3d566b;background:linear-gradient(170deg,color-mix(in srgb,var(--k) 12%,#fff),#fff 75%);border:1px solid color-mix(in srgb,var(--k) 25%,#fff);text-align:center}
+.kp59 b{font-size:24px;font-weight:800;color:var(--k)}
+.kp59 .g{--k:#1f9d63}.kp59 .r{--k:#d9534f}.kp59 .o{--k:#b87a0a}.kp59 .b{--k:#5b6fd6}.kp59 .y{--k:#c58a12}.kp59 .t{--k:#0c6f82}
+.fg59w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fx59{position:relative;background:#fff;border:1px solid #e2edf1;border-radius:22px;padding:14px 16px;box-shadow:0 8px 24px -18px rgba(13,59,102,.25);overflow:hidden;min-width:0}
+.fx59::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:var(--fc)}
+.fx59 h3{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:16px;font-weight:800;color:var(--fc)}
+.fb59{max-height:340px;overflow:auto}
+.fb59 .t44{font-size:13px}.fb59 .ms44{display:none}
+.fx59:has(.fa44),.fx59:nth-child(3){grid-column:1/-1}
+@media (orientation:portrait){.kp59{grid-template-columns:repeat(4,minmax(0,1fr))}.fg59w{grid-template-columns:1fr}.hr59{flex-wrap:wrap}}
+/* schedule editor */
+#sch59{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#0d2b4559;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;padding:20px}
+#sch59[hidden]{display:none}
+.sc59{width:min(640px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 80px -30px #0d2b45;color:#0d2b45}
+.sc59 header{display:flex;align-items:center;gap:12px;padding:18px 22px;color:#fff;background:linear-gradient(135deg,#1aa3aa,#0c6f82 60%,#17414f)}
+.sc59 header div{flex:1}.sc59 header small{color:#ffffffc7}.sc59 h3{margin:0;font-size:22px;font-weight:800}
+.n59{background:#ffffff26;border-radius:999px;padding:3px 12px;font-size:13px}
+.x59{width:38px;height:38px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer}
+.sc59>p{margin:12px 22px 4px;font-size:13px;color:#71859a}
+.gw59{padding:8px 16px}
+.g59{width:100%;border-collapse:separate;border-spacing:6px}
+.g59 thead th{font-size:14px;color:#3d566b}
+.g59 tbody th{text-align:start;font-weight:400;white-space:nowrap}.g59 tbody th b{display:block;font-size:13.5px}.g59 tbody th small{color:#71859a;font-size:12px}
+.g59 td button{width:100%;height:44px;border-radius:12px;border:1.5px dashed #cfdde3;background:#f8fbfc;cursor:pointer;color:#fff;display:grid;place-items:center}
+.g59 td button.on{border:0;background:linear-gradient(135deg,#18a4ab,#0c6f82);box-shadow:0 8px 16px -10px #0c6f82}
+.g59 td button:active{scale:.94}
+.ft59{display:flex;justify-content:flex-start;padding:8px 22px 20px}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
