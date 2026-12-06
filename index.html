@@ -7784,7 +7784,7 @@ function setSlot72(c,k,p,id){c.pp72=c.pp72||{};c.plan=c.plan||{};const wd=new Da
 function days72(){return week(P72.w)}
 function slots72(d){const wd=d.getDay(),out=[];for(const c of S.classes){if(c.sample)continue;for(const p of ((c.sched||{})[wd]||[]))out.push({c,p})}return out.sort((a,b)=>a.p-b.p)}
 /* page range of a lesson from the book index: from its page to the page before the next lesson */
-function rng72(T,ui,li){const flat=[];T.forEach((u,i)=>u.ls.forEach((l,j)=>flat.push({i,j,p:+l.p||0})));const k=flat.findIndex(x=>x.i===ui&&x.j===li),a=flat[k]&&flat[k].p;if(!a)return'';
+function rng72(T,ui,li){{const l=T[ui]&&T[ui].ls[li];if(l&&l.p&&l.e)return l.e>l.p?l.p+' – '+l.e:String(l.p)}const flat=[];T.forEach((u,i)=>u.ls.forEach((l,j)=>flat.push({i,j,p:+l.p||0})));const k=flat.findIndex(x=>x.i===ui&&x.j===li),a=flat[k]&&flat[k].p;if(!a)return'';
  const nx=flat.slice(k+1).find(x=>x.p>a);const b=nx?Math.max(a,nx.p-1):a;return b>a?a+' – '+b:String(a)}
 /* the lesson object for an index entry (one per book + unit + title, made the first time it is chosen) */
 function lessonOf72(c,ui,li){const T=toc72(c),u=T[ui],t=u&&u.ls[li];if(!t)return null;const bk=bk72(c),key=bk.id+'|'+u.u+'|'+t.t;
@@ -7822,9 +7822,9 @@ function pick72(D){const [cid,ps]=P72.slot.split(':'),p=+ps,c=S.classes.find(x=>
  let body;
  if(!T.length)body=`<div class="nb72"><b>${bk?'لم يُستخرج فهرس كتاب هذا الفصل بعد':'لم يُرفع كتاب لهذا الفصل'}</b><p>${bk?'افتح «إعدادات الفصل» واستخرج الفهرس من الكتاب، أو اكتبه بنفسك.':'ارفع كتاب الطالب PDF في «إعدادات الفصل»، فتظهر هنا وحداته ودروسه.'}</p><button class="pr" data-p72set="${c.id}">${ic('book',16)} إعدادات الفصل</button></div>`;
  else body=`<div class="st72"><span class="n">٣</span>اختر الوحدة ثم الدرس <small>${esc(bk.name)}</small></div><div class="un72">${T.map((u,i)=>{const op=i===P72.u,nd=u.ls.filter(t=>done72(c,S.lessons.find(x=>x.k72===c.bookId+'|'+u.u+'|'+t.t))).length;
-  return `<div class="u72${op?' op':''}"><button class="uh72" data-p72u="${i}" aria-expanded="${op}"><span class="ub">${ar(i+1)}</span><span><b>${esc(u.u)}</b><small>${cnt72(u.ls.length,'درس واحد','درسان','دروس','درسًا')}${nd?` · قُدّم ${ar(nd)}`:''}</small></span>${ic('chev',16)}</button>
+  return `<div class="u72${op?' op':''}"><button class="uh72" data-p72u="${i}" aria-expanded="${op}"><span class="ub">${ar(i+1)}</span><span><b>${esc(u.u)}</b><small>${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(u.ls.filter(t=>t.n).length||u.ls.length)}${nd?` · قُدّم ${ar(nd)}`:''}</small></span>${ic('chev',16)}</button>
   ${op?`<div class="lz72">${u.ls.map((t,j)=>{const L=S.lessons.find(x=>x.k72===c.bookId+'|'+u.u+'|'+t.t),sel=at&&at[0]===i&&at[1]===j,dn=done72(c,L),isN=!sel&&nx&&nx[0]===i&&nx[1]===j;
-   return `<button class="${sel?'on':''}${dn?' dn':''}" data-p72l="${i}:${j}"><span class="k">${sel?'✓':ar(j+1)}</span><span class="t">${esc(t.t)}</span>${isN?'<i class="nx">التالي</i>':dn?'<i>قُدّم</i>':''}<small>${t.p?'ص '+ar(t.p):''}</small></button>`}).join('')}</div>`:''}</div>`}).join('')}</div>`;
+   return `<button class="${sel?'on':''}${dn?' dn':''}" data-p72l="${i}:${j}"><span class="k${t.n?' n81':''}">${sel?'✓':t.n?esc(t.n):'•'}</span><span class="t">${esc(t.t)}</span>${isN?'<i class="nx">التالي</i>':dn?'<i>قُدّم</i>':''}<small>${t.p?'ص '+esc(pg81(t).replace('-','–')):''}</small></button>`}).join('')}</div>`:''}</div>`}).join('')}</div>`;
  return `<aside class="pk72"><header><div><small>${ordP72(p)} · ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</small><h4>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</h4></div><button class="x72" data-p72c aria-label="إغلاق">${ic('x55',18)}</button></header>
  ${cu}${body}<button class="ot72" data-p72n>${ic('plus',15)} درس من خارج الفهرس</button></aside>`}
 
@@ -7860,21 +7860,28 @@ addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#cp44 .
  if(CP.tab==='ls'&&!$('#cp44').hidden)setTimeout(()=>{try{const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y}catch(_){}},0);return r}}
 
 /* ===== «إعدادات الفصل»: كتاب الفصل وفهرسه ===== */
-const tocTxt72=T=>T.map(u=>'# '+u.u+'\n'+u.ls.map(l=>l.t+(l.p?' | '+l.p:'')).join('\n')).join('\n\n');
-function parseTxt72(s){const T=[];let u=null;for(let ln of String(s||'').split('\n')){ln=ln.trim();if(!ln)continue;
+const pg81=l=>l.p?(l.e&&l.e>l.p?l.p+'-'+l.e:String(l.p)):'';
+const tocTxt72=T=>T.map(u=>'# '+u.u+'\n'+u.ls.map(l=>(l.n?l.n+' | ':'')+l.t+(l.p?' | '+pg81(l):'')).join('\n')).join('\n\n');
+/* a line: «١-٢ | القوى والأسس | ١٧-٢٠», or «التهيئة | ١١», or «القوى والأسس ١٧» */
+function parseTxt72(s){const T=[];let u=null;for(let ln of String(s||'').split('\n')){ln=nrm72(ln);if(!ln)continue;
  if(ln[0]==='#'){u={u:ln.replace(/^#+\s*/,'').trim()||'وحدة',ls:[]};T.push(u);continue}
- const m=digits(ln).match(/^(.*?)\s*[|،,:\-–]?\s*(\d{1,4})\s*$/);const t=(m?m[1]:ln).replace(/[|\s.…·_]+$/,'').trim(),p=m?+m[2]:0;if(!t)continue;
- if(!u){u={u:'الوحدة الأولى',ls:[]};T.push(u)}u.ls.push({t,p})}return T.filter(u=>u.ls.length)}
+ let n='',p=0,e=0,t;const parts=ln.split('|').map(x=>x.trim());
+ if(parts.length>1){if(/^\d{1,2}\s?[-–]\s?\d{1,2}$/.test(parts[0])){n=parts.shift().replace(/\s/g,'').replace('–','-')}
+  const last=parts[parts.length-1].match(/^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);if(last&&parts.length>1){parts.pop();p=+last[1];e=last[2]?+last[2]:0}t=parts.join(' ')}
+ else{const x=tok81(ln);n=x.num;p=x.p;e=x.e;t=x.t}
+ t=(t||'').replace(/[|\s.…·_]+$/,'').trim();if(!t)continue;if(!u){u={u:'الوحدة الأولى',ls:[]};T.push(u)}const o={t,p,e};if(n)o.n=n;u.ls.push(o)}
+ T.forEach(x=>x.ls.forEach((l,i)=>{if(l.p&&!l.e){const nx=x.ls.slice(i+1).find(z=>z.p>l.p)||(T[T.indexOf(x)+1]||{ls:[]}).ls.find(z=>z.p>l.p);l.e=nx?nx.p-1:l.p}}));
+ return T.filter(u=>u.ls.length)}
 function bookSec72(c){const B=S.books||[],bk=bk72(c),T=toc72(c),ed=P72.edit===c.id;
  return `<section class="sx72"><h4>${ic('book',18)} كتاب الفصل وفهرسه</h4><p>ارفع كتاب الطالب PDF، ثم استخرج فهرسه، فتختار في تبويب «الدروس» درس كل حصة من وحدات الكتاب.</p>
  <div class="bf72"><label>الكتاب<select data-bk72>${B.length?'':'<option value="">لا يوجد كتاب بعد</option>'}${B.length?'<option value="">بلا كتاب</option>':''}${B.map(b=>`<option value="${b.id}" ${c.bookId===b.id?'selected':''}>${esc(b.name)} (${ar(b.n)} صفحة)</option>`).join('')}</select></label>
  <label class="up72">${ic('plus',16)} رفع كتاب PDF<input type="file" data-bku72 accept="application/pdf,.pdf" hidden></label>
  ${bk?`<label>الصفحة ١ في الكتاب المطبوع هي صفحة رقم … في الملف<input data-bko72 inputmode="numeric" value="${ar((bk.off||0)+1)}"></label>`:''}</div>
- ${bk?`<div class="tc72"><div class="th72"><b>الفهرس</b><small>${T.length?`${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} · ${cnt72(T.reduce((a,u)=>a+u.ls.length,0),'درس واحد','درسان','دروس','درسًا')}`:'لم يُستخرج بعد'}</small>
+ ${bk?`<div class="tc72"><div class="th72"><b>الفهرس</b><small>${T.length?`${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} · ${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}`:'لم يُستخرج بعد'}</small>
   <span>${ed?'':`<button class="pr" data-tx72="auto" ${P72.busy?'disabled':''}>${P72.busy?'جارٍ القراءة…':T.length?'أعد الاستخراج من الكتاب':'استخرج الفهرس من الكتاب'}</button><button data-tx72="ed">${T.length?'تعديل':'اكتبه بنفسك'}</button>`}</span></div>
   ${ed?`<div class="ed72${PDFok72(bk)?' two':''}"><div><textarea data-tt72 rows="12" dir="rtl" placeholder="# الوحدة الأولى: الأعداد النسبية&#10;الأعداد النسبية | 12&#10;جمع الأعداد النسبية وطرحها | 16">${esc(P72.draft!=null?P72.draft:tocTxt72(T))}</textarea>
   <p class="nt72">سطر يبدأ بـ # = وحدة. كل سطر بعده = درس، ثم | ثم رقم صفحته في الكتاب المطبوع.</p><div class="ac72"><button class="pr" data-tx72="sv">حفظ الفهرس</button><button class="gh" data-tx72="cx">إلغاء</button></div></div>${PDFok72(bk)?pvHTML72(bk):''}</div>`
-  :T.length?`<ol class="tl72">${T.map(u=>`<li><b>${esc(u.u)}</b><span>${u.ls.map(l=>`<i>${esc(l.t)}${l.p?` <small>ص ${ar(l.p)}</small>`:''}</i>`).join('')}</span></li>`).join('')}</ol>`:''}</div>`:''}</section>`}
+  :T.length?`<ol class="tl72">${T.map(u=>`<li><b>${esc(u.u)}</b><span>${u.ls.map(l=>`<i class="${l.n?'':'x81'}">${l.n?`<em>${esc(l.n)}</em> `:''}${esc(l.t)}${l.p?` <small>ص ${esc(pg81(l).replace('-','–'))}</small>`:''}</i>`).join('')}</span></li>`).join('')}</ol>`:''}</div>`:''}</section>`}
 {const _s=sched59;sched59=function(){_s();const c=C44(),box=SCH59.querySelector('.sc59');if(!c||!box)return;const old=box.querySelector('.sx72');if(old)old.remove();
  const last=box.querySelector('.sx64:last-of-type')||box.querySelector('header');last.insertAdjacentHTML('afterend',bookSec72(c))}}
 function reSec72(){const c=C44(),s=SCH59.querySelector('.sx72');if(c&&s)s.outerHTML=bookSec72(c);fillPv72()}
@@ -7903,7 +7910,7 @@ async function auto72(c,bk,quiet){if(P72.busy)return;P72.busy=1;reSec72();let R=
  try{R=await readToc72(bk)}catch(e){R={T:[],why:'err'}}P72.busy=0;
  if(R===null){reSec72();return toast('ملف الكتاب غير موجود على هذا الجهاز. ارفعه مرة أخرى، أو اكتب الفهرس بنفسك')}
  const T=R.T||[];bk.tocP=R.page||bk.tocP||0;bk.tocWhy=T.length?'':R.why;
- if(T.length){bk.toc=T;bk.tocAt=Date.now();sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${cnt72(T.reduce((a,u)=>a+u.ls.length,0),'درس واحد','درسان','دروس','درسًا')}. راجعه وعدّله إن لزم`);return}
+ if(T.length){bk.toc=T;bk.tocAt=Date.now();sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}. راجعه وعدّله إن لزم`);return}
  sv44();P72.edit=c.id;P72.draft=tocTxt72(toc72(c));P72.pv=bk.tocP||Math.min(bk.n||1,4);reSec72();
  toast(R.why==='scan'?'الكتاب صور ممسوحة لا نص فيها، فلا يمكن قراءة فهرسه تلقائيًا. انسخه من صورة صفحة الفهرس بجانب المربع':'لم أجد صفحة الفهرس في نص الكتاب. اختر صفحة الفهرس بجانب المربع وانسخ منها')}
 
@@ -7930,6 +7937,42 @@ async function lines72(d,i){const pg=await d.getPage(i),tc=await pg.getTextConte
  return mk(items)}
 const arN72=s=>(String(s).match(/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length;
 const tocLike72=L=>{const nums=L.filter(x=>/\d{1,3}\s*(¦\s*)?$|^\s*\d{1,3}\s*¦/.test(x)).length;return nums>=6&&nums>=L.length*.35};
+/* v81: the index as books print it: a chapter (or unit) heading, then its entries. A numbered entry is a lesson (number, title,
+   pages); التهيئة، استكشاف and the tests stay as entries without a number. A title that wraps onto the next row is joined.
+   Each entry runs from its page to the page before the next entry, or to the end of a printed range such as ٤٦ - ٤٧. */
+function tok81(s){let txt=' '+s.replace(/[.…·_]{2,}/g,' ').replace(/\s+/g,' ').trim()+' ',p=0,e=0,num='';const cut=m=>{txt=txt.slice(0,m.index)+' '+txt.slice(m.index+m[0].length)};let m;
+ if((m=txt.match(/\s(\d{1,3})\s+[-–]\s+(\d{1,3})(?=\s)/))){const a=+m[1],b=+m[2];cut(m);p=Math.min(a,b);e=Math.max(a,b)}
+ if((m=txt.match(/\s(\d{1,2})\s?[-–]\s?(\d{1,2})(?=\s)/))&&!(p===0&&(+m[1]>20||+m[2]>20))){num=m[1]+'-'+m[2];cut(m)}
+ if(!p&&(m=txt.match(/\s(\d{1,3})\s?[-–]\s?(\d{1,3})(?=\s)/))){const a=+m[1],b=+m[2];cut(m);p=Math.min(a,b);e=Math.max(a,b)}
+ if(!p&&(m=txt.match(/\s(\d{1,3})\s*$/)||txt.match(/^\s*(\d{1,3})\s/))){p=+m[1];cut(m)}
+ /* a «range» of two small numbers next to a real page number was the lesson number */
+ if(p&&e&&p<=20&&e<=20&&!num&&(m=txt.match(/\s(\d{1,3})\s*$/)||txt.match(/^\s*(\d{1,3})\s/))){num=p+'-'+e;p=+m[1];e=0;cut(m)}
+ return{t:txt.replace(/\s+/g,' ').replace(/^[\s\-–:|،]+|[\s\-–:|،]+$/g,'').trim(),p,e,num}}
+const UH81=/^(?:ال)?(فصل|وحدة|باب)(?:\s+(\d{1,2}|الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر))?(?:\s*[:\-–]\s*|\s+|$)(.*)$/;
+function rows81(rows,bk,n){const T=[];let u=null,pendL=null;
+ const unit=(lbl,num,word,title)=>{u={lbl:lbl==='وحدة'?'الوحدة':lbl==='باب'?'الباب':'الفصل',num:num||0,word:word||'',title:title||'',ls:[]};T.push(u)};
+ const push=(t,num,p,e)=>{if(!t||t.length>110||p>n+40)return;if(!u)unit('فصل',0,'',bk.name);u.ls.push(num?{n:num,t,p,e:e||0}:{t,p,e:e||0})};
+ for(const row of rows){const raw=row.replace(/¦/g,' ').replace(/[.…·_]{2,}/g,' ').replace(/\s+/g,' ').trim();if(!raw)continue;
+  if(/^(الفهرس|فهرس المحتويات|المحتويات|الموضوع|الموضوعات|الصفحة|رقم الصفحة|الموضوع الصفحة|الصفحة الموضوع)$/.test(raw))continue;
+  /* heading: «الفصل»، «الفصل ١ الجبر والدوال»، or the title on the next row (with the chapter number beside it) */
+  const hm=raw.match(UH81);
+  if(hm&&!/\d{1,2}\s?[-–]\s?\d{1,2}/.test(raw)){if(pendL){push(pendL.t,pendL.n,0,0);pendL=null}
+   let num=/^\d+$/.test(hm[2]||'')?+hm[2]:0,word=num?'':(hm[2]||''),title=hm[3].trim();const k=title.match(/^(\d{1,2})\s+(.+)$|^(.+?)\s+(\d{1,2})$/);if(k){num=num||+(k[1]||k[4]);title=k[2]||k[3]}
+   unit(hm[1],num,word,title);continue}
+  if(u&&!u.title&&!u.ls.length&&!pendL){const k=raw.match(/^(\d{1,2})$|^(\d{1,2})\s+(\D.*)$|^(\D.*?)\s+(\d{1,2})$|^(\D+)$/);
+   if(k){if(k[1]){u.num=u.num||+k[1];continue}u.num=u.num||+(k[2]||k[5]||0);u.title=(k[3]||k[4]||k[6]).trim();continue}}
+  const x=tok81(row.replace(/¦/g,' '));
+  if(x.num&&!x.p){if(pendL)push(pendL.t,pendL.n,0,0);pendL={n:x.num,t:x.t};continue}
+  if(x.p){if(pendL&&!x.num){push((pendL.t+' '+x.t).trim(),pendL.n,x.p,x.e);pendL=null;continue}if(pendL){push(pendL.t,pendL.n,0,0);pendL=null}push(x.t,x.num,x.p,x.e);continue}
+  if(pendL){pendL.t=(pendL.t+' '+x.t).trim();continue}}
+ if(pendL)push(pendL.t,pendL.n,0,0);
+ /* lesson numbers in chapter order: the number a chapter's lessons share comes first (١-٢ = الفصل ١، الدرس ٢) */
+ for(const x of T){const ns=x.ls.filter(l=>l.n).map(l=>l.n.split('-').map(Number));if(!ns.length)continue;
+  let ch=x.num;if(!ch){const fa={},fb={};ns.forEach(([a,b])=>{fa[a]=(fa[a]||0)+1;fb[b]=(fb[b]||0)+1});const ta=Math.max(...Object.values(fa)),tb=Math.max(...Object.values(fb));ch=+(ta>=tb?Object.keys(fa).find(k=>fa[k]===ta):Object.keys(fb).find(k=>fb[k]===tb));x.num=ch}
+  for(const l of x.ls)if(l.n){const [a,b]=l.n.split('-').map(Number);l.n=a===ch?a+'-'+b:b===ch?b+'-'+a:l.n}}
+ /* page ranges */
+ const flat=T.flatMap(x=>x.ls);flat.forEach((l,i)=>{if(!l.p||(l.e&&l.e>=l.p))return;const nx=flat.slice(i+1).find(z=>z.p>l.p);l.e=nx?Math.max(l.p,nx.p-1):l.p});
+ return T.map(x=>({u:(x.lbl+' '+(x.num?x.num:x.word)).trim()+(x.title?': '+x.title:''),ls:x.ls.filter(l=>l.t)})).filter(x=>x.ls.length)}
 async function text72(d,bk){const n=d.numPages,idx=[];for(let i=1;i<=Math.min(n,40);i++)idx.push(i);for(let i=Math.max(41,n-14);i<=n;i++)idx.push(i);
  const P={};let start=0,guess=0,letters=0;
  for(const i of idx){const L=(await lines72(d,i)).map(nrm72);P[i]=L;const s=L.join(' ');letters+=arN72(s);
@@ -7939,17 +7982,7 @@ async function text72(d,bk){const n=d.numPages,idx=[];for(let i=1;i<=Math.min(n,
  const all=[];for(let i=start;i<=Math.min(n,start+6);i++){const L=P[i]||(await lines72(d,i)).map(nrm72);if(i>start&&!tocLike72(L))break;all.push(...L)}
  const J=all.join(' '),rev=(J.match(/ةدحولا|سردلا|لصفلا|سرهفلا|تايوتحملا/g)||[]).length>(J.match(/الوحدة|الدرس|الفصل|الفهرس|المحتويات/g)||[]).length;
  const fix=s=>rev?s.split('¦').map(x=>[...x].reverse().join('').replace(/\d+(?:[\-.\/]\d+)*/g,m=>[...m].reverse().join(''))).join('¦'):s;
- const skip=/^(الفهرس|فهرس المحتويات|المحتويات|الموضوع|الموضوعات|الصفحة|رقم الصفحة|الموضوع الصفحة|الصفحة الموضوع)$/;
- const T=[];const add=(t,p)=>{t=t.replace(/[.…·_]{2,}/g,' ').replace(/[\s\-–:|]+$/,'').replace(/^[\s\-–:|]+/,'').replace(/\s+/g,' ').trim();if(!t||skip.test(t)||t.length>90||p>n+30)return;
-  if(isU72(t)&&!/^\d/.test(t)){T.push({u:t,ls:[]});return}if(!p)return;if(!T.length)T.push({u:bk.name,ls:[]});T[T.length-1].ls.push({t,p})};
- for(let ln of all){ln=fix(ln);if(!ln.trim())continue;let pend='';
-  for(let seg of ln.split('¦')){seg=seg.replace(/[.…·_]{2,}/g,' ').trim();if(!seg)continue;
-   if(/^\d{1,3}$/.test(seg)){if(pend){add(pend,+seg);pend=''}continue}
-   const m=seg.match(/^(.*?\D)\s+(\d{1,3})$/);if(m){add((pend?pend+' ':'')+m[1],+m[2]);pend='';continue}
-   const m2=seg.match(/^(\d{1,3})\s+(\D.*)$/);if(m2&&pend){add(pend,+m2[1]);pend=m2[2];continue}
-   pend=pend?pend+' '+seg:seg}
-  if(pend)add(pend,0)}
- const out=T.filter(u=>u.ls.length);return{T:out,why:out.length?'':'notoc',page:start}}
+ const out=rows81(all.map(fix),bk,n);return{T:out,why:out.length?'':'notoc',page:start}}
 /* a picture of one page of the book, for the editor */
 const PV72={};
 async function pv72(bk,i){const k=bk.id+':'+i;if(PV72[k])return PV72[k];const d=await pdfDoc(bk.id),pg=await d.getPage(Math.max(1,Math.min(d.numPages,i))),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1100/v0.width}),cv=document.createElement('canvas');
@@ -8858,6 +8891,10 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .pv72 .nt72{margin:0}
 .pv72>button{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid #0f8a94;border-radius:12px;padding:8px 14px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
 @media (max-width:760px){.ed72.two{grid-template-columns:1fr}.ed72 textarea{min-height:220px}}
+/* v81: رقم الدرس، والمدخلات غير المرقّمة (التهيئة، الاختبارات) */
+.lz72 .k.n81{width:auto;min-width:24px;padding:0 6px;border-radius:99px;direction:ltr;font-size:11.5px}
+.tl72 li i em{font-style:normal;font-weight:800;color:#0f8a94;direction:ltr;unicode-bidi:isolate}
+.tl72 li i.x81{background:#f4f6f7;color:#5d7380}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
