@@ -1,0 +1,38 @@
+/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
+.ph68 .home29,.ph68 .home29.l37{zoom:1!important}
+.ph68 #veil.v53{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+.ph68 .home29.l37{display:flex!important;flex-direction:column;height:auto!important;min-height:100%!important;overflow:visible!important;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+.ph68 .l37 .sd37{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;padding:14px!important;flex:none}
+.ph68 .l37 .sd37 .pf53{grid-column:1/-1;flex-direction:row!important;align-items:center;text-align:start;gap:12px}
+.ph68 .l37 .sd37 .dt53{grid-column:1/-1}
+.ph68 .l37 .sd37 .day29{grid-column:1/-1;flex:none}
+.ph68 .l37 .sd37 .pl29{flex-direction:row!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+.ph68 .l37 .sd37 .pl29>*{flex:0 0 auto;min-width:118px;scroll-snap-align:start}
+.ph68 .l37 .sd37 .ac54{grid-column:1/-1}
+.ph68 .l37 .mn37{display:contents}
+.ph68 .l37 .sd37{order:-2}
+.ph68 .l37 .mn37 .hero53{order:-1;flex:none;min-height:0!important;padding-top:118px!important;padding-bottom:14px!important}
+.ph68 .l37 .hero53 .now29{min-height:0!important}
+.ph68 .l37 .cg29{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;height:auto!important;flex:none}
+.ph68 .home29 .wv54{display:none}
+.ph68 .l37 .sd37 .pf53{padding:0!important;border:0!important}
+.ph68 .l37 .sd37 .pf53 .av53{width:58px!important;height:58px!important;flex:none}
+.ph68 .l37 .sd37 .pf53 .av53 .ini30{width:58px!important;height:58px!important;font-size:26px!important}
+.ph68 .l37 .sd37 .pf53 .av53 i{display:none}
+.ph68 .l37 .sd37 .pf53{display:grid!important;grid-template-columns:58px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;justify-items:start}
+.ph68 .l37 .sd37 .pf53 .av53{grid-row:1/3}
+.ph68 .l37 .sd37 .pf53 small{grid-column:2;width:auto!important;height:auto!important}
+.ph68 .l37 .sd37 .pf53 h2{grid-column:2;width:auto!important;font-size:19px!important;margin:0!important;text-align:start}
+.ph68 .l37 .sd37 .pf53 .sp53{grid-column:3;grid-row:1/3;align-self:center}
+.ph68 .l37 .sd37 .pf53::before,.ph68 .l37 .sd37 .pf53::after{display:none!important}
+.ph68 .l37 .sd37 .dt53{flex-direction:row!important;justify-content:space-between;align-items:center;padding:10px 14px!important;gap:10px}
+.ph68 .l37 .sd37 .dt53 .ds53{align-items:flex-start!important;text-align:start}
+.ph68 .home29 .cl29 .il54{height:84px!important;min-height:0!important}
+.ph68 .home29 .cl29 .il54 .ic54{transform:scale(.8)}
+.ph68 .home29 .cl29 .ft54{flex-direction:column;align-items:stretch!important;gap:6px}
+.ph68 .home29 .cl29 .ft54 small{position:static!important;text-align:center}
+.ph68 .home29 .cl29 .ft54 .go54{justify-content:center}
+.ph68 .hr59{gap:12px;padding:18px 16px}
+.ph68 .hr59 .fc{width:64px!important;height:64px!important}
+.ph68 .hr59 .ht59{flex:1 1 0;min-width:0}
+.ph68 .hr59 .ht59 h2{font-size:22px!important;line-height:1.35}
