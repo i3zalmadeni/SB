@@ -7451,7 +7451,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[dat
 if(typeof WV36==='string'&&!document.getElementById('wv56'))document.body.insertAdjacentHTML('beforeend','<div id="wv56" aria-hidden="true">'+WV36.replace(/w36a/g,'w56a').replace(/w36b/g,'w56b')+'</div>');
 /* ===== v58: weekly attendance: one row per student, one column per day the teacher meets the class (from the class schedule) ===== */
 let wk58=0;
-const ST58={pres:['✓','حاضر'],abs:['✕','غائب'],late:['◷','متأخر'],exc:['ع','معتذر']},CY58=['pres','abs','late','exc'];
+const ST58={pres:['✓','حاضر'],abs:['✕','غائب'],late:['◷','متأخر'],exc:['س','مستأذن']},CY58=['pres','abs','exc','late'];
 const ORD58=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة'];
 function days58(c){const tdD=pd31d(today());return week(wk58).map(d=>{const ps=((c.sched||{})[d.getDay()]||[]);return{d,k:dk(d),ps,fut:pd31d(dk(d))>tdD}}).filter(x=>x.ps.length||!Object.keys(c.sched||{}).some(k=>(c.sched[k]||[]).length))}
 function markDay58(c,k){S.attDays=S.attDays||{};const ds=S.attDays[c.id]=S.attDays[c.id]||[];if(!ds.includes(k))ds.push(k)}
@@ -7469,7 +7469,7 @@ function attWeek58(c){const D=days58(c),W=week(wk58),lbl=wk58===0?'هذا الأ
  <div class="sm58"><span class="n"><b>${per}</b>حصص الأسبوع</span><span class="n"><b>${taken.length}/${D.length}</b>أيام سُجّلت</span><span class="p"><b>${tot.pres+tot.late}</b>حضور</span><span class="a"><b>${tot.abs+tot.exc}</b>غياب</span><span class="l"><b>${tot.late}</b>تأخر</span><span class="r"><b>${rate===null?'—':rate+'%'}</b>نسبة الحضور</span></div></div>
  ${D.length?`<div class="tw58"><table class="tb58"><thead><tr><th>الطالب</th>${D.map(x=>`<th><button class="dh58${x.k===today()?' td':''}" data-w58d="${x.k}" ${x.fut?'disabled':''} title="الكل حاضر في هذا اليوم"><b>${DAYS[x.d.getDay()]}</b><small>${hd(x.d,{day:'numeric',month:'short'})}</small><i>${x.ps.map(p=>'ح'+(p+1)).join('، ')}</i></button></th>`).join('')}<th class="t58 p">حضور</th><th class="t58 a">غياب</th><th class="t58 r">النسبة</th></tr></thead>
  <tbody>${rows}</tbody><tfoot><tr><th>المجموع اليومي</th>${foot}<td class="t58 p">${tot.pres+tot.late}</td><td class="t58 a">${tot.abs+tot.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr></tfoot></table></div>
- <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← متأخر ← معتذر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:`<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع.</p><button class="bt44 pri" data-sch59o>${ic('cal',16)} حدّد جدول الفصل</button>`}</div>`}
+ <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← مستأذن ← متأخر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:`<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع.</p><button class="bt44 pri" data-sch59o>${ic('cal',16)} حدّد جدول الفصل</button>`}</div>`}
 attHTML44=function(c){const v=CP.sub.att||'wk';const SB=[['wk','التحضير الأسبوعي'],['reg','تسجيل يوم'],['log','السجل'],['sum','الملخص']];
  return `<nav class="sb44">${SB.map(([k,n])=>`<button class="${v===k?'on':''}" data-a="sub" data-v="${k}">${n}</button>`).join('')}</nav>`+(v==='wk'?attWeek58(c):v==='reg'?attReg44(c):v==='log'?attLog44(c):attSum44(c))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data-w58s],[data-w58d],[data-w58n]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();
@@ -7560,7 +7560,7 @@ function stat61(c,sid){const all=daysIn44(c),a=attStats44(c,all,sid),L=clog44(c)
  const part=L.filter(l=>isPos60(l)&&!l.ev).length,pos=L.filter(l=>isPos60(l)&&l.ev).length,neg=L.filter(l=>l.type==='neg').length;
  const H=(c.hw||[]).filter(h=>hwTargets44(c,h).includes(s)),hd=H.filter(h=>(h.st||{})[sid]==='done').length;
  return{ap:a.p,an:a.n,part,pos,neg,hd,hn:H.length,f:flags44(c,sid),st:stOf44(c,today(),sid)}}
-let sv61=localStorage.getItem('lawh.sv61')||'card';
+let sv61=localStorage.getItem('lawh.sv62')||'list';
 const bar61=(x,n)=>`<i class="br61"><i style="width:${n?Math.round(x/n*100):0}%"></i></i>`;
 function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</em><b>${t.ap}<small> من ${t.an}</small></b>${bar61(t.ap,t.an)}</span>
  <span class="p"><em>${ic('star',15)} المشاركة</em><b>${t.part}<small> مرة</small></b></span>
@@ -7569,12 +7569,12 @@ function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</e
  <span class="h"><em>${ic('pencil',15)} الواجبات المسلّمة</em><b>${t.hd}<small> من ${t.hn}</small></b>${bar61(t.hd,t.hn)}</span>`}
 {const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.bulk||(CP.stu&&c.students.find(s=>s.id===CP.stu)))return h;
  const i=h.indexOf('<div class="sl44" role="list">');if(i<0)return h;
- const q=CP.q.stu||{s:'',o:'name',f:'all'},k=today(),qs=N43?N43(q.s):q.s;
+ const q=CP.q.stu||{s:'',o:'name',f:'all'},k=today(),qs=N43?N43(q.s):q.s;q.f='all';
  let L=c.students.map((s,i)=>({s,i,st:stOf44(c,k,s.id),f:flags44(c,s.id)}));
  if(qs)L=L.filter(x=>(N43?N43(x.s.name):x.s.name).includes(qs));
  if(q.f==='flag')L=L.filter(x=>x.f.length);else if(q.f!=='all')L=L.filter(x=>(x.st||'none')===q.f);
  if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
- const head=h.slice(0,i).replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' جدول</button></div><button class="bt44 ');
+ const head=h.slice(0,i).replace(/<div class="fc44">[\s\S]*?<\/div>/,'').replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' جدول</button></div><button class="bt44 ');
  const face=x=>`<span class="fc" style="--av:${avc(x.s.id)}">${faceOf(x.s.id)}</span>`,chip=x=>x.st?chip44(ST44[x.st]):'<span class="ck44 mut">لم يُسجَّل</span>';
  if(sv61==='card')return head+`<div class="cg61" role="list">${L.map(x=>{const t=stat61(c,x.s.id);return `<article role="listitem" class="cd61"><button class="ct61" data-a="file" data-v="${x.s.id}" aria-label="ملف ${esc(x.s.name)}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}${x.f.length?`<span class="fg44" title="${esc(x.f.map(f=>f[1]).join('، '))}">${ic('alert',13)} ${x.f.length}</span>`:''}</button>
   <div class="st61">${rows61(t)}</div>
@@ -7582,8 +7582,26 @@ function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</e
  const n=x=>`<td class="n"><b>${x}</b></td>`,of=(x,y,k)=>`<td class="o ${k}"><b>${x}</b><small> من ${y}</small>${bar61(x,y)}</td>`;
  return head+`<div class="tw61"><table class="tb61"><thead><tr><th>الطالب</th><th>اليوم</th><th class="a">الحضور</th><th class="p">المشاركة</th><th class="g">إيجابية</th><th class="r">سلبية</th><th class="h">الواجبات المسلّمة</th><th></th></tr></thead><tbody>${L.map(x=>{const t=stat61(c,x.s.id);return `<tr><th scope="row"><button class="nm61" data-a="file" data-v="${x.s.id}">${face(x)}<span><b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}${t.f.length?` · <i class="fw61">${ic('alert',12)} ${t.f.length}</i>`:''}</small></span></button></th><td>${chip(x)}</td>${of(t.ap,t.an,'a')}<td class="n p${t.part?'':' z'}"><b>${t.part}</b></td><td class="n g${t.pos?'':' z'}"><b>${t.pos}</b></td><td class="n r${t.neg?'':' z'}"><b>${t.neg}</b></td>${of(t.hd,t.hn,'h')}<td class="ac61"><button class="bt44 sm gh" data-ev60o="${x.s.id}" aria-label="إضافة تقييم لـ ${esc(x.s.name)}">${ic('plus',15)}</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}" aria-label="مشاركة لـ ${esc(x.s.name)}">${ic('star',15)}</button><button class="bt44 sm pri dt61" data-a="file" data-v="${x.s.id}">تفاصيل ${ic('chev',14)}</button></td></tr>`}).join('')}</tbody></table></div>`}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv61],[data-sx61]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();const y=$('#cp44').scrollTop;
- if(b.dataset.sv61){sv61=b.dataset.sv61;localStorage.setItem('lawh.sv61',sv61)}else CP.x61=CP.x61===b.dataset.sx61?null:b.dataset.sx61;
+ if(b.dataset.sv61){sv61=b.dataset.sv61;localStorage.setItem('lawh.sv62',sv61)}else CP.x61=CP.x61===b.dataset.sx61?null:b.dataset.sx61;
  rtab44();$('#cp44').scrollTop=y},true);
+/* ===== v62: students default to the table; attendance = «تسجيل اليوم» (one-column table, all present by default) + weekly register ===== */
+ST44.exc[0]='مستأذن';
+attHTML44=function(c){let v=CP.sub.att;if(v!=='wk')v='reg';const SB=[['reg','تسجيل اليوم'],['wk','التحضير الأسبوعي']];
+ return `<nav class="sb44">${SB.map(([k,n])=>`<button class="${v===k?'on':''}" data-a="sub" data-v="${k}">${n}</button>`).join('')}</nav>`+(v==='wk'?attWeek58(c):attReg44(c))};
+const CY62=['pres','abs','exc','late'];
+attReg44=function(c){const k=CP.day||today(),K=k+':'+c.id,tk=taken44(c,k);
+ if(!CP.draft||CP.draft.k!==K){CP.draft={k:K,m:{},n:{}};c.students.forEach(s=>CP.draft.m[s.id]=stOf44(c,k,s.id)||'pres');CP.draft.n={...(((S.attN44||{})[K])||{})};CP.draft.dirty=!tk}
+ const D=CP.draft,cnt={pres:0,abs:0,late:0,exc:0};c.students.forEach(s=>cnt[D.m[s.id]]++);
+ const L=c.students.map((s,i)=>({s,i})).sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));
+ return `<div class="tb44 rg62"><label class="dt44">${ic('cal',18)}<input type="date" data-i="attday" value="${isoOf44(k)}" max="${isoOf44(today())}" aria-label="تاريخ السجل"></label>
+ <div class="cn62"><span class="ok"><b>${cnt.pres}</b>حاضر</span><span class="bad"><b>${cnt.abs}</b>غائب</span><span class="info"><b>${cnt.exc}</b>مستأذن</span><span class="warn"><b>${cnt.late}</b>متأخر</span></div>
+ <button class="bt44" data-a="allp">${ic('check',17)}<span>الكل حاضر</span></button></div>
+ <div class="tw61"><table class="tb61 tr62"><thead><tr><th>الطالب</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${L.map(({s,i})=>{const v=D.m[s.id];return `<tr class="${v}"><th scope="row"><button class="nm61 cy62" data-cy62="${s.id}" aria-label="${esc(s.name)}: ${ST44[v][0]}، المس للتغيير"><span class="fc" style="--av:${avc(s.id)}">${faceOf(s.id)}</span><span><b>${esc(s.name)}</b><small>رقم ${s.num||i+1}</small></span></button></th>
+  <td><button class="st62 ${v}" data-cy62="${s.id}">${ST44[v][0]}</button></td><td class="nt62">${v!=='pres'?`<input class="an44" data-i="attn" data-s="${s.id}" value="${esc(D.n[s.id]||'')}" placeholder="سبب الغياب أو الاستئذان">`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="hn58">الكل حاضر افتراضيًا. المس اسم الطالب: غائب ← مستأذن ← متأخر ← حاضر.</p>
+ <div class="sv44b${D.dirty?' dirty':''}"><span>${D.dirty?(tk?'لديك تعديلات لم تُعتمد':'السجل لم يُعتمد بعد: الافتراضي حاضر حتى تعتمد'):`اعتُمد سجل ${fdt44(k)}${(S.attT44||{})[K]?' الساعة '+ftm44(S.attT44[K]):''}`}</span><button class="bt44 pri" data-a="attsave" ${D.dirty?'':'disabled'}>${ic('check',17)}<span>اعتماد السجل</span></button></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cy62]');if(!b||!b.closest('#cp44')||!CP.draft)return;e.stopPropagation();const id=b.dataset.cy62,v=CP.draft.m[id]||'pres';
+ CP.draft.m[id]=CY62[(CY62.indexOf(v)+1)%4];CP.draft.dirty=true;const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8069,5 +8087,19 @@ body.cp44on #wv56{display:block}
 .ac61{display:flex;gap:4px;justify-content:center}
 .tb61 td.z b{color:#c3d3da}
 .ac61{align-items:center}.dt61{margin-inline-start:6px;white-space:nowrap}
+/* v62: today's attendance as a one-column table */
+.rg62{align-items:center}
+.cn62{display:flex;gap:6px;flex-wrap:wrap}
+.cn62 span{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.cn62 b{font-size:16px}
+.cn62 .ok{background:#e8f7ef;color:#167a4b}.cn62 .bad{background:#fdeceb;color:#b3332f}.cn62 .info{background:#eef0fd;color:#4553b8}.cn62 .warn{background:#fdf4e1;color:#a5700f}
+.tr62 thead th:nth-child(2){width:140px}.tr62 td.nt62{width:45%}
+.tr62 .cy62{width:100%}
+.tr62 tr.abs{background:#fff5f4!important}.tr62 tr.exc{background:#f4f5fe!important}.tr62 tr.late{background:#fffaf0!important}
+.tr62 tr.abs th[scope=row]{box-shadow:inset -4px 0 0 #d9534f}.tr62 tr.exc th[scope=row]{box-shadow:inset -4px 0 0 #5b6fd6}.tr62 tr.late th[scope=row]{box-shadow:inset -4px 0 0 #e0a02a}.tr62 tr.pres th[scope=row]{box-shadow:inset -4px 0 0 #1f9d63}
+.st62{min-width:96px;padding:7px 14px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.st62.pres{background:#e8f7ef;color:#167a4b}.st62.abs{background:#d9534f;color:#fff}.st62.exc{background:#5b6fd6;color:#fff}.st62.late{background:#f0b34a;color:#17414f}
+.st62:active,.cy62:active{scale:.96}
+.tr62 .an44{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:7px 10px;border-radius:10px;border:1.5px solid #d6e3e8;background:#fff}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
