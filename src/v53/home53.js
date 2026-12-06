@@ -317,7 +317,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 .d
   else{const a=st.map[cSeatPick],z=st.map[i];if(a)st.map[i]=a;else delete st.map[i];if(z)st.map[cSeatPick]=z;else delete st.map[cSeatPick]}
   cSeatPick=null;saveS();re()}},true);
 /* «الدروس» tab: the lessons page drawn inside the class page; taps are passed to the same lessons logic */
-if(!TABS44.find(t=>t[0]==='ls'))TABS44.splice(3,0,['ls','الدروس','book']);
+if(!TABS44.find(t=>t[0]==='ls'))TABS44.splice(1,0,['ls','الدروس','book']);
 function ls67(c){cvId=c.id;cvMode='full';if(!['lessons','arch'].includes(ctab))ctab='lessons';CP.old=true;try{renderClassv()}catch(e){console.error(e)}const sw=$('#classv .sw');CP.old=false;return `<div class="ls67">${sw?sw.innerHTML:''}</div>`}
 {const _t=tab44;tab44=function(c){if(CP.tab==='ls')return ls67(c);return _t(c)}}
 document.addEventListener('click',e=>{const box=e.target.closest('#cp44 .ls67');if(!box)return;const t=e.target;if(t===box)return;
