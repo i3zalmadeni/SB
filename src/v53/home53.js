@@ -127,7 +127,7 @@ const SEC59=[['att','الحضور','check','#1f9d63'],['part','المشاركا�
  return `<div class="fh44 fh59"><button class="bt44 gh" data-a="fileback">${ic('chev',16)}<span>كل الطلاب</span></button><span class="sp"></span><button class="bt44 gh sm" data-a="file" data-v="${prev.id}" aria-label="الطالب السابق">› ${esc(prev.name.split(' ')[0])}</button><button class="bt44 gh sm" data-a="file" data-v="${next.id}" aria-label="الطالب التالي">${esc(next.name.split(' ')[0])} ‹</button></div>
  <header class="hr59"><span class="fc" style="--av:${avc(sid)}">${faceOf(sid)}</span><div class="ht59"><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''} · رقم ${s.num||idx+1}</small><h2>${esc(s.name)}</h2>${f.length?`<span class="fg59">${f.map(x=>esc(x[1])).join('، ')}</span>`:''}</div>
   <div class="ac59"><button class="ev60b" data-ev60o="${sid}">${ic('thumbs',18)}<span>إضافة تقييم</span></button><button data-a="q1" data-v="note" data-s="${sid}">${ic('chat',18)}<span>ملاحظة</span></button></div></header>
- <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span><span class="g"><b>${pb.p}</b>تقييم إيجابي</span><span class="r"><b>${pb.ng}</b>تقييم سلبي</span><span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
+ <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span>${(T=>`<span class="b"><b>${T.part}</b>مشاركة</span><span class="g"><b>${T.pos}</b>ملاحظة إيجابية</span><span class="r"><b>${T.neg}</b>ملاحظة سلبية</span>`)(stat61(c,sid))}<span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
  <div class="fg59w">${secs}</div>`}}
 {const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.stu&&c.students.find(s=>s.id===CP.stu))return h;
  return h.replace(/<span class="rs">/g,'<span class="pb59"></span><span class="rs">')}}
@@ -182,7 +182,7 @@ EV60.addEventListener('click',e=>{if(e.target===EV60||e.target.closest('[data-ev
 EV60.addEventListener('submit',e=>{e.preventDefault();evRead60();const c=C44(),d=ev60;if(!c||!d)return;if(!d.r)return toast('اختر سبب التقييم أو اكتبه');
  let v=+String(d.v).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));if(isNaN(v))v=d.k==='pos'?1:-1;v=d.k==='pos'?Math.abs(v):-Math.abs(v);
  const t=d.day===today()?Date.now():pk44(d.day).getTime();
- LOG.push({id:uid(),t,day:d.day,classId:c.id,lessonId:d.l||'',sid:d.sid,type:d.k,reason:d.r,v,note:d.n});put('log',LOG);
+ LOG.push({id:uid(),t,day:d.day,classId:c.id,lessonId:d.l||'',sid:d.sid,type:d.k,ev:1,reason:d.r,v,note:d.n});put('log',LOG);
  try{act44(c,d.k==='pos'?'part':'beh',`تقييم ${d.k==='pos'?'إيجابي':'سلبي'}: ${esc(d.r)} · ${esc(nm44(c,d.sid))}`)}catch(_){}
  sv44();EV60.hidden=true;ev60=null;toast('حُفظ التقييم');const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ev60o],[data-ev60f],[data-ev60d]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();e.preventDefault();const d=b.dataset;
@@ -190,4 +190,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ev60o],[da
  const y=$('#cp44').scrollTop;
  if(d.ev60f)evf60=d.ev60f;
  else if(d.ev60d){if(!b.classList.contains('sure')){b.classList.add('sure');b.innerHTML='حذف؟';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=ic('x55',14)}},2500);return}LOG=LOG.filter(x=>x.id!==d.ev60d);put('log',LOG);sv44()}
+ rtab44();$('#cp44').scrollTop=y},true);
+/* ===== v61: students tab shows each student's numbers, as tall cards or as a name list with a short profile ===== */
+function stat61(c,sid){const all=daysIn44(c),a=attStats44(c,all,sid),L=clog44(c).filter(l=>l.sid===sid),s=c.students.find(x=>x.id===sid);
+ const part=L.filter(l=>isPos60(l)&&!l.ev).length,pos=L.filter(l=>isPos60(l)&&l.ev).length,neg=L.filter(l=>l.type==='neg').length;
+ const H=(c.hw||[]).filter(h=>hwTargets44(c,h).includes(s)),hd=H.filter(h=>(h.st||{})[sid]==='done').length;
+ return{ap:a.p,an:a.n,part,pos,neg,hd,hn:H.length,f:flags44(c,sid),st:stOf44(c,today(),sid)}}
+let sv61=localStorage.getItem('lawh.sv61')||'card';
+const bar61=(x,n)=>`<i class="br61"><i style="width:${n?Math.round(x/n*100):0}%"></i></i>`;
+function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</em><b>${t.ap}<small> من ${t.an}</small></b>${bar61(t.ap,t.an)}</span>
+ <span class="p"><em>${ic('star',15)} المشاركة</em><b>${t.part}<small> مرة</small></b></span>
+ <span class="g"><em>${ic('thumbs',15)} إيجابية</em><b>${t.pos}</b></span>
+ <span class="r"><em>${ic('thumbs',15)} سلبية</em><b>${t.neg}</b></span>
+ <span class="h"><em>${ic('pencil',15)} الواجبات المسلّمة</em><b>${t.hd}<small> من ${t.hn}</small></b>${bar61(t.hd,t.hn)}</span>`}
+{const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.bulk||(CP.stu&&c.students.find(s=>s.id===CP.stu)))return h;
+ const i=h.indexOf('<div class="sl44" role="list">');if(i<0)return h;
+ const q=CP.q.stu||{s:'',o:'name',f:'all'},k=today(),qs=N43?N43(q.s):q.s;
+ let L=c.students.map((s,i)=>({s,i,st:stOf44(c,k,s.id),f:flags44(c,s.id)}));
+ if(qs)L=L.filter(x=>(N43?N43(x.s.name):x.s.name).includes(qs));
+ if(q.f==='flag')L=L.filter(x=>x.f.length);else if(q.f!=='all')L=L.filter(x=>(x.st||'none')===q.f);
+ if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
+ const head=h.slice(0,i).replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' قائمة</button></div><button class="bt44 ');
+ const face=x=>`<span class="fc" style="--av:${avc(x.s.id)}">${faceOf(x.s.id)}</span>`,chip=x=>x.st?chip44(ST44[x.st]):'<span class="ck44 mut">لم يُسجَّل</span>';
+ if(sv61==='card')return head+`<div class="cg61" role="list">${L.map(x=>{const t=stat61(c,x.s.id);return `<article role="listitem" class="cd61"><button class="ct61" data-a="file" data-v="${x.s.id}" aria-label="ملف ${esc(x.s.name)}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}${x.f.length?`<span class="fg44" title="${esc(x.f.map(f=>f[1]).join('، '))}">${ic('alert',13)} ${x.f.length}</span>`:''}</button>
+  <div class="st61">${rows61(t)}</div>
+  <footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">الملف</button></footer></article>`}).join('')}</div>`;
+ return head+`<div class="ls61" role="list">${L.map(x=>{const op=CP.x61===x.s.id,t=op?stat61(c,x.s.id):null;return `<div role="listitem" class="lr61${op?' op':''}"><button class="ln61" data-sx61="${x.s.id}" aria-expanded="${op}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}<i class="cv61">${ic('chev',16)}</i></button>
+  ${op?`<div class="mp61"><div class="st61 w">${rows61(t)}</div>${t.f.length?`<p class="fl61">${ic('alert',14)} يحتاج متابعة: ${t.f.map(f=>esc(f[1])).join('، ')}</p>`:''}<footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} إضافة تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">عرض الملف الكامل</button></footer></div>`:''}</div>`}).join('')}</div>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv61],[data-sx61]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();const y=$('#cp44').scrollTop;
+ if(b.dataset.sv61){sv61=b.dataset.sv61;localStorage.setItem('lawh.sv61',sv61)}else CP.x61=CP.x61===b.dataset.sx61?null:b.dataset.sx61;
  rtab44();$('#cp44').scrollTop=y},true);

@@ -7491,7 +7491,7 @@ const SEC59=[['att','الحضور','check','#1f9d63'],['part','المشاركا�
  return `<div class="fh44 fh59"><button class="bt44 gh" data-a="fileback">${ic('chev',16)}<span>كل الطلاب</span></button><span class="sp"></span><button class="bt44 gh sm" data-a="file" data-v="${prev.id}" aria-label="الطالب السابق">› ${esc(prev.name.split(' ')[0])}</button><button class="bt44 gh sm" data-a="file" data-v="${next.id}" aria-label="الطالب التالي">${esc(next.name.split(' ')[0])} ‹</button></div>
  <header class="hr59"><span class="fc" style="--av:${avc(sid)}">${faceOf(sid)}</span><div class="ht59"><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''} · رقم ${s.num||idx+1}</small><h2>${esc(s.name)}</h2>${f.length?`<span class="fg59">${f.map(x=>esc(x[1])).join('، ')}</span>`:''}</div>
   <div class="ac59"><button class="ev60b" data-ev60o="${sid}">${ic('thumbs',18)}<span>إضافة تقييم</span></button><button data-a="q1" data-v="note" data-s="${sid}">${ic('chat',18)}<span>ملاحظة</span></button></div></header>
- <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span><span class="g"><b>${pb.p}</b>تقييم إيجابي</span><span class="r"><b>${pb.ng}</b>تقييم سلبي</span><span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
+ <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span>${(T=>`<span class="b"><b>${T.part}</b>مشاركة</span><span class="g"><b>${T.pos}</b>ملاحظة إيجابية</span><span class="r"><b>${T.neg}</b>ملاحظة سلبية</span>`)(stat61(c,sid))}<span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
  <div class="fg59w">${secs}</div>`}}
 {const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.stu&&c.students.find(s=>s.id===CP.stu))return h;
  return h.replace(/<span class="rs">/g,'<span class="pb59"></span><span class="rs">')}}
@@ -7546,7 +7546,7 @@ EV60.addEventListener('click',e=>{if(e.target===EV60||e.target.closest('[data-ev
 EV60.addEventListener('submit',e=>{e.preventDefault();evRead60();const c=C44(),d=ev60;if(!c||!d)return;if(!d.r)return toast('اختر سبب التقييم أو اكتبه');
  let v=+String(d.v).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));if(isNaN(v))v=d.k==='pos'?1:-1;v=d.k==='pos'?Math.abs(v):-Math.abs(v);
  const t=d.day===today()?Date.now():pk44(d.day).getTime();
- LOG.push({id:uid(),t,day:d.day,classId:c.id,lessonId:d.l||'',sid:d.sid,type:d.k,reason:d.r,v,note:d.n});put('log',LOG);
+ LOG.push({id:uid(),t,day:d.day,classId:c.id,lessonId:d.l||'',sid:d.sid,type:d.k,ev:1,reason:d.r,v,note:d.n});put('log',LOG);
  try{act44(c,d.k==='pos'?'part':'beh',`تقييم ${d.k==='pos'?'إيجابي':'سلبي'}: ${esc(d.r)} · ${esc(nm44(c,d.sid))}`)}catch(_){}
  sv44();EV60.hidden=true;ev60=null;toast('حُفظ التقييم');const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ev60o],[data-ev60f],[data-ev60d]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();e.preventDefault();const d=b.dataset;
@@ -7554,6 +7554,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ev60o],[da
  const y=$('#cp44').scrollTop;
  if(d.ev60f)evf60=d.ev60f;
  else if(d.ev60d){if(!b.classList.contains('sure')){b.classList.add('sure');b.innerHTML='حذف؟';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=ic('x55',14)}},2500);return}LOG=LOG.filter(x=>x.id!==d.ev60d);put('log',LOG);sv44()}
+ rtab44();$('#cp44').scrollTop=y},true);
+/* ===== v61: students tab shows each student's numbers, as tall cards or as a name list with a short profile ===== */
+function stat61(c,sid){const all=daysIn44(c),a=attStats44(c,all,sid),L=clog44(c).filter(l=>l.sid===sid),s=c.students.find(x=>x.id===sid);
+ const part=L.filter(l=>isPos60(l)&&!l.ev).length,pos=L.filter(l=>isPos60(l)&&l.ev).length,neg=L.filter(l=>l.type==='neg').length;
+ const H=(c.hw||[]).filter(h=>hwTargets44(c,h).includes(s)),hd=H.filter(h=>(h.st||{})[sid]==='done').length;
+ return{ap:a.p,an:a.n,part,pos,neg,hd,hn:H.length,f:flags44(c,sid),st:stOf44(c,today(),sid)}}
+let sv61=localStorage.getItem('lawh.sv61')||'card';
+const bar61=(x,n)=>`<i class="br61"><i style="width:${n?Math.round(x/n*100):0}%"></i></i>`;
+function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</em><b>${t.ap}<small> من ${t.an}</small></b>${bar61(t.ap,t.an)}</span>
+ <span class="p"><em>${ic('star',15)} المشاركة</em><b>${t.part}<small> مرة</small></b></span>
+ <span class="g"><em>${ic('thumbs',15)} إيجابية</em><b>${t.pos}</b></span>
+ <span class="r"><em>${ic('thumbs',15)} سلبية</em><b>${t.neg}</b></span>
+ <span class="h"><em>${ic('pencil',15)} الواجبات المسلّمة</em><b>${t.hd}<small> من ${t.hn}</small></b>${bar61(t.hd,t.hn)}</span>`}
+{const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.bulk||(CP.stu&&c.students.find(s=>s.id===CP.stu)))return h;
+ const i=h.indexOf('<div class="sl44" role="list">');if(i<0)return h;
+ const q=CP.q.stu||{s:'',o:'name',f:'all'},k=today(),qs=N43?N43(q.s):q.s;
+ let L=c.students.map((s,i)=>({s,i,st:stOf44(c,k,s.id),f:flags44(c,s.id)}));
+ if(qs)L=L.filter(x=>(N43?N43(x.s.name):x.s.name).includes(qs));
+ if(q.f==='flag')L=L.filter(x=>x.f.length);else if(q.f!=='all')L=L.filter(x=>(x.st||'none')===q.f);
+ if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
+ const head=h.slice(0,i).replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' قائمة</button></div><button class="bt44 ');
+ const face=x=>`<span class="fc" style="--av:${avc(x.s.id)}">${faceOf(x.s.id)}</span>`,chip=x=>x.st?chip44(ST44[x.st]):'<span class="ck44 mut">لم يُسجَّل</span>';
+ if(sv61==='card')return head+`<div class="cg61" role="list">${L.map(x=>{const t=stat61(c,x.s.id);return `<article role="listitem" class="cd61"><button class="ct61" data-a="file" data-v="${x.s.id}" aria-label="ملف ${esc(x.s.name)}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}${x.f.length?`<span class="fg44" title="${esc(x.f.map(f=>f[1]).join('، '))}">${ic('alert',13)} ${x.f.length}</span>`:''}</button>
+  <div class="st61">${rows61(t)}</div>
+  <footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">الملف</button></footer></article>`}).join('')}</div>`;
+ return head+`<div class="ls61" role="list">${L.map(x=>{const op=CP.x61===x.s.id,t=op?stat61(c,x.s.id):null;return `<div role="listitem" class="lr61${op?' op':''}"><button class="ln61" data-sx61="${x.s.id}" aria-expanded="${op}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}<i class="cv61">${ic('chev',16)}</i></button>
+  ${op?`<div class="mp61"><div class="st61 w">${rows61(t)}</div>${t.f.length?`<p class="fl61">${ic('alert',14)} يحتاج متابعة: ${t.f.map(f=>esc(f[1])).join('، ')}</p>`:''}<footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} إضافة تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">عرض الملف الكامل</button></footer></div>`:''}</div>`}).join('')}</div>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv61],[data-sx61]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();const y=$('#cp44').scrollTop;
+ if(b.dataset.sv61){sv61=b.dataset.sv61;localStorage.setItem('lawh.sv61',sv61)}else CP.x61=CP.x61===b.dataset.sx61?null:b.dataset.sx61;
  rtab44();$('#cp44').scrollTop=y},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
@@ -7917,7 +7946,7 @@ body.cp44on #wv56{display:block}
 .fg59{display:inline-block;font-size:12.5px;background:#f0b34a33;border:1px solid #f0b34a80;color:#ffe3a8;border-radius:999px;padding:1px 12px}
 .ac59{display:flex;gap:8px}.ac59 button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;padding:10px 12px;border-radius:16px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .ac59 button:active{scale:.96}
-.kp59{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kp59{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .kp59 span{--k:#0f8a94;display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:18px;font-size:12px;color:#3d566b;background:linear-gradient(170deg,color-mix(in srgb,var(--k) 12%,#fff),#fff 75%);border:1px solid color-mix(in srgb,var(--k) 25%,#fff);text-align:center}
 .kp59 b{font-size:24px;font-weight:800;color:var(--k)}
 .kp59 .g{--k:#1f9d63}.kp59 .r{--k:#d9534f}.kp59 .o{--k:#b87a0a}.kp59 .b{--k:#5b6fd6}.kp59 .y{--k:#c58a12}.kp59 .t{--k:#0c6f82}
@@ -7984,5 +8013,41 @@ body.cp44on #wv56{display:block}
 .d60:hover{background:#fdeceb;color:#d9534f}.d60.sure{background:#d9534f;color:#fff}
 .em60{color:#71859a;margin:6px 0 10px}
 .fx59.s-ev{grid-column:1/-1}
+/* v61: students as tall cards or a name list with a short profile */
+.vw61{display:flex;gap:3px;background:#eef4f6;border-radius:999px;padding:4px}
+.vw61 button{font:inherit;font-size:13.5px;border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;color:#3d566b;display:flex;gap:6px;align-items:center}
+.vw61 button.on{background:#fff;color:#0c6f82;font-weight:700;box-shadow:0 2px 8px -4px #0d2b4566}
+.cg61{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:6px}
+.cd61{display:flex;flex-direction:column;background:#fff;border:1px solid #e2edf1;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -24px #0d2b45}
+.ct61{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px 14px;border:0;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(160deg,#1aa3aa,#0c6f82 65%,#17414f)}
+.ct61 .fc{width:64px;height:64px;font-size:24px;border:3px solid #ffffff59;margin-bottom:4px}
+.ct61 b{font-size:16.5px;font-weight:800;text-align:center;line-height:1.3}.ct61 small{color:#ffffffbf;font-size:12.5px}
+.ct61 .ck44{margin-top:4px}
+.ct61 .fg44{position:absolute;top:10px;inset-inline-start:10px;background:#f0b34a;color:#17414f}
+.st61{display:flex;flex-direction:column;gap:8px;padding:14px 14px 8px;flex:1}
+.st61>span{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;font-size:13.5px}
+.st61 em{font-style:normal;color:#3d566b;display:flex;align-items:center;gap:6px}
+.st61 em svg{color:var(--k)}
+.st61 b{font-size:16px;color:var(--k);font-weight:800}.st61 b small{font-size:12px;color:#71859a;font-weight:500}
+.st61 .a{--k:#1f9d63}.st61 .p{--k:#5b6fd6}.st61 .g{--k:#0f8a94}.st61 .r{--k:#d9534f}.st61 .h{--k:#c58a12}
+.st61 .r em svg{transform:scaleY(-1)}
+.br61{grid-column:1/-1;height:6px;border-radius:9px;background:#edf2f4;overflow:hidden;display:block}
+.br61 i{display:block;height:100%;border-radius:9px;background:var(--k)}
+.cd61 footer,.mp61 footer{display:flex;gap:6px;padding:10px 12px 12px;border-top:1px solid #eef3f5}
+.cd61 footer .pri{margin-inline-start:auto}
+.ls61{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.lr61{background:#fff;border:1px solid #e2edf1;border-radius:18px;overflow:hidden;transition:box-shadow .2s}
+.lr61.op{box-shadow:0 16px 34px -24px #0d2b45;border-color:#bfe3e5}
+.ln61{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:0;background:none;font:inherit;cursor:pointer;text-align:start;color:#0d2b45}
+.ln61 b{font-size:15.5px}.ln61 small{color:#71859a;margin-inline-end:auto}
+.cv61{display:grid;place-items:center;color:#71859a;transform:rotate(90deg);transition:transform .2s}
+.lr61.op .cv61{transform:rotate(-90deg)}
+.lr61.op .ln61{background:linear-gradient(135deg,#e3f6f7,#fff)}
+.mp61{border-top:1px solid #eef3f5}
+.st61.w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.st61.w>span{background:#f8fbfc;border-radius:14px;padding:10px 12px;border-top:3px solid var(--k)}
+.fl61{margin:0 14px 6px;color:#b87a0a;font-size:13px;display:flex;gap:6px;align-items:center}
+.mp61 footer .pri{margin-inline-start:auto}
+@media (orientation:portrait){.st61.w{grid-template-columns:repeat(3,minmax(0,1fr))}.kp59{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
