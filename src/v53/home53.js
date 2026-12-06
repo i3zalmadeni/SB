@@ -85,3 +85,33 @@ document.addEventListener('click',e=>{if(!TP55.hidden&&e.target.closest('[data-l
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],label[for=imp],label[for=impC],#imp,#impC');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},true);
 /* ===== v56: class page in the home identity: calm teal waves behind it ===== */
 if(typeof WV36==='string'&&!document.getElementById('wv56'))document.body.insertAdjacentHTML('beforeend','<div id="wv56" aria-hidden="true">'+WV36.replace(/w36a/g,'w56a').replace(/w36b/g,'w56b')+'</div>');
+/* ===== v58: weekly attendance: one row per student, one column per day the teacher meets the class (from the class schedule) ===== */
+let wk58=0;
+const ST58={pres:['✓','حاضر'],abs:['✕','غائب'],late:['◷','متأخر'],exc:['ع','معتذر']},CY58=['pres','abs','late','exc'];
+const ORD58=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة'];
+function days58(c){const tdD=pd31d(today());return week(wk58).map(d=>{const ps=((c.sched||{})[d.getDay()]||[]);return{d,k:dk(d),ps,fut:pd31d(dk(d))>tdD}}).filter(x=>x.ps.length||!Object.keys(c.sched||{}).some(k=>(c.sched[k]||[]).length))}
+function markDay58(c,k){S.attDays=S.attDays||{};const ds=S.attDays[c.id]=S.attDays[c.id]||[];if(!ds.includes(k))ds.push(k)}
+function attWeek58(c){const D=days58(c),W=week(wk58),lbl=wk58===0?'هذا الأسبوع':wk58===-1?'الأسبوع الماضي':wk58===1?'الأسبوع القادم':'أسبوع '+hd(W[0],{day:'numeric',month:'long'});
+ const tot={pres:0,abs:0,late:0,exc:0},per=D.reduce((a,x)=>a+x.ps.length,0),taken=D.filter(x=>taken44(c,x.k));
+ const rows=c.students.map(s=>{const t={pres:0,abs:0,late:0,exc:0};
+  const cells=D.map(x=>{const v=stOf44(c,x.k,s.id);if(v){t[v]+=x.ps.length;tot[v]+=x.ps.length}
+   return `<td><button class="c58 ${v||(x.fut?'fu':'na')}" data-w58="${x.k}" data-s="${s.id}" ${x.fut?'disabled':''} aria-label="${esc(s.name)} · ${DAYS[x.d.getDay()]}: ${v?ST58[v][1]:'لم يُسجَّل'}">${v?ST58[v][0]:x.fut?'':'·'}${x.ps.length>1?`<small>×${x.ps.length}</small>`:''}</button></td>`}).join('');
+  const all=t.pres+t.abs+t.late+t.exc,rate=all?Math.round((t.pres+t.late)/all*100):null;
+  return `<tr><th scope="row"><button class="s58" data-w58s="${s.id}" title="ضغطة واحدة: حاضر الأسبوع كله أو غائب الأسبوع كله"><span class="fc" style="--av:${avc(s.id)}">${faceOf(s.id)}</span><b>${esc(s.name)}</b></button></th>${cells}<td class="t58 p">${t.pres+t.late}</td><td class="t58 a">${t.abs+t.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr>`}).join('');
+ const foot=D.map(x=>{if(!taken44(c,x.k))return `<td class="f58">${x.fut?'':'—'}</td>`;let p=0,a=0;c.students.forEach(s=>{const v=stOf44(c,x.k,s.id);if(v==='pres'||v==='late')p++;else a++});return `<td class="f58"><span class="p">${p}</span><span class="a">${a}</span></td>`}).join('');
+ const rate=tot.pres+tot.late+tot.abs+tot.exc?Math.round((tot.pres+tot.late)/(tot.pres+tot.late+tot.abs+tot.exc)*100):null;
+ return `<div class="wk58">
+ <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}</div>
+ <div class="sm58"><span class="n"><b>${per}</b>حصص الأسبوع</span><span class="n"><b>${taken.length}/${D.length}</b>أيام سُجّلت</span><span class="p"><b>${tot.pres+tot.late}</b>حضور</span><span class="a"><b>${tot.abs+tot.exc}</b>غياب</span><span class="l"><b>${tot.late}</b>تأخر</span><span class="r"><b>${rate===null?'—':rate+'%'}</b>نسبة الحضور</span></div></div>
+ ${D.length?`<div class="tw58"><table class="tb58"><thead><tr><th>الطالب</th>${D.map(x=>`<th><button class="dh58${x.k===today()?' td':''}" data-w58d="${x.k}" ${x.fut?'disabled':''} title="الكل حاضر في هذا اليوم"><b>${DAYS[x.d.getDay()]}</b><small>${hd(x.d,{day:'numeric',month:'short'})}</small><i>${x.ps.map(p=>'ح'+(p+1)).join('، ')}</i></button></th>`).join('')}<th class="t58 p">حضور</th><th class="t58 a">غياب</th><th class="t58 r">النسبة</th></tr></thead>
+ <tbody>${rows}</tbody><tfoot><tr><th>المجموع اليومي</th>${foot}<td class="t58 p">${tot.pres+tot.late}</td><td class="t58 a">${tot.abs+tot.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr></tfoot></table></div>
+ <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← متأخر ← معتذر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:'<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع. أضف أيام الحصص من إعداد الفصل.</p>'}</div>`}
+attHTML44=function(c){const v=CP.sub.att||'wk';const SB=[['wk','التحضير الأسبوعي'],['reg','تسجيل يوم'],['log','السجل'],['sum','الملخص']];
+ return `<nav class="sb44">${SB.map(([k,n])=>`<button class="${v===k?'on':''}" data-a="sub" data-v="${k}">${n}</button>`).join('')}</nav>`+(v==='wk'?attWeek58(c):v==='reg'?attReg44(c):v==='log'?attLog44(c):attSum44(c))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data-w58s],[data-w58d],[data-w58n]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();
+ const c=C44();if(!c)return;const d=b.dataset;
+ if(d.w58n!==undefined){wk58=d.w58n==='0'?0:wk58+ +d.w58n;return rtab44()}
+ if(d.w58){const k=d.w58,was=taken44(c,k),cur=was?stOf44(c,k,d.s):null;markDay58(c,k);setSt44(c,k,d.s,cur?CY58[(CY58.indexOf(cur)+1)%4]:'abs')}
+ else if(d.w58d){markDay58(c,d.w58d);c.students.forEach(s=>setSt44(c,d.w58d,s.id,'pres'))}
+ else if(d.w58s){const D=days58(c).filter(x=>!x.fut),allP=D.every(x=>!taken44(c,x.k)||['pres','late'].includes(stOf44(c,x.k,d.w58s)));D.forEach(x=>{markDay58(c,x.k);setSt44(c,x.k,d.w58s,allP?'abs':'pres')})}
+ CP.draft=null;saveS();const y=$('#cp44').scrollTop,tw=$('#cp44 .tw58'),sx=tw?tw.scrollLeft:0;rtab44();$('#cp44').scrollTop=y;const t2=$('#cp44 .tw58');if(t2)t2.scrollLeft=sx},true);

@@ -7449,6 +7449,36 @@ document.addEventListener('click',e=>{if(!TP55.hidden&&e.target.closest('[data-l
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-nav=addc],[data-addc],[data-h=addc],label[for=imp],label[for=impC],#imp,#impC');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},true);
 /* ===== v56: class page in the home identity: calm teal waves behind it ===== */
 if(typeof WV36==='string'&&!document.getElementById('wv56'))document.body.insertAdjacentHTML('beforeend','<div id="wv56" aria-hidden="true">'+WV36.replace(/w36a/g,'w56a').replace(/w36b/g,'w56b')+'</div>');
+/* ===== v58: weekly attendance: one row per student, one column per day the teacher meets the class (from the class schedule) ===== */
+let wk58=0;
+const ST58={pres:['✓','حاضر'],abs:['✕','غائب'],late:['◷','متأخر'],exc:['ع','معتذر']},CY58=['pres','abs','late','exc'];
+const ORD58=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة'];
+function days58(c){const tdD=pd31d(today());return week(wk58).map(d=>{const ps=((c.sched||{})[d.getDay()]||[]);return{d,k:dk(d),ps,fut:pd31d(dk(d))>tdD}}).filter(x=>x.ps.length||!Object.keys(c.sched||{}).some(k=>(c.sched[k]||[]).length))}
+function markDay58(c,k){S.attDays=S.attDays||{};const ds=S.attDays[c.id]=S.attDays[c.id]||[];if(!ds.includes(k))ds.push(k)}
+function attWeek58(c){const D=days58(c),W=week(wk58),lbl=wk58===0?'هذا الأسبوع':wk58===-1?'الأسبوع الماضي':wk58===1?'الأسبوع القادم':'أسبوع '+hd(W[0],{day:'numeric',month:'long'});
+ const tot={pres:0,abs:0,late:0,exc:0},per=D.reduce((a,x)=>a+x.ps.length,0),taken=D.filter(x=>taken44(c,x.k));
+ const rows=c.students.map(s=>{const t={pres:0,abs:0,late:0,exc:0};
+  const cells=D.map(x=>{const v=stOf44(c,x.k,s.id);if(v){t[v]+=x.ps.length;tot[v]+=x.ps.length}
+   return `<td><button class="c58 ${v||(x.fut?'fu':'na')}" data-w58="${x.k}" data-s="${s.id}" ${x.fut?'disabled':''} aria-label="${esc(s.name)} · ${DAYS[x.d.getDay()]}: ${v?ST58[v][1]:'لم يُسجَّل'}">${v?ST58[v][0]:x.fut?'':'·'}${x.ps.length>1?`<small>×${x.ps.length}</small>`:''}</button></td>`}).join('');
+  const all=t.pres+t.abs+t.late+t.exc,rate=all?Math.round((t.pres+t.late)/all*100):null;
+  return `<tr><th scope="row"><button class="s58" data-w58s="${s.id}" title="ضغطة واحدة: حاضر الأسبوع كله أو غائب الأسبوع كله"><span class="fc" style="--av:${avc(s.id)}">${faceOf(s.id)}</span><b>${esc(s.name)}</b></button></th>${cells}<td class="t58 p">${t.pres+t.late}</td><td class="t58 a">${t.abs+t.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr>`}).join('');
+ const foot=D.map(x=>{if(!taken44(c,x.k))return `<td class="f58">${x.fut?'':'—'}</td>`;let p=0,a=0;c.students.forEach(s=>{const v=stOf44(c,x.k,s.id);if(v==='pres'||v==='late')p++;else a++});return `<td class="f58"><span class="p">${p}</span><span class="a">${a}</span></td>`}).join('');
+ const rate=tot.pres+tot.late+tot.abs+tot.exc?Math.round((tot.pres+tot.late)/(tot.pres+tot.late+tot.abs+tot.exc)*100):null;
+ return `<div class="wk58">
+ <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}</div>
+ <div class="sm58"><span class="n"><b>${per}</b>حصص الأسبوع</span><span class="n"><b>${taken.length}/${D.length}</b>أيام سُجّلت</span><span class="p"><b>${tot.pres+tot.late}</b>حضور</span><span class="a"><b>${tot.abs+tot.exc}</b>غياب</span><span class="l"><b>${tot.late}</b>تأخر</span><span class="r"><b>${rate===null?'—':rate+'%'}</b>نسبة الحضور</span></div></div>
+ ${D.length?`<div class="tw58"><table class="tb58"><thead><tr><th>الطالب</th>${D.map(x=>`<th><button class="dh58${x.k===today()?' td':''}" data-w58d="${x.k}" ${x.fut?'disabled':''} title="الكل حاضر في هذا اليوم"><b>${DAYS[x.d.getDay()]}</b><small>${hd(x.d,{day:'numeric',month:'short'})}</small><i>${x.ps.map(p=>'ح'+(p+1)).join('، ')}</i></button></th>`).join('')}<th class="t58 p">حضور</th><th class="t58 a">غياب</th><th class="t58 r">النسبة</th></tr></thead>
+ <tbody>${rows}</tbody><tfoot><tr><th>المجموع اليومي</th>${foot}<td class="t58 p">${tot.pres+tot.late}</td><td class="t58 a">${tot.abs+tot.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr></tfoot></table></div>
+ <p class="hn58">المس الخانة لتغيير الحالة: حاضر ← غائب ← متأخر ← معتذر. المس اسم الطالب لتحويل أسبوعه كله إلى حاضر أو غائب، والمس اليوم ليكون الكل حاضرًا.</p>`:'<p class="hn58">لا حصص لهذا الفصل في جدولك هذا الأسبوع. أضف أيام الحصص من إعداد الفصل.</p>'}</div>`}
+attHTML44=function(c){const v=CP.sub.att||'wk';const SB=[['wk','التحضير الأسبوعي'],['reg','تسجيل يوم'],['log','السجل'],['sum','الملخص']];
+ return `<nav class="sb44">${SB.map(([k,n])=>`<button class="${v===k?'on':''}" data-a="sub" data-v="${k}">${n}</button>`).join('')}</nav>`+(v==='wk'?attWeek58(c):v==='reg'?attReg44(c):v==='log'?attLog44(c):attSum44(c))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data-w58s],[data-w58d],[data-w58n]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();
+ const c=C44();if(!c)return;const d=b.dataset;
+ if(d.w58n!==undefined){wk58=d.w58n==='0'?0:wk58+ +d.w58n;return rtab44()}
+ if(d.w58){const k=d.w58,was=taken44(c,k),cur=was?stOf44(c,k,d.s):null;markDay58(c,k);setSt44(c,k,d.s,cur?CY58[(CY58.indexOf(cur)+1)%4]:'abs')}
+ else if(d.w58d){markDay58(c,d.w58d);c.students.forEach(s=>setSt44(c,d.w58d,s.id,'pres'))}
+ else if(d.w58s){const D=days58(c).filter(x=>!x.fut),allP=D.every(x=>!taken44(c,x.k)||['pres','late'].includes(stOf44(c,x.k,d.w58s)));D.forEach(x=>{markDay58(c,x.k);setSt44(c,x.k,d.w58s,allP?'abs':'pres')})}
+ CP.draft=null;saveS();const y=$('#cp44').scrollTop,tw=$('#cp44 .tw58'),sx=tw?tw.scrollLeft:0;rtab44();$('#cp44').scrollTop=y;const t2=$('#cp44 .tw58');if(t2)t2.scrollLeft=sx},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -7751,5 +7781,46 @@ body.cp44on #wv56{display:block}
 #cp44 .ac44 li:nth-child(odd){background:#f8fbfc}
 #cp44 .ac44 .i.part{background:#e6f6ee!important;color:#1f9d63!important}
 #cp44 .ac44 .i.beh{background:#fdeceb!important;color:#d9534f!important}
+
+/* ===== v58 weekly attendance ===== */
+.wk58{display:flex;flex-direction:column;gap:12px}
+.hd58{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.nv58{display:flex;align-items:center;gap:8px}.nv58 b{font-size:18px;color:#0d2b45}.nv58 small{color:#71859a;font-size:13px}
+.nv58 .bt44.gh{font-size:22px;width:40px;padding:0}
+.sm58{display:flex;flex-wrap:wrap;gap:8px}
+.sm58 span{display:flex;flex-direction:column;align-items:center;min-width:78px;padding:6px 12px;border-radius:14px;font-size:12px;border:1px solid;line-height:1.3}
+.sm58 b{font-size:22px;font-weight:800}
+.sm58 .n{background:#e3f6f7;border-color:#bfe3e5;color:#0c6f82}
+.sm58 .p{background:#e6f6ee;border-color:#bfe6d0;color:#1f9d63}
+.sm58 .a{background:#fdeceb;border-color:#f6c9c6;color:#d9534f}
+.sm58 .l{background:#fff4dc;border-color:#f3dca8;color:#b87a0a}
+.sm58 .r{background:#fff;border-color:#e2edf1;color:#0d2b45}
+.tw58{overflow:auto;border-radius:20px;border:1px solid #e2edf1;background:#fff;box-shadow:0 8px 24px -18px rgba(13,59,102,.25);max-height:calc(100dvh - 330px)}
+.tb58{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.tb58 th,.tb58 td{padding:6px 6px;text-align:center;border-bottom:1px solid #eef3f5;white-space:nowrap}
+.tb58 thead th{position:sticky;top:0;z-index:2;background:#f4f9fa;font-weight:700;color:#3d566b}
+.tb58 tfoot th,.tb58 tfoot td{position:sticky;bottom:0;background:#f4f9fa;z-index:2;font-weight:800}
+.tb58 tbody th,.tb58 thead th:first-child,.tb58 tfoot th{position:sticky;right:0;z-index:3;background:#fff;text-align:start}
+.tb58 thead th:first-child,.tb58 tfoot th{background:#f4f9fa;z-index:4}
+.tb58 tbody tr:nth-child(even) th,.tb58 tbody tr:nth-child(even) td{background:#fbfdfd}
+.s58{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;color:#0d2b45;padding:2px 4px;border-radius:10px;cursor:pointer;min-width:170px}
+.s58 .fc{width:34px!important;height:34px!important}.s58 b{font-weight:700}
+.s58:active{background:#e3f6f7}
+.dh58{display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px 6px;border-radius:10px;min-width:64px}
+.dh58 b{font-size:14px;color:#0d2b45}.dh58 small{font-size:11.5px;color:#71859a}.dh58 i{font-style:normal;font-size:11px;color:#0c6f82;background:#e3f6f7;border-radius:999px;padding:0 8px;margin-top:2px}
+.dh58.td{background:#fff4dc}.dh58.td b{color:#b87a0a}
+.dh58:disabled{cursor:default;opacity:.55}
+.c58{position:relative;width:46px;height:40px;border-radius:12px;border:0;font:800 18px/1 'Tajawal',sans-serif;cursor:pointer;display:inline-grid;place-items:center;transition:transform .12s}
+.c58:active{transform:scale(.9)}
+.c58 small{position:absolute;bottom:1px;left:4px;font-size:9.5px;font-weight:700;opacity:.8}
+.c58.pres{background:#e6f6ee;color:#1f9d63;box-shadow:inset 0 0 0 1.5px #bfe6d0}
+.c58.abs{background:#d9534f;color:#fff;box-shadow:0 6px 12px -8px #d9534f}
+.c58.late{background:#fff4dc;color:#b87a0a;box-shadow:inset 0 0 0 1.5px #f3dca8}
+.c58.exc{background:#eef0fc;color:#5b6fd6;box-shadow:inset 0 0 0 1.5px #d4dafa;font-size:15px}
+.c58.na{background:#f4f7f8;color:#b5c3cd;box-shadow:inset 0 0 0 1.5px #e2edf1}
+.c58.fu{background:repeating-linear-gradient(135deg,#f6f9fa 0 6px,#fff 6px 12px);cursor:default}
+.t58{font-weight:800;min-width:56px}.t58.p{color:#1f9d63}.t58.a{color:#d9534f}.t58.r{color:#0c6f82}
+.f58 span{display:inline-block;min-width:22px;padding:0 6px;border-radius:8px;font-size:12.5px;margin:0 1px}.f58 .p{background:#e6f6ee;color:#1f9d63}.f58 .a{background:#fdeceb;color:#d9534f}
+.hn58{margin:0;font-size:12.5px;color:#71859a}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
