@@ -184,16 +184,49 @@ async function outline72(d,bk){const o=await d.getOutline();if(!o||!o.length)ret
    the page is read the way that scores higher, piece by piece, so the order of the pieces is kept */
 const flip82=x=>arN72(x)<2?x:[...digits(x)].reverse().join('').replace(/\d+(?:[\-.\/]\d+)*/g,m=>[...m].reverse().join(''));
 const sc82=x=>(x.match(/(^|\s)(ال|وال|بال|لل)/g)||[]).length+(x.match(/[ةى](?=[\s:،)]|$)/g)||[]).length-(x.match(/(^|\s)[ةى]/g)||[]).length-(x.match(/(\S)(لا|لاو|لاب)(?=\s|$)/g)||[]).length;
+/* v84: pdf.js 3.11 joins the letters of one glyph (a ligature such as «لج» or «لا») and then reverses the whole Arabic run, so
+   those letters come out swapped («الجبر» → «اجلرب»). The worker is loaded patched so a glyph's own letters are reversed first.
+   If the patch cannot be applied the worker is loaded as before. */
+loadPdf=function(){return pdfReady||(pdfReady=(async()=>{let ok=false;
+  try{const r=await fetch(PDFJS+'pdf.worker.min.js');if(r.ok){let w=await r.text();const re=/saveLastChar\((\w+)\)&&(\w+)\.str\.push\(" "\);\2\.str\.push\(\1\)/;
+   if(re.test(w)){w='self.rv84=g=>g&&g.length>1&&/[\\u0600-\\u06ff\\ufb50-\\ufdff\\ufe70-\\ufeff]/.test(g)?[...g].reverse().join(""):g;\n'+w.replace(re,(m,d,u)=>`saveLastChar(${d})&&${u}.str.push(" ");${u}.str.push(self.rv84(${d}))`);
+    await loadScript(URL.createObjectURL(new Blob([w],{type:'text/javascript'})));ok=!!(window.pdfjsWorker)}}}catch(e){}
+  if(!ok)await loadScript(PDFJS+'pdf.worker.min.js');await loadScript(PDFJS+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'})().catch(e=>{pdfReady=null;throw e}))};
+/* v84: books of the ministry print numbers in pieces (١٠ + 3 = ١٠3، «١ -» + 3 …): touching number pieces are read left to right
+   as they are seen on the page. A piece pdf.js marked right-to-left has its runs of digits kept and the rest reversed */
+const vis84=it=>it.dir!=='rtl'?it.str:(it.str.match(/[\d٠-٩]+|[^\d٠-٩]+/g)||[]).reverse().map(t=>/[\d٠-٩]/.test(t)?t:[...t].reverse().join('')).join('');
+function num84(row){const isN=it=>/^[\d٠-٩\s\-–]+$/.test(it.str),out=[];
+ for(const it of row){const l=out[out.length-1],h=Math.abs(it.transform[3])||10;
+  if(isN(it)&&l&&l.n84&&l.x-(it.transform[4]+(it.width||0))<h*.6){l.g.push(it);l.x=it.transform[4];continue}
+  out.push(isN(it)?{n84:1,g:[it],x:it.transform[4],r:it.transform[4]+(it.width||0),transform:it.transform}:it)}
+ return out.map(o=>{if(!o.n84)return o;if(o.g.length===1&&!/[\d٠-٩]/.test(o.g[0].str))return o.g[0];const g=[...o.g].reverse();let s='',px=null;
+  for(const it of g){const h=Math.abs(it.transform[3])||10;if(px!==null&&it.transform[4]-px>h*.35)s+=' ';s+=vis84(it);px=it.transform[4]+(it.width||0)}
+  return{str:s,dir:'ltr',transform:[...o.transform.slice(0,4),o.x,o.transform[5]],width:o.r-o.x}})}
+/* v84: what the book's fonts leave behind: an unknown mark (U+FFFD) inside س/ش/ص/ض, and lam-alef as «لا» or «لأ» in titles.
+   A word that is not known is matched to a known index word that has the same letters when these are taken as one */
+const LX84=('استكشاف منتصف الفصل فصل الفصول النسبة النسب والتناسب التناسب التناسبات تناسب الاختبار اختبار الاختبارات اختبارات المعادلات معادلات المعادلة '
+ +'القياس الرسم الصحيحة الأعداد الضرب ضرب الطرح طرح القسمة قسمة الجمع جمع الإحصاء الهندسة المساحة الاحتمالات الاحتمال المضاعف الأسس القوى الكسور الوحدات '
+ +'الخطية الدوال التراكمي مراجعة التهيئة الأشكال الأشكال المستوى السطح الحجم القواسم العشرية المئوية المسألة استراتيجية حل الجبر الجبرية العبارات المتغيرات '
+ +'الخصائص المسائل الإحداثي المطلقة القيمة مقارنة وترتيبها البحث نمط الحساب الذهني المضلعات الزوايا المثلثات الدائرة محيط المحيط مساحة المنشور الأسطوانة '
+ +'الهرم المخروط الأشكال الثلاثية الأبعاد تمثيل البيانات البياني الإحصائية التمثيلات المتوسطات المدى التباين العينات التجارب الاحتمالية الأحداث المركبة '
+ +'الإنجليزية المترية المعدل مقياس عكسيا الخطوتين باستعمال النماذج الكسرية والعشرية الأولية التحليل العوامل الأكبر المشترك الأصغر تقدير التقريب '
+ +'الأنماط المتتابعات الاستقصاء الاستدلال الهندسي التحويلات الهندسية الانعكاس الانسحاب الدوران التكبير التصغير التشابه التطابق فيثاغورس الجذور التربيعية '
+ +'الأسية الأعداد النسبية غير الضرب والقسمة الجمع والطرح المتباينات المتباينة الميل التغير الطردي والدوال والأسس والعبارات').split(' ');
+const ky84=w=>w.replace(/[ً-ْ]/g,'').replace(/ل[اأإآ]/g,'L').replace(/[سشصض]/g,'S').replace(/[أإآ]/g,'ا');
+const LK84={};LX84.forEach(w=>{const k=ky84(w);LK84[k]=LK84[k]&&LK84[k]!==w?'?':w});
+const fx84=s=>{s=s.replace(/�/g,'').replace(/لا([أإ])/g,'ل$1');if(!/[؀-ۿ]/.test(s))return s;
+ return s.replace(/[؀-ۿً-ْ]+/g,w=>{const b=w.replace(/[ً-ْ]/g,'');if(!/[سشصض]|ل[اأ]/.test(b)||LX84.includes(b))return w;
+  for(const pre of ['','و','ب','ف','ل']){if(pre&&!b.startsWith(pre))continue;const r=LK84[ky84(b.slice(pre.length))];if(r&&r!=='?'&&r!==b.slice(pre.length))return pre+r}return w})};
 async function lines72(d,i){const pg=await d.getPage(i),tc=await pg.getTextContent(),W2=(pg.view[2]+pg.view[0])/2;let items=tc.items.filter(it=>it.str&&it.str.trim());
  {let a=0,b=0;for(const it of items){const t=it.str.normalize('NFKC');if(arN72(t)<2)continue;a+=sc82(t);b+=sc82(flip82(t))}if(b>a)items=items.map(it=>Object.assign({},it,{str:flip82(it.str.normalize('NFKC'))}))}
  /* rows: items whose baselines are within half a line of each other (a word split into pieces stays on one row);
     in a row, right to left by each piece's right edge; touching pieces are joined without a space */
  const mk=xs=>{const rows=[];for(const it of [...xs].sort((a,b)=>b.transform[5]-a.transform[5])){const h=Math.abs(it.transform[3])||10,r=rows.find(r=>Math.abs(r.y-it.transform[5])<=Math.max(r.h,h)*.5);
    if(r){r.its.push(it);r.h=Math.max(r.h,h)}else rows.push({y:it.transform[5],h,its:[it]})}
-  return rows.map(r=>{const row=r.its.sort((a,b)=>(b.transform[4]+(b.width||0))-(a.transform[4]+(a.width||0)));let s='',prev=null;
-   for(const it of row){const h=Math.abs(it.transform[3])||10;if(prev!==null){const gap=prev-(it.transform[4]+(it.width||0));s+=gap>h*2.2?' ¦ ':gap>h*.15?' ':''}s+=it.str;prev=it.transform[4]}return s})};
+  return rows.map(r=>{const row=num84(r.its.sort((a,b)=>(b.transform[4]+(b.width||0))-(a.transform[4]+(a.width||0))));let s='',prev=null;
+   for(const it of row){const h=Math.abs(it.transform[3])||10;if(prev!==null){const gap=prev-(it.transform[4]+(it.width||0));s+=gap>h*2.2?' ¦ ':gap>h*.15?' ':''}s+=it.str;prev=it.transform[4]}return fx84(s)})};
  /* two columns: several rows have Arabic text on both halves of the page; read the right column first */
- const cx=it=>it.transform[4]+(it.width||0)/2,R={};for(const it of items){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||{r:0,l:0});if(arN72(it.str)>=3)R[y][cx(it)>W2?'r':'l']++}
+ const cx=it=>it.transform[4]+(it.width||0)/2,R={};for(const it of items){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||{r:0,l:0});if(arN72(it.str.replace(/[٠-٩]/g,''))>=3)R[y][cx(it)>W2?'r':'l']++}
  if(Object.values(R).filter(v=>v.r&&v.l).length>=3)return[...mk(items.filter(it=>cx(it)>W2)),...mk(items.filter(it=>cx(it)<=W2))];
  return mk(items)}
 const arN72=s=>(String(s).match(/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length;
@@ -210,9 +243,9 @@ function tok81(s){let txt=' '+s.replace(/[.…·_]{2,}/g,' ').replace(/\s+/g,' '
  if(p&&e&&p<=20&&e<=20&&!num&&(m=txt.match(/\s(\d{1,3})\s*$/)||txt.match(/^\s*(\d{1,3})\s/))){num=p+'-'+e;p=+m[1];e=0;cut(m)}
  return{t:txt.replace(/\s+/g,' ').replace(/^[\s\-–:|،]+|[\s\-–:|،]+$/g,'').trim(),p,e,num}}
 const UH81=/^(?:ال)?(فصل|وحدة|باب)(?:\s+(\d{1,2}|الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر))?(?:\s*[:\-–]\s*|\s+|$)(.*)$/;
-function rows81(rows,bk,n){const T=[];let u=null,pendL=null;
+function rows81(rows,bk,n){const T=[];let u=null,pendL=null,lastP=0;
  const unit=(lbl,num,word,title)=>{u={lbl:lbl==='وحدة'?'الوحدة':lbl==='باب'?'الباب':'الفصل',num:num||0,word:word||'',title:title||'',ls:[]};T.push(u)};
- const push=(t,num,p,e)=>{if(!t||t.length>110||p>n+40)return;if(!u)unit('فصل',0,'',bk.name);u.ls.push(num?{n:num,t,p,e:e||0}:{t,p,e:e||0})};
+ const push=(t,num,p,e)=>{if((!t&&!num)||t.length>110||p>n+40)return;if(p)lastP=Math.max(lastP,e||p);if(!u)unit('فصل',0,'',bk.name);u.ls.push(num?{n:num,t,p,e:e||0}:{t,p,e:e||0})};
  for(const row of rows){const raw=row.replace(/¦/g,' ').replace(/[.…·_]{2,}/g,' ').replace(/\s+/g,' ').trim();if(!raw)continue;
   if(/^(الفهرس|فهرس المحتويات|المحتويات|الموضوع|الموضوعات|الصفحة|رقم الصفحة|الموضوع الصفحة|الصفحة الموضوع)$/.test(raw))continue;
   /* heading: «الفصل»، «الفصل ١ الجبر والدوال»، or the title on the next row (with the chapter number beside it) */
@@ -224,6 +257,8 @@ function rows81(rows,bk,n){const T=[];let u=null,pendL=null;
    if(k){if(k[1]){u.num=u.num||+k[1];continue}u.num=u.num||+(k[2]||k[5]||0);u.title=(k[3]||k[4]||k[6]).trim();continue}}
   const x=tok81(row.replace(/¦/g,' '));
   if(x.num&&!x.p){if(pendL)push(pendL.t,pendL.n,0,0);pendL={n:x.num,t:x.t};continue}
+  /* v84: a chapter heading printed as its number and title only («٢ الأعداد الصحيحة»): the number is the next chapter's, and smaller than the pages already listed */
+  if(x.p&&!x.num&&!x.e&&arN72(x.t)>=3&&!/^(التهيئة|اختبار|الاختبار|استكشاف|مراجعة|المقدمة|مقدمة)/.test(x.t)&&x.p===((u&&u.num)||0)+1&&(!lastP||x.p<lastP)){if(pendL){push(pendL.t,pendL.n,0,0);pendL=null}unit('فصل',x.p,'',x.t);continue}
   if(x.p){if(pendL&&!x.num){push((pendL.t+' '+x.t).trim(),pendL.n,x.p,x.e);pendL=null;continue}if(pendL){push(pendL.t,pendL.n,0,0);pendL=null}push(x.t,x.num,x.p,x.e);continue}
   if(pendL){pendL.t=(pendL.t+' '+x.t).trim();continue}}
  if(pendL)push(pendL.t,pendL.n,0,0);
@@ -233,7 +268,7 @@ function rows81(rows,bk,n){const T=[];let u=null,pendL=null;
   for(const l of x.ls)if(l.n){const [a,b]=l.n.split('-').map(Number);l.n=a===ch?a+'-'+b:b===ch?b+'-'+a:l.n}}
  /* page ranges */
  const flat=T.flatMap(x=>x.ls);flat.forEach((l,i)=>{if(!l.p||(l.e&&l.e>=l.p))return;const nx=flat.slice(i+1).find(z=>z.p>l.p);l.e=nx?Math.max(l.p,nx.p-1):l.p});
- return T.map(x=>({u:(x.lbl+' '+(x.num?x.num:x.word)).trim()+(x.title?': '+x.title:''),ls:x.ls.filter(l=>l.t)})).filter(x=>x.ls.length)}
+ return T.map(x=>({u:(x.lbl+' '+(x.num?x.num:x.word)).trim()+(x.title?': '+x.title:''),ls:x.ls.filter(l=>l.t||l.n).map(l=>l.t?l:Object.assign(l,{t:'الدرس '+l.n}))})).filter(x=>x.ls.length)}
 async function text72(d,bk){const n=d.numPages,idx=[];for(let i=1;i<=Math.min(n,40);i++)idx.push(i);for(let i=Math.max(41,n-14);i<=n;i++)idx.push(i);
  const P={};let start=0,guess=0,letters=0;
  for(const i of idx){const L=(await lines72(d,i)).map(nrm72);P[i]=L;const s=L.join(' ');letters+=arN72(s);
