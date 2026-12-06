@@ -7692,5 +7692,64 @@ body.cp44on #wv56{display:block}
 #cp44 .ln{color:#0f8a94}
 #cp44 .sr44r.sel{border-color:#0f8a94!important;background:#eef8fa!important}
 #cp44 .sel .cb,#cp44 .cb[aria-pressed="true"]{background:#0f8a94!important;border-color:#0f8a94!important}
+
+/* ===== v57: class overview with colour meaning: present green, absent red, upcoming tasks gold ===== */
+#cp44 .tl44{gap:12px!important}
+#cp44 .ti44{--tc:#0f8a94;--tb:#e3f6f7;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--tc) 22%,#fff)!important;background:linear-gradient(160deg,var(--tb) 0%,#fff 70%)!important;box-shadow:0 10px 24px -18px var(--tc)!important;padding:14px 16px!important}
+#cp44 .ti44::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:color-mix(in srgb,var(--tc) 10%,transparent);left:-28px;bottom:-34px;pointer-events:none}
+#cp44 .ti44::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tc);opacity:.85}
+#cp44 .ti44 .i{background:var(--tc)!important;color:#fff!important;border-radius:12px!important;box-shadow:0 8px 16px -10px var(--tc)}
+#cp44 .ti44 .t{color:color-mix(in srgb,var(--tc) 55%,#0d2b45)!important;font-weight:700}
+#cp44 .ti44 b{color:var(--tc)!important;font-size:30px!important;font-weight:800!important}
+#cp44 .ti44 small{color:#71859a!important}
+#cp44 .ti44:active{scale:.98}
+#cp44 .tl44 .ti44:nth-child(1){--tc:#0f8a94;--tb:#e3f6f7}
+#cp44 .tl44 .ti44:nth-child(2){--tc:#1f9d63;--tb:#e6f6ee}
+#cp44 .tl44 .ti44:nth-child(3){--tc:#d9534f;--tb:#fdeceb}
+#cp44 .tl44 .ti44:nth-child(4){--tc:#c58a12;--tb:#fff4dc}
+#cp44 .tl44 .ti44:nth-child(5){--tc:#b87a0a;--tb:#fdf0cf}
+#cp44 .tl44 .ti44:nth-child(6){--tc:#5b6fd6;--tb:#eef0fc}
+
+/* cards: each with its own accent */
+#cp44 .ov44 .cd44{position:relative;overflow:hidden;padding-top:16px!important}
+#cp44 .ov44 .cd44::before{content:"";position:absolute;top:0;right:0;width:6px;height:100%;background:var(--ca,#0f8a94);opacity:.9}
+#cp44 .ov44 .cd44 .ch{color:var(--ca,#0f8a94)!important;font-size:17px!important}
+#cp44 .ov44 .cd44 .ch .ct{background:var(--ca,#0f8a94)!important;color:#fff!important}
+#cp44 .ov44 .cd44:has(.pr44){--ca:#0f8a94}
+#cp44 .ov44 .cd44:has(.qa44){--ca:#17414f}
+#cp44 .ov44 .cd44:has(.td44){--ca:#c58a12;background:linear-gradient(170deg,#fff8e8 0%,#fff 55%)!important;border-color:#f3dca8!important}
+#cp44 .ov44 .cd44:has(.ac44){--ca:#5b6fd6}
+
+/* today's periods */
+#cp44 .pr44 li{border-radius:14px!important;border:1px solid #e2edf1;background:#fff;margin-bottom:6px}
+#cp44 .pr44 li.me44{background:linear-gradient(135deg,#e3f6f7,#fff)!important;border-color:#bfe3e5!important;box-shadow:inset -4px 0 0 #0f8a94}
+#cp44 .pr44 li.s-now{background:linear-gradient(135deg,#fff4dc,#fff)!important;border-color:#f3dca8!important;box-shadow:inset -4px 0 0 #f0b34a}
+#cp44 .pr44 li.s-done{opacity:.6}
+#cp44 .pr44 .n{color:#0c6f82!important;font-weight:800}
+#cp44 .ck44.info{background:#e3f6f7!important;color:#0c6f82!important}
+
+/* things to follow up: gold, with a clear dot per kind */
+#cp44 .td44 li button{border-radius:14px!important;background:#fffdf7!important;border:1px solid #f6e3b8!important;margin-bottom:6px}
+#cp44 .td44 .dt{width:12px!important;height:12px!important;border-radius:50%!important;background:#f0b34a!important;box-shadow:0 0 0 4px #f0b34a33}
+#cp44 .td44 .dt.bad,#cp44 .td44 .dt.err{background:#d9534f!important;box-shadow:0 0 0 4px #d9534f2e}
+#cp44 .td44 .dt.ok{background:#1f9d63!important;box-shadow:0 0 0 4px #1f9d632e}
+#cp44 .td44 b{color:#7a5410!important}
+
+/* quick actions: one colour per action */
+#cp44 .qa44 button{--qc:#0f8a94;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--qc) 25%,#fff)!important;background:color-mix(in srgb,var(--qc) 7%,#fff)!important;color:#0d2b45!important;font-weight:700}
+#cp44 .qa44 button svg{color:#fff!important;background:var(--qc);border-radius:10px;padding:6px;width:32px!important;height:32px!important;box-sizing:border-box;box-shadow:0 6px 12px -8px var(--qc)}
+#cp44 .qa44 button[data-v=att]{--qc:#1f9d63}
+#cp44 .qa44 button[data-v=hwnew]{--qc:#c58a12}
+#cp44 .qa44 button[data-v=asnew]{--qc:#b87a0a}
+#cp44 .qa44 button[data-v=stu]{--qc:#0f8a94}
+#cp44 .qa44 button[data-v=part]{--qc:#5b6fd6}
+#cp44 .qa44 button[data-v=note]{--qc:#8a5cc2}
+#cp44 .qa44 button:active{scale:.97}
+
+/* recent activity: participation green, behaviour notes red */
+#cp44 .ac44 li{border-radius:12px;padding-inline:8px}
+#cp44 .ac44 li:nth-child(odd){background:#f8fbfc}
+#cp44 .ac44 .i.part{background:#e6f6ee!important;color:#1f9d63!important}
+#cp44 .ac44 .i.beh{background:#fdeceb!important;color:#d9534f!important}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
