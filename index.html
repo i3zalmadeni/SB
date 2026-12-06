@@ -8437,6 +8437,21 @@ function wipe93(){if(S.wipe93)return;S.wipe93=Date.now();
  for(const k of Object.keys(mem))if(board(k))delD50(k);
  try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(board(k))delD50(k)}}catch(_){}}
 /* ===== end v93 ===== */
+/* ===== v94: نسخة خام للمعلمين (مرة واحدة لكل معلم، بطلب المدير 2026-12-06) =====
+   يحذف كل العمليات: تحضير الحصص والدروس، الواجبات، الحضور والتأخر والاستئذان، التقويمات والدرجات،
+   تقييمات الطلاب (السجل)، أرشيف الحصص، وكتابة السبورة (مفاتيح a: و b: و rs50:).
+   يبقى: الفصول والطلاب (من الإسناد)، جداول الحصص، المقاعد، الكتب وفهارسها وملفاتها، الإعدادات.
+   العلامة S.wipe94 تتزامن مع السحابة فلا يتكرر الحذف. */
+function wipe94(){if(S.wipe94)return;S.wipe94=Date.now();S.wipe93=S.wipe93||S.wipe94;
+ S.lessons=[];
+ for(const c of S.classes){c.plan={};c.pp72={};c.hw=[];c.assess=[];c.grades={}}
+ for(const k of ['att','late','attDays','exc44','attN44','attT44','mk64','arch'])S[k]={};
+ S.act44=[];if(S.cur)S.cur.lessonId=null;saveS();
+ LOG=[];put('log',LOG);sess=null;put('sess',null);
+ const ops=k=>/^(?:a|b|rs50):/.test(k);
+ for(const k of Object.keys(mem))if(ops(k))delD50(k);
+ try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(ops(k))delD50(k)}}catch(_){}}
+/* ===== end v94 ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8447,7 +8462,7 @@ function wipe93(){if(S.wipe93)return;S.wipe93=Date.now();
  saveS();
  LOG=(await get('log'))||[];sess=await get('sess');seedHistory();
  if(!S.v6){S.v6=1;for(const b of S.behaviors.neg)if(RENAME[b.n])b.n=RENAME[b.n];for(const l of LOG)if(RENAME[l.reason])l.reason=RENAME[l.reason];S.behaviors.neg=S.behaviors.neg.filter((b,i,a)=>a.findIndex(x=>x.n===b.n)===i);for(const c of S.classes)if(c.sample&&!c.time)c.time=c.id==='c5b'?'09:15':'07:30';put('log',LOG);saveS()}
- v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();wipe93();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
+ v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();wipe93();wipe94();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
  if(document.fonts)document.fonts.ready.then(redraw);
 })().catch(e=>{window.sp74done&&sp74done();throw e});
 {const _l=lay26;lay26=function(){if(!S||!S.settings)return;return _l.apply(this,arguments)}}
