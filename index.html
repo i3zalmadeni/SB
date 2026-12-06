@@ -3395,14 +3395,15 @@ function merge(S){
  const ph=applyPhoto(S);
  const pack=LS('lawh.classes');if(!auth||!pack||!S||!S.classes)return ph;
  const list=pack.list,ids=new Set(list.map(c=>c.id));let ch=false;
- const keep=S.classes.filter(c=>!(c.sample||(c.core&&!ids.has(c.id))));if(keep.length!==S.classes.length)ch=true;
+ // الفصول من إسناد النواة فقط: يُحذف أي فصل آخر على الجهاز (فصل جديد، تجريبي، أو لمعلم آخر)
+ const keep=S.classes.filter(c=>ids.has(c.id));if(keep.length!==S.classes.length)ch=true;
  for(const n of list){let c=keep.find(x=>x.id===n.id);
   if(!c){c={id:n.id,name:n.name,students:[],plan:{}};keep.push(c);ch=true}
   const old=new Map((c.students||[]).map(s=>[s.id,s]));
   const st=n.students.map(s=>({...(old.get(s.id)||{}),id:s.id,name:s.name,...(s.no?{no:s.no}:{})}));
   if(JSON.stringify(st)!==JSON.stringify(c.students)||c.name!==n.name){ch=true;c.students=st;c.name=n.name}
   c.core={section_id:n.section_id,subject_code:n.subject_code,subject:n.subject};if(c.subject!==n.subject){c.subject=n.subject;ch=true}}
- if(!keep.length)return ph; // لا إسناد: نترك فصول الجهاز كما هي
+ if(!keep.length){S.classes=[];S.cur=S.cur||{};if(S.cur.classId!=null){S.cur.classId=null;ch=true}return ch||ph} // لا إسناد: لا فصول
  S.settings=S.settings||{};const tp=S.settings.teacher=S.settings.teacher||{name:'',spec:'',photo:''};
  if(me&&me.full_name&&!tp.name){tp.name=me.full_name.split(' ').slice(0,2).join(' ');ch=true}
  if(!tp.spec){const sj=[...new Set(list.map(c=>c.subject))].join('، ');if(sj){tp.spec=sj;ch=true}}
