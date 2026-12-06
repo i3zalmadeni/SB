@@ -518,3 +518,7 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .at64 .hn58{margin:10px 22px 0}
 .at64 .ft59{gap:8px}
 .g63{table-layout:fixed}.g63 thead th:first-child{width:84px}
+/* v65: seats view inside the students tab */
+.seat65{margin-top:6px;background:#fff;border:1px solid #e2edf1;border-radius:22px;padding:14px;box-shadow:0 14px 30px -26px #0d2b45}
+.sh65{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#71859a;font-size:13.5px}
+.seat65 .desk[data-sid2]{cursor:pointer}

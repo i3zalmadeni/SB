@@ -210,8 +210,9 @@ function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</e
  if(qs)L=L.filter(x=>(N43?N43(x.s.name):x.s.name).includes(qs));
  if(q.f==='flag')L=L.filter(x=>x.f.length);else if(q.f!=='all')L=L.filter(x=>(x.st||'none')===q.f);
  if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
- const head=h.slice(0,i).replace(/<div class="fc44">[\s\S]*?<\/div>/,'').replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' جدول</button></div><button class="bt44 ');
+ const head=h.slice(0,i).replace(/<div class="fc44">[\s\S]*?<\/div>/,'').replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' جدول</button><button class="'+(sv61==='seat'?'on':'')+'" data-sv61="seat">'+ic('seats',16)+' المقاعد</button></div><button class="bt44 ');
  const face=x=>`<span class="fc" style="--av:${avc(x.s.id)}">${faceOf(x.s.id)}</span>`,chip=x=>x.st?chip44(ST44[x.st]):'<span class="ck44 mut">لم يُسجَّل</span>';
+ if(sv61==='seat')return head+`<div class="seatv seat65"><div class="sh65"><span>المس الطالب لفتح ملفه.</span><button class="bt44 sm" data-a="old" data-v="seats">${ic('seats',15)} ترتيب المقاعد</button></div>${roomHTML(c,{mode:'class'})}</div>`;
  if(sv61==='card')return head+`<div class="cg61" role="list">${L.map(x=>{const t=stat61(c,x.s.id);return `<article role="listitem" class="cd61"><button class="ct61" data-a="file" data-v="${x.s.id}" aria-label="ملف ${esc(x.s.name)}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}${x.f.length?`<span class="fg44" title="${esc(x.f.map(f=>f[1]).join('، '))}">${ic('alert',13)} ${x.f.length}</span>`:''}</button>
   <div class="st61">${rows61(t)}</div>
   <footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">تفاصيل</button></footer></article>`}).join('')}</div>`;
@@ -288,3 +289,8 @@ AT64.addEventListener('click',e=>{if(e.target===AT64||e.target.closest('[data-at
  ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>clearTimeout(t64),true));
  document.addEventListener('click',e=>{if(fired64&&e.target.closest('#rail [data-rm="att"]')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest('#rail [data-rm="att"]'))e.preventDefault()},true)}
+/* ===== v65: seats view in the students tab (classroom with desks); every period starts with «من الحاضر اليوم؟» ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [data-sid2]');if(!b)return;e.stopPropagation();e.preventDefault();CP.tab='stu';CP.stu=b.dataset.sid2;CP.ssec='info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0},true);
+document.addEventListener('click',e=>{if(e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
+{const _s=startPeriod;startPeriod=function(cid){const r=_s.apply(this,arguments),c=S.classes.find(x=>x.id===cid);
+ Promise.resolve(r).then(()=>{try{if(c&&c.students.length&&$('#attF').hidden)attFull()}catch(_){}});return r}}
