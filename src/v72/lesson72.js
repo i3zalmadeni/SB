@@ -154,3 +154,33 @@ async function text72(d,bk){const n=d.numPages,idx=[...Array(Math.min(n,24)).key
   const m=ln.match(/^(.*?\D)\s*(\d{1,3})$/)||ln.match(/^(\d{1,3})\s*(\D.*)$/);let t,p=0;if(m){if(/^\d/.test(m[1])){p=+m[1];t=m[2]}else{t=m[1];p=+m[2]}}else t=ln;t=t.replace(/[\s\-–:|]+$/,'').replace(/^[\s\-–:|]+/,'').trim();
   if(!t||t.length>80||p>n+20)continue;if(isU72(t)){T.push({u:t,ls:[]});continue}if(!p)continue;if(!T.length)T.push({u:bk.name,ls:[]});T[T.length-1].ls.push({t,p})}
  return T.filter(u=>u.ls.length)}
+
+/* ===== v75: أرشيف الدروس = تقويم الشهر، وفي كل يوم «لسان» لكل حصة مؤرشفة (الفصل، الدرس، التاريخ، عدد الحضور).
+   الضغط على اللسان يكبّره فتظهر تفاصيل الحصة كاملة تحت أسبوعها (السبورات، الحضور، المشاركون، الواجب)، والضغط مرة أخرى يطويه. ===== */
+let ar75=null;
+function attOf75(c,day){const took=((S.attDays||{})[c.id]||[]).includes(day);if(!took)return null;const ab=(S.att[day+':'+c.id]||[]);return{p:c.students.filter(s=>!ab.includes(s.id)).length,n:c.students.length}}
+archHTML=function(c){const M=taught31(c),td=today();
+ const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+arM31);const y=base.getFullYear(),mo=base.getMonth(),nd=new Date(y,mo+1,0).getDate();
+ const inM=Object.keys(M).filter(k=>{const x=pd31d(k);return x.getMonth()===mo&&x.getFullYear()===y});
+ const wkEnd=inM.some(k=>pd31d(k).getDay()>4),cols=wkEnd?[0,1,2,3,4,5,6]:[0,1,2,3,4];
+ if(ar75&&!inM.includes(ar75.split('|')[0]))ar75=null;
+ const cnt=inM.reduce((a,k)=>a+Math.max(1,M[k].size),0),mName=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{month:'long',year:'numeric'}).format(base);
+ const weeks=[];let w=null;for(let d=1;d<=nd;d++){const x=new Date(y,mo,d,12);if(!w||x.getDay()===0){w=Array(7).fill(null);weeks.push(w)}w[x.getDay()]=x}
+ const rows=weeks.filter(wk=>cols.some(i=>wk[i])).map(wk=>{let open='';
+  const cells=cols.map(i=>{const x=wk[i];if(!x)return '<div class="c75 out"></div>';const k=dk(x),ls=M[k]?[...M[k]]:null,ids=ls&&ls.length?ls:ls?['']:[];
+   const tabs=ids.map(lid=>{const l=S.lessons.find(z=>z.id===lid),key=k+'|'+lid,on=ar75===key,a=attOf75(c,k);if(on)open=recHTML31(c,k,[lid||'x']);
+    return `<button class="t75${on?' on':''}" data-ar75="${key}" aria-expanded="${on}"><span class="cl">${esc(c.name)}</span><b>${l?esc(l.title):'حصة'}</b><small>${dateLbl(k).w} ${dateLbl(k).h}</small><em>${ic('people',13)} ${a?`${ar(a.p)}/${ar(a.n)}`:'—'}</em></button>`}).join('');
+   return `<div class="c75${k===td?' td':''}${ids.length?' has':''}"><i>${ar(x.getDate())}<span> ${DAYS[x.getDay()]}</span></i>${tabs}</div>`}).join('');
+  return `<div class="wr75" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cells}</div>${open?`<div class="dt75"><button class="x75" data-ar75x aria-label="طي التفاصيل">${ic('x55',16)} طيّ</button>${open}</div>`:''}`}).join('');
+ return `<div class="ar75" style="--cc:${ccOf(c)}"><header><button data-arm="-1" aria-label="الشهر السابق">${ic('chev',16)}</button><div><b>${mName}</b><small>${cnt?`${cnt72(cnt,'حصة واحدة','حصتان','حصص','حصة')} مؤرشفة`:'لا حصص مؤرشفة في هذا الشهر'}</small></div><button data-arm="1" aria-label="الشهر التالي" ${arM31>=0?'disabled':''} class="nx">${ic('chev',16)}</button></header>
+ <div class="wd75" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.map(i=>`<i>${DAYS[i]}</i>`).join('')}</div>${rows}
+ ${Object.keys(M).length?'':'<p class="e31">حين تُدرّس حصة يُحفظ هنا كل ما جرى فيها: الدرس والسبورات والحضور والمشاركات والواجب.</p>'}</div>`};
+/* lessons are found by id; a day with no lesson keeps the plain «حصة» card */
+{const _r=recHTML31;recHTML31=function(c,day,ls){return _r(c,day,ls.map(x=>x==='x'?'':x))}}
+$('#classv').addEventListener('click',e=>{const b=e.target.closest('[data-ar75],[data-ar75x]');if(!b)return;e.stopPropagation();
+ ar75='ar75x' in b.dataset||ar75===b.dataset.ar75?null:b.dataset.ar75;renderClassv()},true);
+/* the archive's board thumbnails, also in the copy shown inside the class page */
+function fill75(){const P=$('#cp44');if(!P||P.hidden||CP.tab!=='ls')return;P.querySelectorAll('.ls67 .bd31[data-ark]').forEach(async el=>{const [cid,day,lid]=el.dataset.ark.split(':');const b=await get('a:'+cid+':'+day+':'+lid);
+ if(!b){el.innerHTML='<p class="e31">لم تُكتب سبورة في هذه الحصة.</p>';return}el.innerHTML='';b.pages.forEach((pg,i)=>{const bt=document.createElement('button');bt.className='th31';bt.dataset.vw75=i;const tc=thumb(pg);tc.style.background=bgCss31(pg.bgK||b.bg,180/W);bt.append(tc);const s=document.createElement('span');s.textContent=pg.nm||('صفحة '+(i+1));bt.append(s);bt.onclick=()=>viewer31(b,i);el.append(bt)})})}
+{const _rt=rtab44;rtab44=function(){const r=_rt.apply(this,arguments);try{fill75()}catch(_){}return r}}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp44 .ls67 .bd31 .th31');if(!b)return;e.stopPropagation();e.preventDefault();b.onclick&&b.onclick()},true);

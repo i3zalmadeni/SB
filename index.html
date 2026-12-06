@@ -7920,6 +7920,36 @@ async function text72(d,bk){const n=d.numPages,idx=[...Array(Math.min(n,24)).key
   const m=ln.match(/^(.*?\D)\s*(\d{1,3})$/)||ln.match(/^(\d{1,3})\s*(\D.*)$/);let t,p=0;if(m){if(/^\d/.test(m[1])){p=+m[1];t=m[2]}else{t=m[1];p=+m[2]}}else t=ln;t=t.replace(/[\s\-–:|]+$/,'').replace(/^[\s\-–:|]+/,'').trim();
   if(!t||t.length>80||p>n+20)continue;if(isU72(t)){T.push({u:t,ls:[]});continue}if(!p)continue;if(!T.length)T.push({u:bk.name,ls:[]});T[T.length-1].ls.push({t,p})}
  return T.filter(u=>u.ls.length)}
+
+/* ===== v75: أرشيف الدروس = تقويم الشهر، وفي كل يوم «لسان» لكل حصة مؤرشفة (الفصل، الدرس، التاريخ، عدد الحضور).
+   الضغط على اللسان يكبّره فتظهر تفاصيل الحصة كاملة تحت أسبوعها (السبورات، الحضور، المشاركون، الواجب)، والضغط مرة أخرى يطويه. ===== */
+let ar75=null;
+function attOf75(c,day){const took=((S.attDays||{})[c.id]||[]).includes(day);if(!took)return null;const ab=(S.att[day+':'+c.id]||[]);return{p:c.students.filter(s=>!ab.includes(s.id)).length,n:c.students.length}}
+archHTML=function(c){const M=taught31(c),td=today();
+ const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+arM31);const y=base.getFullYear(),mo=base.getMonth(),nd=new Date(y,mo+1,0).getDate();
+ const inM=Object.keys(M).filter(k=>{const x=pd31d(k);return x.getMonth()===mo&&x.getFullYear()===y});
+ const wkEnd=inM.some(k=>pd31d(k).getDay()>4),cols=wkEnd?[0,1,2,3,4,5,6]:[0,1,2,3,4];
+ if(ar75&&!inM.includes(ar75.split('|')[0]))ar75=null;
+ const cnt=inM.reduce((a,k)=>a+Math.max(1,M[k].size),0),mName=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{month:'long',year:'numeric'}).format(base);
+ const weeks=[];let w=null;for(let d=1;d<=nd;d++){const x=new Date(y,mo,d,12);if(!w||x.getDay()===0){w=Array(7).fill(null);weeks.push(w)}w[x.getDay()]=x}
+ const rows=weeks.filter(wk=>cols.some(i=>wk[i])).map(wk=>{let open='';
+  const cells=cols.map(i=>{const x=wk[i];if(!x)return '<div class="c75 out"></div>';const k=dk(x),ls=M[k]?[...M[k]]:null,ids=ls&&ls.length?ls:ls?['']:[];
+   const tabs=ids.map(lid=>{const l=S.lessons.find(z=>z.id===lid),key=k+'|'+lid,on=ar75===key,a=attOf75(c,k);if(on)open=recHTML31(c,k,[lid||'x']);
+    return `<button class="t75${on?' on':''}" data-ar75="${key}" aria-expanded="${on}"><span class="cl">${esc(c.name)}</span><b>${l?esc(l.title):'حصة'}</b><small>${dateLbl(k).w} ${dateLbl(k).h}</small><em>${ic('people',13)} ${a?`${ar(a.p)}/${ar(a.n)}`:'—'}</em></button>`}).join('');
+   return `<div class="c75${k===td?' td':''}${ids.length?' has':''}"><i>${ar(x.getDate())}<span> ${DAYS[x.getDay()]}</span></i>${tabs}</div>`}).join('');
+  return `<div class="wr75" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cells}</div>${open?`<div class="dt75"><button class="x75" data-ar75x aria-label="طي التفاصيل">${ic('x55',16)} طيّ</button>${open}</div>`:''}`}).join('');
+ return `<div class="ar75" style="--cc:${ccOf(c)}"><header><button data-arm="-1" aria-label="الشهر السابق">${ic('chev',16)}</button><div><b>${mName}</b><small>${cnt?`${cnt72(cnt,'حصة واحدة','حصتان','حصص','حصة')} مؤرشفة`:'لا حصص مؤرشفة في هذا الشهر'}</small></div><button data-arm="1" aria-label="الشهر التالي" ${arM31>=0?'disabled':''} class="nx">${ic('chev',16)}</button></header>
+ <div class="wd75" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.map(i=>`<i>${DAYS[i]}</i>`).join('')}</div>${rows}
+ ${Object.keys(M).length?'':'<p class="e31">حين تُدرّس حصة يُحفظ هنا كل ما جرى فيها: الدرس والسبورات والحضور والمشاركات والواجب.</p>'}</div>`};
+/* lessons are found by id; a day with no lesson keeps the plain «حصة» card */
+{const _r=recHTML31;recHTML31=function(c,day,ls){return _r(c,day,ls.map(x=>x==='x'?'':x))}}
+$('#classv').addEventListener('click',e=>{const b=e.target.closest('[data-ar75],[data-ar75x]');if(!b)return;e.stopPropagation();
+ ar75='ar75x' in b.dataset||ar75===b.dataset.ar75?null:b.dataset.ar75;renderClassv()},true);
+/* the archive's board thumbnails, also in the copy shown inside the class page */
+function fill75(){const P=$('#cp44');if(!P||P.hidden||CP.tab!=='ls')return;P.querySelectorAll('.ls67 .bd31[data-ark]').forEach(async el=>{const [cid,day,lid]=el.dataset.ark.split(':');const b=await get('a:'+cid+':'+day+':'+lid);
+ if(!b){el.innerHTML='<p class="e31">لم تُكتب سبورة في هذه الحصة.</p>';return}el.innerHTML='';b.pages.forEach((pg,i)=>{const bt=document.createElement('button');bt.className='th31';bt.dataset.vw75=i;const tc=thumb(pg);tc.style.background=bgCss31(pg.bgK||b.bg,180/W);bt.append(tc);const s=document.createElement('span');s.textContent=pg.nm||('صفحة '+(i+1));bt.append(s);bt.onclick=()=>viewer31(b,i);el.append(bt)})})}
+{const _rt=rtab44;rtab44=function(){const r=_rt.apply(this,arguments);try{fill75()}catch(_){}return r}}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp44 .ls67 .bd31 .th31');if(!b)return;e.stopPropagation();e.preventDefault();b.onclick&&b.onclick()},true);
 /* ===== end v72 ===== */
 /* v68: الجوال. يضيف الصنف ph68 على <html> عندما تكون الشاشة جوالًا عموديًا،
    فتُعرض الرئيسية عمودًا واحدًا قابلًا للتمرير دون تصغير، ويُطوى الشريط الجانبي في السبورة افتراضيًا. */
@@ -8618,6 +8648,9 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .lz72 button.on{background:#e3f4f5;border-color:#0f8a94}.lz72 button.on .k{background:#0f8a94;border-color:#0f8a94;color:#fff}
 .ot72{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px dashed #b9cdd1;background:none;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;color:#17414f}
 #cp44 .ls67 .wk32{display:none}
+/* v75: بلا «رحلة الدروس»؛ بطاقة درس اليوم بعرض الصفحة */
+#cp44 .ls67 .jr32{display:none}
+#cp44 .ls67 .gr32{grid-template-columns:1fr}
 /* إعدادات الفصل: الكتاب وفهرسه */
 .sx72{padding:14px 22px 18px;border-top:1px solid #eef3f5}
 .sx72 h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;color:#17414f}.sx72 h4 svg{color:#0f8a94}
@@ -8637,6 +8670,33 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 @media (max-width:899px){.bd72.two{grid-template-columns:1fr}}
 @media (max-width:640px){.pl72{padding:14px 12px;border-radius:18px}.dy72{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.d72{scroll-snap-align:start}
  .s72{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"o c a" "l l l";row-gap:6px}.s72 .o72{grid-area:o;min-width:70px}.s72 .c72{grid-area:c}.s72 .l72{grid-area:l;padding-top:6px;border-top:1px dashed #e3ecee}.s72>svg{grid-area:a}}
+/* v75: أرشيف الدروس بالتقويم والألسنة */
+#cp44 .ls67 svg{pointer-events:none}
+.ar75{background:#fff;border:1px solid #e3ecee;border-radius:22px;padding:16px;box-shadow:0 1px 2px #0d2b450a,0 14px 30px -22px #0d2b4540;color:#0D2B45}
+.ar75>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ar75>header div{text-align:center}.ar75>header b{display:block;font-size:18px;color:#17414f}.ar75>header small{color:#5d7380;font-size:12.5px}
+.ar75>header button{width:38px;height:38px;border-radius:12px;border:1px solid #e3ecee;background:#f4f8f8;display:grid;place-items:center;cursor:pointer;color:#17414f}
+.ar75>header button:not(.nx) svg{transform:scaleX(-1)}.ar75>header button:disabled{opacity:.35;cursor:default}
+.wd75{display:grid;gap:6px;margin-bottom:6px}.wd75 i{font-style:normal;text-align:center;font-size:12.5px;font-weight:800;color:#5d7380}
+.wr75{display:grid;gap:6px;margin-bottom:6px}
+.c75{min-height:74px;border:1px solid #eef3f5;background:#f8fbfb;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.c75>i{font-style:normal;font-size:12.5px;font-weight:800;color:#8a9aa3}.c75>i span{display:none}
+.c75.out{background:none;border-color:transparent}
+.c75.td{border-color:#f0b34a;box-shadow:inset 0 0 0 1px #f0b34a}.c75.td>i{color:#b07a12}
+.c75.has{background:#fff}
+.t75{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:1px;width:100%;border-radius:10px;padding:6px 8px;background:linear-gradient(135deg,#e6f5f6,#d6eef0);border-inline-start:4px solid var(--cc,#0f8a94);min-width:0}
+.t75 .cl{font-size:10.5px;font-weight:800;color:#0f8a94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t75 b{font-size:13px;color:#17414f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t75 small{font-size:11px;color:#5d7380}
+.t75 em{font-style:normal;font-size:11.5px;font-weight:800;color:#2f7a4b;display:flex;align-items:center;gap:3px}
+.t75:hover{filter:brightness(.98)}.t75:focus-visible{outline:2px solid #0f8a94;outline-offset:1px}
+.t75.on{background:linear-gradient(135deg,#0f8a94,#0c6f82);color:#fff}.t75.on .cl,.t75.on b,.t75.on small,.t75.on em{color:#fff}
+.dt75{position:relative;margin:4px 0 12px;border:1px solid #bfe0e3;border-radius:18px;background:#f8fbfb;padding:12px;animation:dt75 .2s ease-out}
+@keyframes dt75{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dt75 .x75{position:absolute;top:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:4px;border:1px solid #d7e3e6;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;color:#17414f;cursor:pointer;z-index:1}
+.dt75 .rc31{margin:0;box-shadow:none;border:0;background:none}
+.dt75 .rc31 .rh{padding-inline-start:70px}
+@media (max-width:640px){.wd75{display:none}.wr75{display:flex!important;flex-direction:column;gap:6px;margin:0 0 6px}.c75{min-height:0}.c75:not(.has){display:none}.c75>i span{display:inline}.dt75 .rc31 .rh{padding-inline-start:0;padding-top:34px}}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
