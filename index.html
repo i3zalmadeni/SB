@@ -8347,6 +8347,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f77]');if(
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('#cp44 .gb77 input[data-i="gb"]'))return;const v=t.value,mx=+t.max||1;t.className='gi44 l'+(v===''?'n':lvI77(+v/mx))});
 document.addEventListener('click',e=>{const b=e.target.closest('#cp44 [data-a="hwo"],#cp44 [data-a="hwback"],#cp44 [data-a="tab"]');if(b)F77.hs='all'},true);
 /* v77-end */
+/* ===== v87: صورة الرئيسية = لوح صفي متحرك يرسمه التطبيق (SVG)، بدل الصورة الثابتة: سبورة يكتب عليها القلم، أعمدة تنمو، علامة صح، وطلاب يتفاعلون ===== */
+const ART86=`<svg class="art86" viewBox="0 0 420 210" role="img" aria-label="سبورة ذكية في فصل: قلم يكتب، ورسم بياني ينمو، وطلاب يتفاعلون">
+ <defs><linearGradient id="bd86" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18a4ab"/><stop offset="1" stop-color="#0c6f82"/></linearGradient>
+ <linearGradient id="sc86" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef8f9"/></linearGradient></defs>
+ <g class="fl86"><circle cx="40" cy="40" r="22" fill="#f0b34a" opacity=".18"/><circle cx="392" cy="30" r="14" fill="#0f8a94" opacity=".15"/><circle cx="380" cy="168" r="9" fill="#f0b34a" opacity=".3"/></g>
+ <rect x="70" y="20" width="270" height="150" rx="18" fill="url(#bd86)"/>
+ <rect x="80" y="30" width="250" height="130" rx="12" fill="url(#sc86)"/>
+ <rect x="190" y="170" width="30" height="16" fill="#17414f" opacity=".85"/><rect x="160" y="184" width="90" height="8" rx="4" fill="#17414f"/>
+ <g class="br86"><rect x="98" y="110" width="16" height="36" rx="4" fill="#0f8a94"/><rect x="122" y="96" width="16" height="50" rx="4" fill="#18a4ab"/><rect x="146" y="80" width="16" height="66" rx="4" fill="#f0b34a"/></g>
+ <line x1="92" y1="146" x2="172" y2="146" stroke="#17414f" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+ <path class="ln86" d="M190 128 C210 70 230 140 252 92 S292 60 312 74" fill="none" stroke="#0c6f82" stroke-width="5" stroke-linecap="round"/>
+ <text class="tx86" x="262" y="56" text-anchor="middle" direction="rtl" font-family="Tajawal,sans-serif" font-size="20" font-weight="800" fill="#17414f">٢ + ٣ = ٥</text>
+ <g class="ck86"><circle cx="296" cy="132" r="15" fill="#2fae74"/><path d="M288 132l6 6 10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="pn86"><g transform="rotate(35)"><rect x="-4" y="-34" width="8" height="30" rx="3" fill="#17414f"/><rect x="-4" y="-38" width="8" height="6" rx="2" fill="#f0b34a"/><path d="M-4 -4 L0 6 L4 -4Z" fill="#0c6f82"/></g></g>
+ <g class="st86"><g class="s1"><circle cx="30" cy="150" r="11" fill="#f0b34a"/><rect x="16" y="163" width="28" height="30" rx="12" fill="#0f8a94"/></g>
+  <g class="s2"><circle cx="370" cy="110" r="11" fill="#0c6f82"/><rect x="356" y="123" width="28" height="30" rx="12" fill="#f0b34a"/></g>
+  <g class="s3"><circle cx="388" cy="176" r="9" fill="#17414f"/><rect x="377" y="187" width="22" height="20" rx="9" fill="#18a4ab"/></g></g>
+ <g class="hd86"><path d="M370 82 l0 -14" stroke="#0c6f82" stroke-width="3" stroke-linecap="round"/><circle cx="370" cy="64" r="5" fill="#f0b34a"/></g>
+ <path class="sp86" d="M52 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f0b34a"/>
+</svg>`;
+function art86(){const h=document.querySelector('.hero53');if(!h||h.querySelector('.art86'))return;h.insertAdjacentHTML('afterbegin',ART86)}
+{const _v=openVeil;openVeil=function(){const r=_v.apply(this,arguments);try{art86()}catch(_){}return r}}
+/* ===== end v87 art ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -9338,6 +9361,32 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
 .l54 .hero53{background-position:left 12px center!important}
 @media (orientation:portrait){.l54 .hero53{padding-top:150px!important;background-size:auto 140px!important}.l54 .cg29{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .ph68 .l54 .cg29,.ph68 .cg29{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* v87: الصورة المتحركة بدل الصورة الثابتة */
+.l54 .hero53,.hero53{background:linear-gradient(90deg,#fff 0,#fff 60%,#f4f9fa 100%)!important}
+.hero53 .art86{position:absolute;left:14px;top:50%;translate:0 -50%;height:calc(100% - 16px);max-height:200px;width:auto;max-width:42%;pointer-events:none;z-index:0}
+.hero53>*:not(.art86){position:relative;z-index:1}.hero53>.hbrand{position:absolute}
+.art86 .ln86{stroke-dasharray:200;stroke-dashoffset:200;animation:ln86 6s ease-in-out infinite}
+@keyframes ln86{0%,8%{stroke-dashoffset:200}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:200;opacity:0}}
+.art86 .pn86{offset-path:path("M190 128 C210 70 230 140 252 92 S292 60 312 74");offset-rotate:0deg;animation:pn86 6s ease-in-out infinite}
+@keyframes pn86{0%,8%{offset-distance:0%}45%{offset-distance:100%}60%{offset-distance:100%;translate:0 0}75%,100%{offset-distance:0%;translate:0 0}}
+.art86 .br86 rect{transform-box:fill-box;transform-origin:bottom;animation:br86 6s ease-out infinite}
+.art86 .br86 rect:nth-child(2){animation-delay:.25s}.art86 .br86 rect:nth-child(3){animation-delay:.5s}
+@keyframes br86{0%,10%{scale:1 .1}35%,88%{scale:1 1}100%{scale:1 .1}}
+.art86 .ck86{transform-box:fill-box;transform-origin:center;animation:ck86 6s ease-out infinite}
+@keyframes ck86{0%,48%{scale:0;opacity:0}56%{scale:1.2;opacity:1}62%,88%{scale:1;opacity:1}100%{scale:0;opacity:0}}
+.art86 .tx86{animation:tx86 6s ease-in-out infinite}
+@keyframes tx86{0%,20%{opacity:0}35%,88%{opacity:1}100%{opacity:0}}
+.art86 .s1,.art86 .s2,.art86 .s3{transform-box:fill-box;transform-origin:bottom;animation:nd86 3s ease-in-out infinite}
+.art86 .s2{animation-delay:.6s}.art86 .s3{animation-delay:1.2s}
+@keyframes nd86{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.art86 .hd86{transform-box:fill-box;transform-origin:bottom;animation:hd86 6s ease-in-out infinite}
+@keyframes hd86{0%,50%{opacity:0;scale:1 .3}58%,85%{opacity:1;scale:1 1}100%{opacity:0}}
+.art86 .sp86{transform-box:fill-box;transform-origin:center;animation:sp86 2.4s ease-in-out infinite}
+@keyframes sp86{0%,100%{scale:.7;opacity:.5;rotate:0deg}50%{scale:1.15;opacity:1;rotate:45deg}}
+.art86 .fl86 circle{animation:nd86 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.art86 *{animation:none!important}.art86 .ln86{stroke-dashoffset:0}.art86 .ck86,.art86 .tx86,.art86 .hd86{opacity:1}}
+@media (orientation:portrait){.hero53 .art86{left:50%;top:60px;translate:-50% 0;height:136px;max-width:90%}.l54 .hero53{padding-top:206px!important}}
+.ph68 .hero53 .art86{left:50%;top:60px;translate:-50% 0;height:140px;max-width:92%}.ph68 .l54 .hero53,.ph68 .hero53{padding-top:206px!important}
 </style>
 <style id="v77">/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
 #cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}
