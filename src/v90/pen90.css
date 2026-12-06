@@ -1,0 +1,8 @@
+/* ===== v90: الكتابة بالقلم ===== */
+#c,#live,#board{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* أثناء الكتابة: لا تمويه خلف الأدوات ولا حركات مستمرة فوق اللوح (كانت تُثقل الآيباد مع كل إطار) */
+body.writing .ui,body.writing #tray,body.writing #clock,body.writing .pill,body.writing .ib,body.writing #homeB{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.writing .wv78,body.writing .wv78 *,body.writing .wv36,body.writing .wv36 *,body.writing .cap31,body.writing .cap31 *{animation-play-state:paused!important}
+/* مسح البطاقات بالكاميرا: طبقة الرسم فوق صورة الكاميرا كانت تأخذ تنسيق بطاقة «.ov» البيضاء فتغطي الصورة */
+.scan canvas.ov{background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important;display:block!important;min-width:0}
+/* ===== end v90 ===== */
