@@ -7694,6 +7694,20 @@ document.addEventListener('click',e=>{const box=e.target.closest('#cp44 .ls67');
 {const _s=sched59;sched59=function(){_s();SCH59.querySelectorAll('.sx64').forEach((x,i)=>{if(i>0)x.remove()})}}
 let lsN67=0;
 {const _ob=openBoard;openBoard=function(){if(lsN67&&Date.now()-lsN67<10*60e3&&CP.tab==='ls'&&!$('#cp44').hidden){lsN67=0;const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y;toast('حُفظ الدرس');return Promise.resolve()}return _ob.apply(this,arguments)}}
+/* v68: الجوال. يضيف الصنف ph68 على <html> عندما تكون الشاشة جوالًا عموديًا،
+   فتُعرض الرئيسية عمودًا واحدًا قابلًا للتمرير دون تصغير، ويُطوى الشريط الجانبي في السبورة افتراضيًا. */
+const PH68=()=>Math.min(innerWidth,innerHeight)<600&&innerWidth<innerHeight;
+function ph68(){document.documentElement.classList.toggle('ph68',PH68())}
+ph68();addEventListener('resize',ph68);
+/* السبورة على الجوال: الشريط الجانبي (درس اليوم والأدوات) مطوي افتراضيًا ليتّسع اللوح،
+   ويُفتح بزر الحافة أو عند فتح أداة. الحالة خاصة بهذا الجهاز ولا تغيّر إعداد الآيباد. */
+{let open68=false;
+ const sw=f=>function(){if(!PH68()||!S||!S.settings)return f.apply(this,arguments);const o=S.settings.side45hide;S.settings.side45hide=!open68;try{return f.apply(this,arguments)}finally{S.settings.side45hide=o}};
+ renderSide31=sw(renderSide31);tab45=sw(tab45);lay26=sw(lay26);
+ let was=PH68();addEventListener('resize',()=>{const n=PH68();if(n===was)return;was=n;if(document.body.classList.contains('ws26')){try{renderSide31();lay26()}catch(_){}}});
+ {const _o=openW31;openW31=function(){if(PH68())open68=true;return sw(_o).apply(this,arguments)}}
+ document.getElementById('tab45').addEventListener('click',e=>{if(!PH68())return;e.stopImmediatePropagation();open68=!open68;if(open68)renderSide31();else{document.getElementById('side31').hidden=true;tab45()}lay26()},true)}
+
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8254,5 +8268,44 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .seat65 .wkbar .btn{font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid #d6e3e8;background:#fff;color:#17414f;cursor:pointer}
 .seat65 .wkbar .btn.pri{background:linear-gradient(135deg,#18a4ab,#0c6f82);color:#fff;border-color:transparent}
 .seat65 .desk.pick{outline:3px solid #f0b34a;outline-offset:2px;border-radius:16px}
+</style>
+<style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
+.ph68 .home29,.ph68 .home29.l37{zoom:1!important}
+.ph68 #veil.v53{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+.ph68 .home29.l37{display:flex!important;flex-direction:column;height:auto!important;min-height:100%!important;overflow:visible!important;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+.ph68 .l37 .sd37{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;padding:14px!important;flex:none}
+.ph68 .l37 .sd37 .pf53{grid-column:1/-1;flex-direction:row!important;align-items:center;text-align:start;gap:12px}
+.ph68 .l37 .sd37 .dt53{grid-column:1/-1}
+.ph68 .l37 .sd37 .day29{grid-column:1/-1;flex:none}
+.ph68 .l37 .sd37 .pl29{flex-direction:row!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+.ph68 .l37 .sd37 .pl29>*{flex:0 0 auto;min-width:118px;scroll-snap-align:start}
+.ph68 .l37 .sd37 .ac54{grid-column:1/-1}
+.ph68 .l37 .mn37{display:contents}
+.ph68 .l37 .sd37{order:-2}
+.ph68 .l37 .mn37 .hero53{order:-1;flex:none;min-height:0!important;padding-top:118px!important;padding-bottom:14px!important}
+.ph68 .l37 .hero53 .now29{min-height:0!important}
+.ph68 .l37 .cg29{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;height:auto!important;flex:none}
+.ph68 .home29 .wv54{display:none}
+.ph68 .l37 .sd37 .pf53{padding:0!important;border:0!important}
+.ph68 .l37 .sd37 .pf53 .av53{width:58px!important;height:58px!important;flex:none}
+.ph68 .l37 .sd37 .pf53 .av53 .ini30{width:58px!important;height:58px!important;font-size:26px!important}
+.ph68 .l37 .sd37 .pf53 .av53 i{display:none}
+.ph68 .l37 .sd37 .pf53{display:grid!important;grid-template-columns:58px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;justify-items:start}
+.ph68 .l37 .sd37 .pf53 .av53{grid-row:1/3}
+.ph68 .l37 .sd37 .pf53 small{grid-column:2;width:auto!important;height:auto!important}
+.ph68 .l37 .sd37 .pf53 h2{grid-column:2;width:auto!important;font-size:19px!important;margin:0!important;text-align:start}
+.ph68 .l37 .sd37 .pf53 .sp53{grid-column:3;grid-row:1/3;align-self:center}
+.ph68 .l37 .sd37 .pf53::before,.ph68 .l37 .sd37 .pf53::after{display:none!important}
+.ph68 .l37 .sd37 .dt53{flex-direction:row!important;justify-content:space-between;align-items:center;padding:10px 14px!important;gap:10px}
+.ph68 .l37 .sd37 .dt53 .ds53{align-items:flex-start!important;text-align:start}
+.ph68 .home29 .cl29 .il54{height:84px!important;min-height:0!important}
+.ph68 .home29 .cl29 .il54 .ic54{transform:scale(.8)}
+.ph68 .home29 .cl29 .ft54{flex-direction:column;align-items:stretch!important;gap:6px}
+.ph68 .home29 .cl29 .ft54 small{position:static!important;text-align:center}
+.ph68 .home29 .cl29 .ft54 .go54{justify-content:center}
+.ph68 .hr59{gap:12px;padding:18px 16px}
+.ph68 .hr59 .fc{width:64px!important;height:64px!important}
+.ph68 .hr59 .ht59{flex:1 1 0;min-width:0}
+.ph68 .hr59 .ht59 h2{font-size:22px!important;line-height:1.35}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
