@@ -6,13 +6,15 @@
    لا مكتبات خارجية: طلبات fetch مباشرة لواجهات Supabase. */
 (function(){
 const CFG={url:'https://kbhovmnvqzgihhyibqkq.supabase.co',key:'sb_publishable_hfzNlh9tCpuC2zCf4T_2FA_42ujADOX',domain:'id.invalid'};
-const SKIP=/^(pdf|vid|rec|img|lf50):|^sess$/; // ملفات كبيرة وحالة الجلسة لا تُرفع
+const SKIP=/^(pdf|vid|rec|img|lf50|sb71):|^sess$/; // ملفات كبيرة وحالة الجلسة ونسخ الأساس لا تُرفع
+const BASE='sb71:'; // v71: آخر نسخة متفق عليها مع السحابة لكل مفتاح (أساس الدمج الثلاثي)
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const dev=LS('lawh.dev')||(()=>{const d=(navigator.platform||'جهاز')+'-'+Math.random().toString(36).slice(2,8);LSs('lawh.dev',d);return d})();
 let H=null; // واجهة لوح الداخلية تُمرَّر من start()
-let auth=LS('lawh.auth'),me=LS('lawh.me'),dirty=LS('lawh.dirty')||{},silent=false,pushT=0,busy=null,status='idle',lastErr='';
+let auth=LS('lawh.auth'),me=LS('lawh.me'),dirty=LS('lawh.dirty')||{},seen=LS('lawh.seen')||{},silent=false,pushT=0,busy=null,status='idle',lastErr='';
 const saveDirty=()=>LSs('lawh.dirty',dirty);
+const saveSeen=()=>LSs('lawh.seen',seen);
 const ndirty=()=>Object.keys(dirty).length;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -45,16 +47,68 @@ const plain=v=>v!=null&&!(v instanceof Blob)&&!(v instanceof ArrayBuffer)&&!Arra
 /* ---------- change tracking (called from lawh's put/delete) ---------- */
 function mark(k,del){if(silent||!(auth||LS('lawh.owner'))||SKIP.test(String(k)))return;dirty[k]={t:Date.now(),del:del?1:0};saveDirty();clearTimeout(pushT);pushT=setTimeout(()=>push(),2500);paint()}
 
+/* ---------- v71: دمج ثلاثي بدل «آخر كتابة تكسب» ----------
+   حين يعدّل جهاز دون اتصال ويعدّل جهاز آخر الفصل نفسه، كان الرفع يستبدل نسخة السحابة كاملة فتضيع تعديلات الجهاز الآخر.
+   الآن قبل الرفع: إن تغيّرت نسخة السحابة منذ آخر مزامنة، تُدمج (الأساس، المحلي، السحابي):
+   الكائنات مفتاحًا بمفتاح، والقوائم ذات المعرّف (الطلاب، التقييمات…) عنصرًا بعنصر، وقوائم القيم (الغائبون…) كمجموعات،
+   وعند تعارض القيمة نفسها يكسب الجهاز الحالي. */
+const isO=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const J=v=>JSON.stringify(v);
+const eq=(a,b)=>a===b||J(a)===J(b);
+const idArr=a=>a.every(x=>isO(x)&&x.id!=null);
+const prim=a=>a.every(x=>x===null||typeof x!=='object');
+const uniq=a=>new Set(a.map(J)).size===a.length;
+function m3(b,l,r){
+ if(eq(l,r)||eq(r,b))return l;
+ if(eq(l,b))return r;
+ if(isO(l)&&isO(r)){const B=isO(b)?b:{},o={};
+  for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
+   if(k in l&&k in r)o[k]=m3(B[k],l[k],r[k]);
+   else if(k in l){if(!(k in B)||!eq(B[k],l[k]))o[k]=l[k]} // حُذف في السحابة ولم يتغيّر هنا ← يُحذف
+   else if(!(k in B)||!eq(B[k],r[k]))o[k]=r[k]}             // أُضيف أو عُدّل في السحابة ← يُضاف
+  return o}
+ if(Array.isArray(l)&&Array.isArray(r)){const ba=Array.isArray(b)?b:[];
+  if(l.length+r.length&&idArr(l)&&idArr(r)&&idArr(ba)){
+   const key=x=>String(x.id),bm=new Map(ba.map(x=>[key(x),x])),lm=new Map(l.map(x=>[key(x),x])),rm=new Map(r.map(x=>[key(x),x])),out=[];
+   for(const i of [...lm.keys(),...[...rm.keys()].filter(i=>!lm.has(i))]){const x=lm.get(i),y=rm.get(i),z=bm.get(i);
+    if(x&&y)out.push(m3(z,x,y));else if(x){if(!z||!eq(z,x))out.push(x)}else if(!z||!eq(z,y))out.push(y)}
+   return out}
+  if(prim(l)&&prim(r)&&prim(ba)&&uniq(l)&&uniq(r)&&uniq(ba)){
+   const S=a=>new Set(a.map(J)),bs=S(ba),ls=S(l),rs=S(r),out=[],done=new Set();
+   for(const x of [...l,...r]){const k=J(x);if(done.has(k))continue;done.add(k);
+    if((ls.has(k)&&rs.has(k))||(ls.has(k)&&!bs.has(k))||(rs.has(k)&&!bs.has(k)))out.push(x)}
+   return out}}
+ return l}
+// القيمة الحالية للمفتاح: الحالة والسجل من الذاكرة الحية للتطبيق إن كانت محمّلة
+async function cur(k){if(k==='state'&&H.S&&H.S())return H.S();if(k==='log'&&H.L&&H.L())return H.L();return k in H.mem?H.mem[k]:H.get(k)}
+// كتابة نتيجة الدمج محليًا، وتحديث كائنات التطبيق الحية في مكانها حتى لا يمحوها الحفظ التالي
+function apply(k,v){
+ if(k==='state'&&H.S&&H.S()&&isO(v)){const S=H.S();for(const x of Object.keys(S))if(!(x in v))delete S[x];Object.assign(S,v);rawPut(k,S);return}
+ if(k==='log'&&H.L&&H.L()&&Array.isArray(v)){const L=H.L();L.splice(0,L.length,...v);rawPut(k,L);return}
+ rawPut(k,v)}
+const inList=ks=>'('+ks.map(k=>'"'+String(k).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"').join(',')+')';
+let merged=0; // عدد المفاتيح التي دُمجت مع تعديلات جهاز آخر (لإعادة رسم الواجهة)
+
 /* ---------- push / pull ---------- */
 async function push(){
  if(!H||!auth||!online()||!ndirty())return;
  if(busy)return busy.then(()=>push());
  busy=(async()=>{status='sync';paint();
-  try{const keys=Object.keys(dirty),snap={...dirty},rows=[],dels=[];
-   for(const k of keys){if(snap[k].del){dels.push(k);continue}const v=await H.get(k);if(v===undefined){dels.push(k);continue}if(!plain(v)){delete dirty[k];continue}rows.push({user_id:auth.user.id,key:k,data:v,device:dev})}
-   let batch=[],size=0;const flush=async()=>{if(!batch.length)return;await api('/rest/v1/lawh_docs?on_conflict=user_id,key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(batch)});batch=[];size=0};
+  try{const keys=Object.keys(dirty),snap={...dirty},rows=[],dels=[],live=keys.filter(k=>!snap[k].del),remote={};
+   // 1) هل تغيّرت نسخة السحابة لهذه المفاتيح منذ آخر مزامنة؟ (نطلب التاريخ فقط، والبيانات لما تغيّر)
+   for(let i=0;i<live.length;i+=50){const part=live.slice(i,i+50);
+    const vs=await api('/rest/v1/lawh_docs?select=key,updated_at,device&key=in.'+encodeURIComponent(inList(part)))||[];
+    const stale=vs.filter(r=>r.updated_at!==seen[r.key]&&r.device!==dev).map(r=>r.key);
+    if(stale.length)for(const r of await api('/rest/v1/lawh_docs?select=key,data,updated_at&key=in.'+encodeURIComponent(inList(stale)))||[])remote[r.key]=r}
+   // 2) القيمة المرفوعة = المحلي، أو دمجه مع السحابة إن تغيّرت
+   for(const k of keys){if(snap[k].del){dels.push(k);continue}let v=await cur(k);if(v===undefined){dels.push(k);continue}if(!plain(v)){delete dirty[k];continue}
+    const R=remote[k];if(R&&plain(R.data)){const m=m3(await H.get(BASE+k),v,R.data);if(!eq(m,v)){apply(k,m);v=m;merged++}}
+    rows.push({user_id:auth.user.id,key:k,data:v,device:dev})}
+   let batch=[],size=0;const flush=async()=>{if(!batch.length)return;
+    const back=await api('/rest/v1/lawh_docs?on_conflict=user_id,key&select=key,updated_at',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(batch)});
+    for(const r of back||[])seen[r.key]=r.updated_at;for(const r of batch)rawPut(BASE+r.key,JSON.parse(JSON.stringify(r.data)));saveSeen();batch=[];size=0};
    for(const r of rows){const s=JSON.stringify(r.data).length;if(size+s>3e6)await flush();batch.push(r);size+=s}await flush();
-   for(const k of dels)await api('/rest/v1/lawh_docs?key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+   for(const k of dels){await api('/rest/v1/lawh_docs?key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:{Prefer:'return=minimal'}});rawDel(BASE+k);delete seen[k]}saveSeen();
    for(const k of keys)if(dirty[k]&&dirty[k].t===snap[k].t)delete dirty[k];saveDirty();
    LSs('lawh.lastPush',Date.now());status='ok';lastErr=''}
   catch(e){status=e.message==='signed_out'||status==='expired'?'expired':'err';lastErr=e.message}
@@ -64,9 +118,11 @@ async function pull(){
  if(!H||!auth||!online())return [];
  const since=LS('lawh.since')||'1970-01-01T00:00:00Z',changed=[];let max=since,off=0;
  for(;;){const rows=await api('/rest/v1/lawh_docs?select=key,data,updated_at,device&updated_at=gt.'+encodeURIComponent(since)+'&order=updated_at.asc&limit=200&offset='+off);
-  for(const r of rows||[]){const d=dirty[r.key];if(r.updated_at>max)max=r.updated_at;if(r.device===dev||(d&&d.t>Date.parse(r.updated_at)))continue;rawPut(r.key,r.data);delete dirty[r.key];changed.push(r.key)}
+  for(const r of rows||[]){if(r.updated_at>max)max=r.updated_at;
+   if(dirty[r.key])continue; // تعديل محلي لم يُرفع بعد: يُدمج مع هذه النسخة عند الرفع، ولا تُستبدل به
+   seen[r.key]=r.updated_at;if(r.device===dev)continue;apply(r.key,r.data);rawPut(BASE+r.key,JSON.parse(JSON.stringify(r.data)));changed.push(r.key)}
   if(!rows||rows.length<200)break;off+=200}
- saveDirty();LSs('lawh.since',max);return changed}
+ saveDirty();saveSeen();LSs('lawh.since',max);return changed}
 async function remoteCount(){const r=await api('/rest/v1/lawh_docs?select=key&limit=1');return (r||[]).length}
 
 /* ---------- teacher photo from the core (core_my_photo): kept as a small data URL so it shows offline ---------- */
@@ -146,13 +202,13 @@ async function afterLogin(){
  overlay('<p>جارٍ تجهيز فصولك…</p>');
  const r=await rpc('lawh_me').catch(()=>null);me=(r&&r[0])||{full_name:auth.user.email};LSs('lawh.me',me);
  const owner=LS('lawh.owner');
- if(owner&&owner!==auth.user.id){await clearAll();dirty={};saveDirty();LSs('lawh.since',null)} // جهاز لمعلم آخر
+ if(owner&&owner!==auth.user.id){await clearAll();dirty={};saveDirty();seen={};saveSeen();LSs('lawh.since',null)} // جهاز لمعلم آخر
  else if(!owner){
   const st=await H.get('state'),hasLocal=st&&st.classes&&st.classes.some(c=>!c.sample),hasRemote=await remoteCount();
   if(hasLocal&&!hasRemote){for(const k of await allKeys())if(!SKIP.test(k))dirty[k]={t:Date.now(),del:0};saveDirty()}
   else if(hasLocal&&hasRemote){const up=await askChoice('على هذا الجهاز بيانات سابقة، ولحسابك بيانات محفوظة في السحابة. أيّهما تعتمد؟','بيانات السحابة','بيانات هذا الجهاز');
-   if(up){await clearAll();dirty={};saveDirty()}else{for(const k of await allKeys())if(!SKIP.test(k))dirty[k]={t:Date.now(),del:0};saveDirty()}}
-  else if(hasRemote){await clearAll()}}
+   if(up){await clearAll();dirty={};saveDirty();seen={};saveSeen()}else{for(const k of await allKeys())if(!SKIP.test(k))dirty[k]={t:Date.now(),del:0};saveDirty()}}
+  else if(hasRemote){await clearAll();seen={};saveSeen()}}
  LSs('lawh.owner',auth.user.id);LSs('lawh.local',null);
  await push();await pull();await fetchClasses().catch(()=>{});await fetchPhoto().catch(()=>{})}
 
@@ -166,17 +222,20 @@ async function boot(host){H=host;
 
 /* ---------- live sync while open ---------- */
 // السحب يحدث عند الفتح، وعند العودة للتطبيق، وعند الطلب؛ وإن تغيّرت بيانات الصف من جهاز آخر يُعاد تحميل لوح ليعرضها.
-async function syncNow(manual){
+async function syncNow(manual,soft){
  if(!auth){if(manual)signIn();return}
  if(!online()){if(manual)H.toast('لا يوجد اتصال. ستُرفع التغييرات تلقائيًا عند الاتصال');return}
  await push();let ch=[];try{ch=await pull();if(manual){await fetchClasses();await fetchPhoto().catch(()=>{})}}catch(e){status='err';lastErr=e.message}
- let reload=ch.includes('state')||ch.includes('log');
+ // البيانات الجديدة تُكتب في كائنات التطبيق الحية؛ وإعادة التحميل لعرضها تكون عند العودة للتطبيق أو بالطلب، لا في منتصف الحصة (soft)
+ let reload=!soft&&(ch.includes('state')||ch.includes('log')||merged>0);merged=0;
  try{if(manual&&!reload&&merge(H.S())){H.saveS();reload=true}}catch(e){}
  if(reload){if(manual)H.toast('تحدّثت البيانات');setTimeout(()=>location.reload(),manual?700:0)}
  else if(manual)H.toast(status==='ok'?'تمت المزامنة':'تعذّرت المزامنة');paint()}
-addEventListener('online',()=>push());
+// v71: عند عودة الاتصال تُرفع التغييرات وتُسحب تغييرات الأجهزة الأخرى تلقائيًا، دون أي ضغطة
+addEventListener('online',()=>{H&&setTimeout(()=>syncNow(false,true),1500)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')push();else syncNow(false)});
-setInterval(()=>{if(ndirty())push()},60000);
+// احتياط: بعض الأجهزة لا تُطلق حدث «online»، فنحاول كل ٣٠ ثانية إن وُجد ما ينتظر الرفع أو فشلت المزامنة الأخيرة
+setInterval(()=>{if(H&&auth&&online()&&(ndirty()||status==='err'))syncNow(false,true)},30000);
 
 /* ---------- account box in the backup panel, and status in the footer ---------- */
 function stText(){
@@ -202,7 +261,7 @@ async function signOut(){
  if(ndirty()){if(!online())return H.toast('اتصل بالإنترنت أولًا لرفع تغييراتك قبل الخروج');await push();if(ndirty())return H.toast('تعذّر رفع التغييرات. حاول مرة أخرى')}
  if(!await askChoice('سيُمسح ما على هذا الجهاز من بياناتك، ويبقى محفوظًا في حسابك على النواة.','تسجيل الخروج','إلغاء')){closeOverlay();return}
  try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}
- await clearAll();for(const k of ['lawh.auth','lawh.me','lawh.owner','lawh.dirty','lawh.since','lawh.classes','lawh.lastPush','lawh.local','lawh.photo'])LSs(k,null);location.reload()}
+ await clearAll();for(const k of ['lawh.auth','lawh.me','lawh.owner','lawh.dirty','lawh.seen','lawh.since','lawh.classes','lawh.lastPush','lawh.local','lawh.photo'])LSs(k,null);location.reload()}
 
-window.LawhCore={boot,merge,mark,push,pull,syncNow,_S:()=>H&&H.S(),_save:()=>H&&H.saveS(),get signedIn(){return !!auth},get me(){return me}};
+window.LawhCore={boot,merge,mark,push,pull,syncNow,m3,_S:()=>H&&H.S(),_save:()=>H&&H.saveS(),_L:()=>H&&H.L&&H.L(),_saveL:()=>H&&H.L&&H.put('log',H.L()),get signedIn(){return !!auth},get me(){return me}};
 })();
