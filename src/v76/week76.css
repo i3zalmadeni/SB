@@ -76,3 +76,13 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
 .g76 td>button.nw b{color:var(--i53,#0d2b45)}
 .g76:not(.ed) td>button.fr{border-color:#eef3f5;background:#fcfdfd;cursor:default}
 .g76.ed td>button.on{outline:1.5px dashed #0f8a9480;outline-offset:2px}
+/* v86: الأيام صفوف والحصص أعمدة */
+.g76.t86 .c76{width:78px}
+.g76.t86 tbody th.c76.td b{color:var(--b53d,#0c6f82)}
+.g76.t86 tbody th.c76.td{box-shadow:inset -3px 0 0 var(--g53,#f0b34a);border-radius:10px}
+.g76.t86 .bkv76{width:26px;padding:0}
+.g76.t86 td.bkv76 span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;padding:8px 0;font-size:12px;font-weight:700;color:var(--m53,#71859a);border-inline:1px dashed #d6e3e8;border-radius:10px}
+.ph68 .g76.t86{min-width:620px}
+.ph68 .g76.t86 .c76{width:48px}
+.g76.t86 td>button{min-height:56px;padding:6px 4px}.g76.t86 td>button.on b{font-size:13.5px}.g76.t86 td>button.on small{font-size:11px}
+.g76.t86 tbody th.c76{position:sticky;right:0;z-index:1;background:#fff}.g76.t86 thead th.c76{position:sticky;right:0;z-index:3}

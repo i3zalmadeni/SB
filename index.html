@@ -8126,22 +8126,34 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp44 .
 /* v86: tapping a period in «جدولي» on the home page opens the lesson picker in place (styled like the teacher page).
    Choosing a lesson prepares the period; for a period today it then goes straight into the period */
 const PK84=document.createElement('div');PK84.id='pk84';PK84.hidden=true;document.body.appendChild(PK84);
-function pickHome84(c,k,p){P72.w=0;P72.day=k;P72.slot=c.id+':'+p;P72.u=null;ren84()}
+function pickHome84(c,k,p){P72.w=0;P72.day=k;P72.slot=c.id+':'+p;P72.u=null;P72.hx=0;ren84()}
+/* v86: the popup first shows the period: its lesson with «الدخول للحصة» / «الدخول للوحة», or «اختر الدرس» (and «استكمال» the previous one).
+   «اختر الدرس» / «تغيير الدرس» opens the full index below (P72.hx) */
+function view86(D){const [cid,ps]=P72.slot.split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return'';const l=slotL72(c,P72.day,p),td=P72.day===today(),pv=prev84(c,P72.day,p);
+ const hh=`<header><div><small>${ordP72(p)} · ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</small><h4>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</h4></div><button class="x72" data-p72c aria-label="إغلاق">${ic('x55',18)}</button></header>`;
+ if(l)return `<aside class="pk72 v86">${hh}<div class="cu72 l86"><div><small>درس الحصة</small><b>${esc(l.title)}</b><span>${esc(l.unit||'')}${l.pages?' · ص '+esc(l.pages):''}</span></div></div>
+  <div class="go86">${td?`<button class="pr" data-p86s>${ic('play',18)} الدخول للحصة</button>`:''}<button class="${td?'':'pr'}" data-p86b>${ic('board',18)} الدخول للوحة</button></div>
+  <button class="ch86" data-p86c>${ic('pencil',15)} تغيير الدرس</button></aside>`;
+ return `<aside class="pk72 v86">${hh}${pv?`<div class="pv84"><div><small>الدرس السابق · ${DAYS[pd31d(pv.d).getDay()]} ${hd(pd31d(pv.d),{day:'numeric',month:'long'})}</small><b>${esc(pv.l.title)}</b><span>${esc(pv.l.unit||'')}${pv.l.pages?' · ص '+esc(pv.l.pages):''}</span></div><button class="pr" data-p84c="${pv.l.id}">${ic('play',15)} استكمال</button></div>`:''}
+  <p class="nl86">لم يُحضَّر درس لهذه الحصة بعد.</p><button class="pr big86" data-p86c>${ic('book',18)} اختر الدرس</button></aside>`}
 function ren84(){const D=pd31d(P72.day);D.setHours(12);const td=P72.day===today(),y=PK84.firstElementChild?PK84.firstElementChild.scrollTop:0;
- PK84.innerHTML=pick72(D).replace('</header>',`</header><p class="hint84">${td?'اختر الدرس فتبدأ الحصة مباشرة.':'اختر الدرس فيُحضَّر لهذه الحصة.'}</p>`);PK84.hidden=false;if(PK84.firstElementChild)PK84.firstElementChild.scrollTop=y}
+ if(!P72.hx){PK84.innerHTML=view86(D);PK84.hidden=false;return}
+ PK84.innerHTML=pick72(D).replace('</header>',`</header><p class="hint84">اختر الدرس من فهرس الكتاب، ثم ادخل الحصة أو اللوح.</p>`);PK84.hidden=false;if(PK84.firstElementChild)PK84.firstElementChild.scrollTop=y}
 function close84(){PK84.hidden=true;PK84.innerHTML='';P72.slot=null}
-function fin84(c,l){const k=P72.day;close84();if(k===today())return startPeriod(c.id,l.id,true);
- toast('حُضّر «'+l.title+'» لـ'+c.name+' يوم '+DAYS[pd31d(k).getDay()]);try{if(typeof re76==='function')re76()}catch(_){}}
+function fin84(c,l){P72.hx=0;toast('حُضّر «'+l.title+'» لـ'+c.name);try{if(typeof re76==='function')re76()}catch(_){}ren84()}
 PK84.addEventListener('click',e=>{if(e.target===PK84)return close84();
- const t=e.target.closest('[data-p72c],[data-p72u],[data-p72l],[data-p84c],[data-p84b],[data-p72x],[data-p72e],[data-p72go],[data-p72set]');if(!t)return;e.stopPropagation();const d=t.dataset;
+ const t=e.target.closest('[data-p72c],[data-p72u],[data-p72l],[data-p84c],[data-p84b],[data-p72x],[data-p72e],[data-p72go],[data-p72set],[data-p86s],[data-p86b],[data-p86c]');if(!t)return;e.stopPropagation();const d=t.dataset;
  if('p72c' in d)return close84();
  const [cid,ps]=(P72.slot||'').split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return close84();
  if(d.p72u!==undefined){P72.u=P72.u===+d.p72u?-1:+d.p72u;return ren84()}
+ if('p86c' in d){P72.hx=1;P72.u=null;return ren84()}
+ if('p86s' in d||'p86b' in d){const l=slotL72(c,P72.day,p);if(!l)return;close84();if('p86s' in d)return startPeriod(c.id,l.id,true);
+  S.cur.classId=c.id;S.cur.lessonId=l.id;saveS();$('#veil').hidden=true;try{closeEdges()}catch(_){}return openBoard()}
  if(d.p72l){const [i,j]=d.p72l.split(':').map(Number),l=lessonOf72(c,i,j);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
  if(d.p84c){const l=S.lessons.find(x=>x.id===d.p84c);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
  if(d.p84b){c.bookId=d.p84b;delete c.noBook84;share84(c);sv44();P72.u=null;return ren84()}
  const l=slotL72(c,P72.day,p);
- if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();ren84();try{if(typeof re76==='function')re76()}catch(_){}return}
+ if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();P72.hx=0;ren84();try{if(typeof re76==='function')re76()}catch(_){}return}
  if('p72go' in d&&l){close84();return startPeriod(c.id,l.id,true)}
  if('p72e' in d&&l){close84();return editLesson(l)}
  if(d.p72set){close84();openCP44(c.id,{tab:'ls'});return sched59()}});
@@ -8182,7 +8194,7 @@ ph68();addEventListener('resize',ph68);
   const b=back71;back71=null;$('#attF').hidden=true;
   if(b){try{if(b.cp)openCP44(b.cp);else openVeil()}catch(_){openVeil()}}},true)}
 /* ===== v76: «الجدول الأسبوعي» في الرئيسية. تبديل «فصولي | جدولي» بجانب عنوان الفصول،
-   و«جدولي» يعرض الجدول الأسبوعي مكان بطاقات الفصول: الأيام أعمدة والحصص صفوف، والمس أي حصة لتختار فصلها أو تجعلها فراغًا.
+   و«جدولي» يعرض الجدول الأسبوعي مكان بطاقات الفصول: الأيام صفوف والحصص أعمدة (v86)، والمس أي حصة لتختار فصلها أو تجعلها فراغًا.
    يكتب في c.sched[يوم] لكل فصل، فلا تُسند الحصة الواحدة لفصلين. ===== */
 let wk76=false,ed76=false;
 /* v85: حالة كل حصة في أسبوعها: محضّرة (أخضر)، لم تُحضَّر بعد (رمادي)، فات موعدها دون تحضير الدرس أو دون تحضير الطلاب (أحمر) */
@@ -8194,12 +8206,13 @@ const at76=(d,p)=>S.classes.find(c=>((c.sched||{})[d]||[]).includes(p));
 const pw76=()=>S.classes.reduce((a,c)=>a+[0,1,2,3,4].reduce((x,d)=>x+(((c.sched||{})[d]||[]).length),0),0);
 function grid76(){const B=bells(),days=[0,1,2,3,4],per=S.settings.period,G=dayGrid(),td=G.off?-1:G.d.getDay(),toM=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
  const cnt=d=>S.classes.reduce((a,c)=>a+(((c.sched||{})[d]||[]).length),0);
- const head=`<tr><th class="c76"></th>${days.map(d=>`<th class="${d===td?'td':''}"><b>${DAYS[d]}</b><small>${cnt(d)} حصص</small></th>`).join('')}</tr>`;
- const body=B.map((t,p)=>{const brk=p>0&&toM(t)-toM(B[p-1])>per+10?`<tr class="bk76"><td colspan="${days.length+1}"><span>الفسحة</span></td></tr>`:'';
-  return brk+`<tr><th class="c76"><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>${days.map(d=>{const c=at76(d,p),now=d===td&&G.rows[p]&&G.rows[p].st==='now';
+ /* v86: الأيام صفوف (خط أفقي لكل يوم) والحصص أعمدة، كما في جداول المدارس؛ الفسحة عمود ضيق بين الحصص */
+ const brk=p=>p>0&&toM(B[p])-toM(B[p-1])>per+10;
+ const head=`<tr><th class="c76"></th>${B.map((t,p)=>(brk(p)?'<th class="bkv76"></th>':'')+`<th><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>`).join('')}</tr>`;
+ const body=days.map((d,i)=>`<tr><th class="c76${d===td?' td':''}"><b>${DAYS[d]}</b><small>${cnt(d)} حصص</small></th>${B.map((t,p)=>{const c=at76(d,p),now=d===td&&G.rows[p]&&G.rows[p].st==='now';
    const x=c?st76(c,d,p):null;
-   return `<td class="${d===td?'td':''}"><button class="${c?'on s-'+x.s:'fr'}${now?' nw':''}" data-wk76="${d}:${p}" style="--cc:${c?ccOf(c):'#0f8a94'}" aria-label="${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c?esc(c.name)+'، '+esc(x.why):'فراغ'}">${c?`<b>${esc(c.name)}</b><small>${esc(x.why)}</small>`:(ed76?`<i>${ic('plus',16)}</i>`:'')}</button></td>`}).join('')}</tr>`}).join('');
- return `<div class="hd76">${ed76?'<p class="hn76">المس أي حصة لتختار الفصل الذي يدرس فيها، أو اجعلها فراغًا.</p>':'<p class="lg76"><i class="ok"></i>محضّرة<i class="no"></i>لم تُحضَّر<i class="bad"></i>فاتت دون تحضير الدرس أو الطلاب</p>'}<button class="ed76${ed76?' on':''}" data-ed76>${ic(ed76?'check':'pencil',16)}<span>${ed76?'تم':'تعديل الجدول'}</span></button></div><div class="tw76"><table class="g76${ed76?' ed':''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>`}
+   return (brk(p)?(i===0?`<td class="bkv76" rowspan="${days.length}"><span>الفسحة</span></td>`:''):'')+`<td class="${d===td?'td':''}"><button class="${c?'on s-'+x.s:'fr'}${now?' nw':''}" data-wk76="${d}:${p}" style="--cc:${c?ccOf(c):'#0f8a94'}" aria-label="${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c?esc(c.name)+'، '+esc(x.why):'فراغ'}">${c?`<b>${esc(c.name)}</b><small>${esc(x.why)}</small>`:(ed76?`<i>${ic('plus',16)}</i>`:'')}</button></td>`}).join('')}</tr>`).join('');
+ return `<div class="hd76">${ed76?'<p class="hn76">المس أي حصة لتختار الفصل الذي يدرس فيها، أو اجعلها فراغًا.</p>':'<p class="lg76"><i class="ok"></i>محضّرة<i class="no"></i>لم تُحضَّر<i class="bad"></i>فاتت دون تحضير الدرس أو الطلاب</p>'}<button class="ed76${ed76?' on':''}" data-ed76>${ic(ed76?'check':'pencil',16)}<span>${ed76?'تم':'تعديل الجدول'}</span></button></div><div class="tw76"><table class="g76 t86${ed76?' ed':''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>`}
 function apply76(H){const sh=H.querySelector('.sh29'),cg=H.querySelector('.cg29');H.classList.toggle('wk76',wk76);if(!sh)return;
  sh.classList.add('tg76');sh.innerHTML=`<span class="sg76" role="tablist"><button role="tab" class="${wk76?'':'on'}" data-wk76t="0" aria-selected="${!wk76}">${ic('grid',18)}<span>فصولي</span></button><button role="tab" class="${wk76?'on':''}" data-wk76t="1" aria-selected="${wk76}">${ic('wk76',18)}<span>جدولي</span></button></span>${wk76?`<small class="pw76">${pw76()} حصة في الأسبوع</small>`:''}`;
  let w=H.querySelector('section.wk76');
@@ -8215,8 +8228,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#veil'))return;
 /* خارج التعديل: لمس الحصة يدخلها اليوم إن كانت محضّرة، ويفتح حضور الطلاب إن فاتت دون تحضيرهم، وإلا يفتح تحضير درسها */
 function go76(c,d,p){const x=st76(c,d,p);
  if(x.l&&x.past&&!x.att){openCP44(c.id,{tab:'att'});CP.sub.att='reg';CP.day=x.k===today()?null:x.k;CP.draft=null;return renderCP44()}
+ if(typeof pickHome84==='function')return pickHome84(c,x.k,p); /* v86: محضّرة: عنوان الدرس و«الدخول للحصة»، وإلا «اختر الدرس» */
  if(x.l&&x.k===today())return startPeriod(c.id,x.l.id,true);
- if(typeof pickHome84==='function')return pickHome84(c,x.k,p);
  if(typeof P72==='object'){P72.w=0;P72.day=x.k;P72.slot=c.id+':'+p}openCP44(c.id,{tab:'ls'})}
 const PK76=document.createElement('div');PK76.className='pk76';PK76.hidden=true;document.body.append(PK76);
 function pick76(d,p){const cur=at76(d,p),t=bells()[p];
@@ -8229,6 +8242,7 @@ PK76.addEventListener('click',e=>{if(e.target===PK76||e.target.closest('[data-pk
  for(const c of S.classes){c.sched=c.sched||{};const a=(c.sched[d]||[]).filter(x=>x!==p);if(c.id===id){a.push(p);a.sort((x,y)=>x-y)}c.sched[d]=a}
  saveS();PK76.hidden=true;const c=S.classes.find(x=>x.id===id);toast(c?`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c.name}`:`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: فراغ`);re76()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!PK76.hidden)PK76.hidden=true});
+/* ===== end v76 ===== */
 /* ===== end v76 ===== */
 /* ===== v78: أمواج السبورة تتحرك كأمواج الرئيسية ===== */
 {const ws=document.getElementById('ws26');
@@ -9056,6 +9070,15 @@ i.pv84{display:inline;background:#fff3d6;color:#a8730f;border:0;padding:2px 8px;
 @media (max-width:599px){#pk84{align-items:flex-end;padding:0}#pk84 .pk72{width:100%;max-height:90dvh;border-radius:24px 24px 0 0}#pk84 .pk72>header{border-radius:24px 24px 0 0}}
 #pk84 .pr{background:#0f8a94!important;border-color:#0f8a94!important;color:#fff!important}#pk84 .pr svg{stroke:#fff}
 #pk84 .gh{background:none!important;border-color:transparent!important;color:#5d7380!important}
+/* v86: the period popup from «جدولي» */
+#pk84 .v86{padding-bottom:20px}
+#pk84 .l86{margin-top:8px}#pk84 .l86 b{font-size:20px;color:#0d2b45;margin:2px 0}
+#pk84 .go86{display:flex;gap:10px;flex-wrap:wrap}
+#pk84 .go86 button{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1.5px solid #0f8a94;background:#fff;color:#0c6f82;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+#pk84 .go86 button svg{stroke:currentColor}
+#pk84 .ch86{align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#5d7380;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 10px}
+#pk84 .nl86{margin:4px 2px 0;color:#5d7380;font-size:14px;text-align:center}
+#pk84 .big86{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
@@ -9281,6 +9304,16 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
 .g76 td>button.nw b{color:var(--i53,#0d2b45)}
 .g76:not(.ed) td>button.fr{border-color:#eef3f5;background:#fcfdfd;cursor:default}
 .g76.ed td>button.on{outline:1.5px dashed #0f8a9480;outline-offset:2px}
+/* v86: الأيام صفوف والحصص أعمدة */
+.g76.t86 .c76{width:78px}
+.g76.t86 tbody th.c76.td b{color:var(--b53d,#0c6f82)}
+.g76.t86 tbody th.c76.td{box-shadow:inset -3px 0 0 var(--g53,#f0b34a);border-radius:10px}
+.g76.t86 .bkv76{width:26px;padding:0}
+.g76.t86 td.bkv76 span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;padding:8px 0;font-size:12px;font-weight:700;color:var(--m53,#71859a);border-inline:1px dashed #d6e3e8;border-radius:10px}
+.ph68 .g76.t86{min-width:620px}
+.ph68 .g76.t86 .c76{width:48px}
+.g76.t86 td>button{min-height:56px;padding:6px 4px}.g76.t86 td>button.on b{font-size:13.5px}.g76.t86 td>button.on small{font-size:11px}
+.g76.t86 tbody th.c76{position:sticky;right:0;z-index:1;background:#fff}.g76.t86 thead th.c76{position:sticky;right:0;z-index:3}
 </style>
 <style id="v77">/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
 #cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}

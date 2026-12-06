@@ -160,3 +160,12 @@ i.pv84{display:inline;background:#fff3d6;color:#a8730f;border:0;padding:2px 8px;
 @media (max-width:599px){#pk84{align-items:flex-end;padding:0}#pk84 .pk72{width:100%;max-height:90dvh;border-radius:24px 24px 0 0}#pk84 .pk72>header{border-radius:24px 24px 0 0}}
 #pk84 .pr{background:#0f8a94!important;border-color:#0f8a94!important;color:#fff!important}#pk84 .pr svg{stroke:#fff}
 #pk84 .gh{background:none!important;border-color:transparent!important;color:#5d7380!important}
+/* v86: the period popup from «جدولي» */
+#pk84 .v86{padding-bottom:20px}
+#pk84 .l86{margin-top:8px}#pk84 .l86 b{font-size:20px;color:#0d2b45;margin:2px 0}
+#pk84 .go86{display:flex;gap:10px;flex-wrap:wrap}
+#pk84 .go86 button{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1.5px solid #0f8a94;background:#fff;color:#0c6f82;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+#pk84 .go86 button svg{stroke:currentColor}
+#pk84 .ch86{align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#5d7380;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 10px}
+#pk84 .nl86{margin:4px 2px 0;color:#5d7380;font-size:14px;text-align:center}
+#pk84 .big86{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer}
