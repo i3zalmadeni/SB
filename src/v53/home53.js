@@ -101,7 +101,7 @@ function attWeek58(c){const D=days58(c),W=week(wk58),lbl=wk58===0?'هذا الأ
  const foot=D.map(x=>{if(!taken44(c,x.k))return `<td class="f58">${x.fut?'':'—'}</td>`;let p=0,a=0;c.students.forEach(s=>{const v=stOf44(c,x.k,s.id);if(v==='pres'||v==='late')p++;else a++});return `<td class="f58"><span class="p">${p}</span><span class="a">${a}</span></td>`}).join('');
  const rate=tot.pres+tot.late+tot.abs+tot.exc?Math.round((tot.pres+tot.late)/(tot.pres+tot.late+tot.abs+tot.exc)*100):null;
  return `<div class="wk58">
- <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}<button class="bt44 sm sb59" data-sch59o>${ic('cal',16)}<span>جدول الفصل</span></button></div>
+ <div class="hd58"><div class="nv58"><button class="bt44 sm gh" data-w58n="-1" aria-label="الأسبوع السابق">›</button><b>${lbl}</b><small>${hd(W[0],{day:'numeric',month:'long'})} – ${hd(W[4],{day:'numeric',month:'long'})}</small><button class="bt44 sm gh" data-w58n="1" aria-label="الأسبوع التالي">‹</button>${wk58?'<button class="bt44 sm" data-w58n="0">هذا الأسبوع</button>':''}<button class="bt44 sm sb59" data-sch59o>${ic('cal',16)}<span>إعدادات الفصل</span></button></div>
  <div class="sm58"><span class="n"><b>${per}</b>حصص الأسبوع</span><span class="n"><b>${taken.length}/${D.length}</b>أيام سُجّلت</span><span class="p"><b>${tot.pres+tot.late}</b>حضور</span><span class="a"><b>${tot.abs+tot.exc}</b>غياب</span><span class="l"><b>${tot.late}</b>تأخر</span><span class="r"><b>${rate===null?'—':rate+'%'}</b>نسبة الحضور</span></div></div>
  ${D.length?`<div class="tw58"><table class="tb58"><thead><tr><th>الطالب</th>${D.map(x=>`<th><button class="dh58${x.k===today()?' td':''}" data-w58d="${x.k}" ${x.fut?'disabled':''} title="الكل حاضر في هذا اليوم"><b>${DAYS[x.d.getDay()]}</b><small>${hd(x.d,{day:'numeric',month:'short'})}</small><i>${x.ps.map(p=>'ح'+(p+1)).join('، ')}</i></button></th>`).join('')}<th class="t58 p">حضور</th><th class="t58 a">غياب</th><th class="t58 r">النسبة</th></tr></thead>
  <tbody>${rows}</tbody><tfoot><tr><th>المجموع اليومي</th>${foot}<td class="t58 p">${tot.pres+tot.late}</td><td class="t58 a">${tot.abs+tot.exc}</td><td class="t58 r">${rate===null?'—':rate+'%'}</td></tr></tfoot></table></div>
@@ -249,8 +249,42 @@ sched59=function(){const c=C44();if(!c)return;c.sched=c.sched||{};const n=[0,1,2
  SCH59.innerHTML=`<div class="sc59" role="dialog" aria-label="جدول حصص الفصل"><header><div><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</small><h3>جدول حصص الفصل</h3></div><b class="n59">${n} حصص أسبوعيًا</b><button class="x59" data-sch59x aria-label="إغلاق">${ic('x55',20)}</button></header>
  <p>المس الخانة لإضافة الحصة أو إزالتها. الخانات الرمادية محجوزة لفصل آخر من فصولك.</p><div class="gw59">${grid63(c,'data-sch59')}</div><div class="ft59"><button class="bt44 pri" data-sch59x>تم</button></div></div>`;SCH59.hidden=false};
 SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-sch59]');if(!b)return;e.stopImmediatePropagation();const c=C44(),[d,p]=b.dataset.sch59.split(':').map(Number);tog63(c,d,p);sched59()},true);
-{const _a=attHTML44;attHTML44=function(c){const h=_a(c);if(CP.sub.att!=='wk')return h;const n=[0,1,2,3,4].reduce((a,d)=>a+(((c.sched||{})[d]||[]).length),0);
- return h+`<section class="ws63"><header><h3>${ic('cal',18)} جدول الفصل</h3><b class="n63">${n} حصص أسبوعيًا</b><small>المس الخانة لإضافة الحصة أو إزالتها. الخانات الرمادية محجوزة لفصل آخر من فصولك.</small></header><div class="gw59">${grid63(c,'data-sch63')}</div></section>`}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sch63]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();const c=C44(),[d,p]=b.dataset.sch63.split(':').map(Number);tog63(c,d,p);const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y},true);
 /* board and old class pages follow the core identity: one teal colour instead of a colour per subject */
 {const _c=ccOf;ccOf=function(c){return '#0F8A94'}}
+/* ===== v64: «إعدادات الفصل» holds the class data and the period table; full-screen board with floating tools; long-press «تحضير» lists today's attendance ===== */
+sched59=function(){const c=C44();if(!c)return;c.sched=c.sched||{};const n=[0,1,2,3,4].reduce((a,d)=>a+((c.sched[d]||[]).length),0),f=SCH59.querySelector('form.mf64'),keep=f?Object.fromEntries(new FormData(f)):null;
+ const v=k=>esc(keep?keep[k]||'':k==='subject'?c.subject||'':k==='stage'?c.stage||stageOf44(c):c.term||S.settings.term44||'');
+ SCH59.innerHTML=`<div class="sc59 st64" role="dialog" aria-label="إعدادات الفصل"><header><div><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</small><h3>إعدادات الفصل</h3></div><button class="x59" data-sch59x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <section class="sx64"><h4>${ic('cal',18)} جدول الحصص <b class="n59">${n} حصص أسبوعيًا</b></h4><p>ضع علامة ✓ على حصص هذا الفصل في كل يوم. الخانات الرمادية محجوزة لفصل آخر من فصولك.</p><div class="gw59">${grid63(c,'data-sch59')}</div></section>
+ <section class="sx64"><h4>${ic('pencil',18)} بيانات الفصل</h4><form class="mf64"><label>المادة الدراسية<input name="subject" value="${v('subject')}" placeholder="مثال: الرياضيات"></label><label>المرحلة والصف<input name="stage" value="${v('stage')}" placeholder="مثال: الصف الأول المتوسط"></label><label>الفصل الدراسي<input name="term" value="${v('term')}" placeholder="مثال: الفصل الدراسي الثاني 1447هـ"></label></form></section>
+ <div class="ft59"><button class="bt44 pri" data-sch59x data-save64>حفظ</button></div></div>`;SCH59.hidden=false};
+SCH59.addEventListener('click',e=>{if(!e.target.closest('[data-save64]'))return;const c=C44(),f=SCH59.querySelector('form.mf64');if(!c||!f)return;const fd=new FormData(f);
+ c.subject=(fd.get('subject')||'').trim();c.stage=(fd.get('stage')||'').trim();const t=(fd.get('term')||'').trim();if(t!==(S.settings.term44||''))c.term=t;sv44();toast('حُفظت إعدادات الفصل');setTimeout(()=>{try{renderCP44()}catch(_){}},0)},true);
+/* menu: one «إعدادات الفصل» entry instead of the separate table and data entries */
+{const _r=renderCP44;renderCP44=function(){const r=_r.apply(this,arguments);const m=document.querySelector('#mr44');if(m&&!m.querySelector('[data-set64]')){m.querySelectorAll('[data-sch59o],[data-a="meta"]').forEach(x=>x.remove());m.insertAdjacentHTML('beforeend',`<button data-sch59o data-set64>${ic('gear54',18)}<b>إعدادات الفصل</b></button>`)}
+ document.querySelectorAll('#cp44 .sb59 span').forEach(x=>x.textContent='إعدادات الفصل');return r}}
+/* board: full screen, tools float over it */
+{const _l=lay26;lay26=function(){_l.apply(this,arguments);const R=document.documentElement.style;R.setProperty('--wb','0px');R.setProperty('--tbh0',getComputedStyle(document.documentElement).getPropertyValue('--tbh'));try{size()}catch(_){}}}
+/* long-press «تحضير» in the students strip: today's attendance at a glance */
+const AT64=document.createElement('div');AT64.id='at64';AT64.hidden=true;document.body.appendChild(AT64);
+function mk64(c,k){S.mk64=S.mk64||{};return S.mk64[k+':'+c.id]=S.mk64[k+':'+c.id]||[]}
+function att64(){const c=cls(),k=today();if(!c||!c.students||!c.students.length)return toast('لا يوجد طلاب في هذا الفصل');const tk=taken44(c,k),M=mk64(c,k);
+ const L=c.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar')),done=L.filter(s=>tk||M.includes(s.id)),wait=L.filter(s=>!(tk||M.includes(s.id)));
+ const cnt={pres:0,abs:0,exc:0,late:0};done.forEach(s=>cnt[stOf44(c,k,s.id)||'pres']++);
+ const row=s=>{const v=(tk||M.includes(s.id))?(stOf44(c,k,s.id)||'pres'):null;return `<button class="r64 ${v||'no'}" data-at64="${s.id}"><span class="fc" style="--av:${avc(s.id)}">${faceOf(s.id)}</span><b>${esc(s.name)}</b><i>${v?ST44[v][0]:'لم يُحضَّر'}</i></button>`};
+ AT64.innerHTML=`<div class="sc59 at64" role="dialog" aria-label="تحضير اليوم"><header><div><small>${esc(c.name)} · ${hd(new Date(),{weekday:'long',day:'numeric',month:'long'})}</small><h3>تحضير اليوم</h3></div><button class="x59" data-at64x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <div class="cn62 c64"><span class="ok"><b>${cnt.pres}</b>حاضر</span><span class="bad"><b>${cnt.abs}</b>غائب</span><span class="info"><b>${cnt.exc}</b>مستأذن</span><span class="warn"><b>${cnt.late}</b>متأخر</span><span class="mut"><b>${wait.length}</b>لم يُحضَّر</span></div>
+ ${wait.length?`<h4 class="h64 w">لم يُحضَّروا بعد <b>${wait.length}</b></h4><div class="l64">${wait.map(row).join('')}</div>`:''}
+ <h4 class="h64">تم تحضيرهم <b>${done.length}</b></h4>${done.length?`<div class="l64">${done.map(row).join('')}</div>`:'<p class="em60">لم يُحضَّر أحد بعد.</p>'}
+ <p class="hn58">المس الطالب لتغيير حالته: حاضر ← غائب ← مستأذن ← متأخر.</p>
+ <div class="ft59">${wait.length?`<button class="bt44 pri" data-at64all>${ic('check',17)} البقية حاضرون واعتماد التحضير</button>`:''}<button class="bt44 gh" data-at64x>إغلاق</button></div></div>`;AT64.hidden=false}
+AT64.addEventListener('click',e=>{if(e.target===AT64||e.target.closest('[data-at64x]')){AT64.hidden=true;return}const c=cls(),k=today();
+ if(e.target.closest('[data-at64all]')){markAttDay44(c,k);saveS();try{renderRail()}catch(_){}toast('اعتُمد تحضير اليوم');return att64()}
+ const b=e.target.closest('[data-at64]');if(!b)return;const id=b.dataset.at64,M=mk64(c,k),was=taken44(c,k)||M.includes(id),cur=was?(stOf44(c,k,id)||'pres'):null;
+ if(!M.includes(id))M.push(id);setSt44(c,k,id,cur?CY62[(CY62.indexOf(cur)+1)%4]:'pres');saveS();try{renderRail()}catch(_){}att64()});
+{let t64=0,fired64=false;
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('#rail [data-rm="att"]');if(!b)return;fired64=false;clearTimeout(t64);t64=setTimeout(()=>{fired64=true;att64()},550)},true);
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>clearTimeout(t64),true));
+ document.addEventListener('click',e=>{if(fired64&&e.target.closest('#rail [data-rm="att"]')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#rail [data-rm="att"]'))e.preventDefault()},true)}
