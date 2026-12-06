@@ -7770,7 +7770,13 @@ let lsN67=0;
    الكتاب وفهرسه في «إعدادات الفصل»: رفع PDF أو اختياره، مطابقة أرقام الصفحات، واستخراج الفهرس (من علامات الملف أو من صفحة الفهرس) مع تعديله يدويًا.
    الدرس المختار يُحفظ في خطة الفصل لذلك اليوم (c.plan) كدرس عادي، فيعمل مع السبورة وبطاقة الدرس وصفحات الكتاب. ===== */
 const P72={w:0,day:null,slot:null,u:null,edit:null,busy:0,newFor:null,newAt:0};
-const bk72=c=>(S.books||[]).find(b=>b.id===(c&&c.bookId))||null;
+const bk72=c=>{if(c&&!c.bookId)sib84(c);return(S.books||[]).find(b=>b.id===(c&&c.bookId))||null};
+/* v84: one book per class, chosen once. A class with no book takes the book of a class of the same grade and subject
+   («الأول المتوسط / أ» and «الأول المتوسط / ب»), and choosing a book for one class gives it to those classes that have none */
+const gr84=c=>String(c.name||'').split('/')[0].trim()+'|'+((c.core&&c.core.subject_code)||c.subject||'');
+function sib84(c){const B=S.books||[];if(!B.length||c.noBook84)return;const o=S.classes.find(x=>x!==c&&x.bookId&&gr84(x)===gr84(c)&&B.some(b=>b.id===x.bookId));
+ if(o){c.bookId=o.bookId;clearTimeout(sib84.t);sib84.t=setTimeout(()=>{try{sv44()}catch(_){}},0)}}
+function share84(c){if(!c.bookId)return;for(const x of S.classes)if(x!==c&&!x.bookId&&gr84(x)===gr84(c))x.bookId=c.bookId}
 const toc72=c=>{const b=bk72(c);return b&&Array.isArray(b.toc)?b.toc.filter(u=>u&&u.ls&&u.ls.length):[]};
 const ordP72=p=>'الحصة '+(ORD58[p]||ar(p+1));
 const cnt72=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n>2&&n<11?few:many);
@@ -7807,26 +7813,46 @@ function plan72(cur){const W=days72(),td=today();
  const rows=SL.length?SL.map(({c,p})=>{const l=slotL72(c,P72.day,p),id=c.id+':'+p,on=P72.slot===id;
   return `<li><button class="s72${on?' on':''}${c.id===cur.id?' me':''}${l?' ok':''}" data-p72s="${id}" style="--cc:${ccOf(c)}"><span class="o72"><b>${ordP72(p)}</b><small>${B[p]?tfmt(B[p]):''}</small></span>
    <span class="c72"><b>${esc(c.name)}</b><small>${esc(c.subject||'—')}</small></span>
-   <span class="l72">${l?`<b>${esc(l.title)}</b><small>${esc(l.unit||'')}${l.pages?' · ص '+esc(l.pages):''}</small>`:'<i>اختر الدرس</i>'}</span>${ic('chev',16)}</button></li>`}).join('')
+   <span class="l72">${l?`<b>${esc(l.title)}</b><small>${esc(l.unit||'')}${l.pages?' · ص '+esc(l.pages):''}</small>`:'<i>اختر الدرس</i>'}</span>${ic('chev',16)}</button>${l?`<button class="go84" data-p84g="${id}" aria-label="افتح الدرس على السبورة" title="افتح الدرس">${ic('board',18)}<small>افتح</small></button>`:''}</li>`}).join('')
   :`<li class="e72">لا حصص لك يوم ${DAYS[D.getDay()]}. تُضبط الحصص من «إعدادات الفصل» في «المزيد».</li>`;
  return `<section class="pl72" style="--cc:${ccOf(cur)}">
  <header class="h72"><div><h3>${ic('cal',18)} تحضير الدروس</h3><small>اختر اليوم، ثم الحصة، ثم الدرس من فهرس الكتاب</small></div>
   <div class="nv72"><button data-p72w="-1" aria-label="الأسبوع السابق">${ic('chev',16)}</button><b>${wl}</b><button data-p72w="1" class="nx" aria-label="الأسبوع التالي">${ic('chev',16)}</button>${P72.w?'<button data-p72w="0" class="tx">اليوم</button>':''}</div></header>
  <div class="st72"><span class="n">١</span>اليوم</div><div class="dy72">${days}</div>
- <div class="bd72${P72.slot?' two':''}"><div><div class="st72"><span class="n">٢</span>حصص ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</div><ol class="ps72">${rows}</ol></div>${P72.slot?pick72(D):''}</div></section>`}
+ <div class="bd72"><div><div class="st72"><span class="n">٢</span>حصص ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</div><ol class="ps72">${rows}</ol></div></div>
+ ${P72.slot?`<div class="pop84" role="dialog" aria-modal="true"><button class="bg84" data-p72c aria-label="إغلاق"></button>${pick72(D)}</div>`:''}</section>`}
+/* v84: the index is read once, when the book is added, and kept with the book for every class and period.
+   An index read before v84 with letters swapped by the old reader («اجلرب») is read again once, quietly, on the device that has the file */
+const UP84={};
+async function up84(bk){if(UP84[bk.id]||bk.tocV||P72.busy)return;UP84[bk.id]=1;const s=tocTxt72(bk.toc||[]);
+ if(!/\uFFFD|(^|\s)ا[جخحمت]ل|(^|\s)(اجلرب|املعادالت|اختبار منت)/.test(s))return;
+ let R=null;try{R=await readToc72(bk)}catch(e){}if(!R||!R.T||!R.T.length)return;
+ bk.toc=R.T;bk.tocAt=Date.now();bk.tocV=84;sv44();toast('حُدّث فهرس «'+bk.name+'» بقراءة أدق');try{if(CP.tab==='ls'&&!$('#cp44').hidden){const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y}}catch(_){}}
+/* v84: the lesson this class had before this period (an earlier day, or an earlier period the same day) */
+function prev84(c,day,p){const t0=pd31d(day).getTime(),xs=[];
+ for(const [k,v] of Object.entries(c.pp72||{})){if(!v)continue;const [d,q]=k.split('#'),t=pd31d(d).getTime();if(t<t0||(t===t0&&+q<p))xs.push({t,q:+q,id:v,d})}
+ for(const [d,v] of Object.entries(c.plan||{})){if(!v)continue;const t=pd31d(d).getTime();if(t<t0&&!xs.some(x=>x.d===d))xs.push({t,q:-1,id:v,d})}
+ xs.sort((a,b)=>a.t-b.t||a.q-b.q);for(let i=xs.length-1;i>=0;i--){const l=S.lessons.find(x=>x.id===xs[i].id);if(l)return{l,d:xs[i].d}}return null}
 
 function pick72(D){const [cid,ps]=P72.slot.split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return'';const T=toc72(c),bk=bk72(c),l=slotL72(c,P72.day,p),td=dk(D)===today();
  const at=keyIdx72(c,l),nx=next72(c);if(P72.u===null||P72.u>=T.length)P72.u=at?at[0]:nx?nx[0]:0;
  const cu=l?`<div class="cu72"><div><small>الدرس المختار</small><b>${esc(l.title)}</b><span>${esc(l.unit||'')}${l.pages?' · ص '+esc(l.pages):''}</span></div>
   <div class="ac72">${td?`<button class="pr" data-p72go>${ic('play',16)} ابدأ الحصة</button>`:''}<button data-p72e>${ic('pencil',16)} تعديل الدرس</button><button class="gh" data-p72x>إزالة</button></div></div>`:'';
+ if(bk&&T.length)setTimeout(()=>up84(bk),0);
+ const pv=prev84(c,P72.day,p),pvA=pv&&keyIdx72(c,pv.l);if(P72.u===null&&pvA&&!at)P72.u=pvA[0];
+ const pc=pv?`<div class="pv84${l&&l.id===pv.l.id?' on':''}"><div><small>الدرس السابق · ${DAYS[pd31d(pv.d).getDay()]} ${hd(pd31d(pv.d),{day:'numeric',month:'long'})}</small><b>${esc(pv.l.title)}</b><span>${esc(pv.l.unit||'')}${pv.l.pages?' · ص '+esc(pv.l.pages):''}</span></div>
+  ${l&&l.id===pv.l.id?'<i>✓ استكمال</i>':`<button class="pr" data-p84c="${pv.l.id}">${ic('play',15)} استكمال</button>`}</div>`:'';
  let body;
- if(!T.length)body=`<div class="nb72"><b>${bk?'لم يُستخرج فهرس كتاب هذا الفصل بعد':'لم يُرفع كتاب لهذا الفصل'}</b><p>${bk?'افتح «إعدادات الفصل» واستخرج الفهرس من الكتاب، أو اكتبه بنفسك.':'ارفع كتاب الطالب PDF في «إعدادات الفصل»، فتظهر هنا وحداته ودروسه.'}</p><button class="pr" data-p72set="${c.id}">${ic('book',16)} إعدادات الفصل</button></div>`;
- else body=`<div class="st72"><span class="n">٣</span>اختر الوحدة ثم الدرس <small>${esc(bk.name)}</small></div><div class="un72">${T.map((u,i)=>{const op=i===P72.u,nd=u.ls.filter(t=>done72(c,S.lessons.find(x=>x.k72===c.bookId+'|'+u.u+'|'+t.t))).length;
+ const BK=(S.books||[]).filter(b=>b.toc&&b.toc.length);
+ if(!T.length&&!bk&&BK.length)body=`<div class="nb72 bk84"><b>اختر كتاب هذا الفصل</b><p>يُعتمد مرة واحدة لهذا الفصل ولفصول الصف نفسه، ثم تختار دروسه من فهرسه في كل حصة.</p>
+  ${BK.map(b=>`<button class="pr" data-p84b="${b.id}">${ic('book',16)} ${esc(b.name)}</button>`).join('')}<button data-p72set="${c.id}">كتاب آخر من «إعدادات الفصل»</button></div>`;
+ else if(!T.length)body=`<div class="nb72"><b>${bk?'لم يُستخرج فهرس كتاب هذا الفصل بعد':'لم يُرفع كتاب لهذا الفصل'}</b><p>${bk?'افتح «إعدادات الفصل» واستخرج الفهرس من الكتاب، أو اكتبه بنفسك.':'ارفع كتاب الطالب PDF في «إعدادات الفصل»، فتظهر هنا وحداته ودروسه.'}</p><button class="pr" data-p72set="${c.id}">${ic('book',16)} إعدادات الفصل</button></div>`;
+ else body=`<div class="st72"><span class="n">٣</span>${pv?'أو اختر درسًا جديدًا: ':''}الوحدة ثم الدرس <small>${esc(bk.name)}</small></div><div class="un72">${T.map((u,i)=>{const op=i===P72.u,nd=u.ls.filter(t=>done72(c,S.lessons.find(x=>x.k72===c.bookId+'|'+u.u+'|'+t.t))).length;
   return `<div class="u72${op?' op':''}"><button class="uh72" data-p72u="${i}" aria-expanded="${op}"><span class="ub">${ar(i+1)}</span><span><b>${esc(u.u)}</b><small>${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(u.ls.filter(t=>t.n).length||u.ls.length)}${nd?` · قُدّم ${ar(nd)}`:''}</small></span>${ic('chev',16)}</button>
   ${op?`<div class="lz72">${u.ls.map((t,j)=>{const L=S.lessons.find(x=>x.k72===c.bookId+'|'+u.u+'|'+t.t),sel=at&&at[0]===i&&at[1]===j,dn=done72(c,L),isN=!sel&&nx&&nx[0]===i&&nx[1]===j;
-   return `<button class="${sel?'on':''}${dn?' dn':''}" data-p72l="${i}:${j}"><span class="k${t.n?' n81':''}">${sel?'✓':t.n?esc(t.n):'•'}</span><span class="t">${esc(t.t)}</span>${isN?'<i class="nx">التالي</i>':dn?'<i>قُدّم</i>':''}<small>${t.p?'ص '+esc(pg81(t).replace('-','–')):''}</small></button>`}).join('')}</div>`:''}</div>`}).join('')}</div>`;
+   return `<button class="${sel?'on':''}${dn?' dn':''}" data-p72l="${i}:${j}"><span class="k${t.n?' n81':''}">${sel?'✓':t.n?esc(t.n):'•'}</span><span class="t">${esc(t.t)}</span>${isN?'<i class="nx">التالي</i>':!sel&&pvA&&pvA[0]===i&&pvA[1]===j?'<i class="pv84">السابق</i>':dn?'<i>قُدّم</i>':''}<small>${t.p?'ص '+esc(pg81(t).replace('-','–')):''}</small></button>`}).join('')}</div>`:''}</div>`}).join('')}</div>`;
  return `<aside class="pk72"><header><div><small>${ordP72(p)} · ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</small><h4>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</h4></div><button class="x72" data-p72c aria-label="إغلاق">${ic('x55',18)}</button></header>
- ${cu}${body}<button class="ot72" data-p72n>${ic('plus',15)} درس من خارج الفهرس</button></aside>`}
+ ${cu}${pc}${body}<button class="ot72" data-p72n>${ic('plus',15)} درس من خارج الفهرس</button></aside>`}
 
 /* «الدروس» tab: the planner above the lesson journey of this class (the old week strip is replaced by the planner) */
 {const _l=ls67;ls67=function(c){const all=S.lessons,bid=c.bookId;
@@ -7837,15 +7863,20 @@ function pick72(D){const [cid,ps]=P72.slot.split(':'),p=+ps,c=S.classes.find(x=>
  /* the planner takes the place of the old week strip (same position, so the old view's tap forwarding still matches) */
  return h.replace(/<section class="wk32">[\s\S]*?<\/section>/,()=>plan72(c))}}
 /* planner taps are handled here, before the old lessons view's tap forwarding (which listens on document) */
-addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#cp44 .pl72 :is([data-p72d],[data-p72w],[data-p72s],[data-p72u],[data-p72l],[data-p72c],[data-p72e],[data-p72x],[data-p72go],[data-p72n],[data-p72set])');if(!t){if(e.target.closest&&e.target.closest('#cp44 .pl72'))e.stopPropagation();return}
+addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#cp44 .pl72 :is([data-p72d],[data-p72w],[data-p72s],[data-p72u],[data-p72l],[data-p72c],[data-p72e],[data-p72x],[data-p72go],[data-p72n],[data-p72set],[data-p84c],[data-p84b],[data-p84g])');if(!t){if(e.target.closest&&e.target.closest('#cp44 .pl72'))e.stopPropagation();return}
  e.stopPropagation();e.preventDefault();const d=t.dataset,y=$('#cp44').scrollTop,re=()=>{rtab44();$('#cp44').scrollTop=y};
  if(d.p72w!==undefined){P72.w=+d.p72w===0?0:P72.w+(+d.p72w);P72.day=null;P72.slot=null;return re()}
  if(d.p72d){P72.day=d.p72d;P72.slot=null;return re()}
- if(d.p72s){P72.slot=P72.slot===d.p72s?null:d.p72s;P72.u=null;re();if(P72.slot&&innerWidth<900)setTimeout(()=>{const a=$('#cp44 .pk72');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},40);return}
+ if(d.p72s){P72.slot=P72.slot===d.p72s?null:d.p72s;P72.u=null;return re()}
  if('p72c' in d){P72.slot=null;return re()}
+ /* v84: open a prepared period's lesson straight on the board (no attendance, unlike «ابدأ الحصة») */
+ if(d.p84g){const [gc,gp]=d.p84g.split(':'),cc=S.classes.find(x=>x.id===gc),gl=cc&&slotL72(cc,P72.day,+gp);if(!gl)return;
+  S.cur.classId=cc.id;S.cur.lessonId=gl.id;saveS();closeCP44();$('#veil').hidden=true;try{closeEdges()}catch(_){}return openBoard()}
  if(d.p72u!==undefined){P72.u=P72.u===+d.p72u?-1:+d.p72u;return re()}
  const [cid,ps]=(P72.slot||'').split(':'),p=+ps,c=S.classes.find(x=>x.id===cid),D=new Date(P72.day.replace(/-/g,'/'));D.setHours(12);if(!c)return;
- if(d.p72l){const [i,j]=d.p72l.split(':').map(Number),l=lessonOf72(c,i,j);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();toast('حُضّر درس «'+l.title+'» لـ'+c.name);return re()}
+ if(d.p72l){const [i,j]=d.p72l.split(':').map(Number),l=lessonOf72(c,i,j);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();P72.slot=null;toast('حُضّر درس «'+l.title+'» لـ'+c.name);return re()}
+ if(d.p84b){c.bookId=d.p84b;delete c.noBook84;share84(c);sv44();P72.u=null;toast('اعتُمد الكتاب لـ'+c.name);return re()}
+ if(d.p84c){const l=S.lessons.find(x=>x.id===d.p84c);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();P72.slot=null;toast('استكمال «'+l.title+'» في '+ordP72(p));return re()}
  const l=slotL72(c,P72.day,p);
  if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();return re()}
  if('p72e' in d&&l)return editLesson(l);
@@ -7889,11 +7920,11 @@ function reSec72(){const c=C44(),s=SCH59.querySelector('.sx72');if(c&&s)s.outerH
 /* the page picture is offered when this device has the book file */
 const PDFok72=bk=>!!(bk&&(mem['pdf:'+bk.id]||pdfDocs[bk.id]||bk.n));
 SCH59.addEventListener('change',async e=>{const t=e.target,c=C44();if(!c)return;
- if(t.matches('[data-bk72]')){c.bookId=t.value||'';P72.edit=null;P72.draft=null;sv44();reSec72();const bk=bk72(c);if(bk&&!toc72(c).length){toast('جارٍ قراءة فهرس الكتاب…');auto72(c,bk)}return}
+ if(t.matches('[data-bk72]')){c.bookId=t.value||'';if(c.bookId){delete c.noBook84;share84(c)}else c.noBook84=1;P72.edit=null;P72.draft=null;sv44();reSec72();const bk=bk72(c);if(bk&&!toc72(c).length){toast('جارٍ قراءة فهرس الكتاب…');auto72(c,bk)}return}
  if(t.matches('[data-bko72]')){const bk=bk72(c);if(!bk)return;bk.off=Math.max(0,(+digits(t.value)||1)-1);bk.offSet=1;try{Object.keys(LT45).forEach(k=>{if(k.startsWith(bk.id+':'))delete LT45[k]})}catch(_){}sv44();return toast('حُفظت مطابقة الصفحات')}
  if(t.matches('[data-bku72]')&&t.files[0]){const f=t.files[0];toast('جارٍ تجهيز الكتاب…');
   try{const buf=await f.arrayBuffer(),id='k'+uid();put('pdf:'+id,buf);mem['pdf:'+id]=buf;await loadPdf();const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;pdfDocs[id]=doc;
-   S.books=S.books||[];const bk={id,name:f.name.replace(/\.pdf$/i,''),n:doc.numPages,off:0};S.books.push(bk);c.bookId=id;sv44();reSec72();toast('أُضيف الكتاب: '+ar(doc.numPages)+' صفحة، وجارٍ قراءة فهرسه…');await auto72(c,bk)}
+   S.books=S.books||[];const bk={id,name:f.name.replace(/\.pdf$/i,''),n:doc.numPages,off:0};S.books.push(bk);c.bookId=id;delete c.noBook84;share84(c);sv44();reSec72();toast('أُضيف الكتاب: '+ar(doc.numPages)+' صفحة، وجارٍ قراءة فهرسه…');await auto72(c,bk)}
   catch(err){toast('تعذّر فتح الملف. تأكد أنه PDF وأن الإنترنت متاح لأول مرة')}}});
 SCH59.addEventListener('input',e=>{if(e.target.matches('[data-tt72]'))P72.draft=e.target.value});
 /* v83: delete an uploaded book (second tap confirms): its file on this device, its index, and its link to every class */
@@ -7908,7 +7939,7 @@ SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-pv72]');if(!b
 SCH59.addEventListener('click',async e=>{const b=e.target.closest('[data-tx72]');if(!b)return;e.stopPropagation();const c=C44(),bk=bk72(c),k=b.dataset.tx72;if(!bk)return;
  if(k==='ed'){P72.edit=c.id;P72.draft=null;P72.pv=bk.tocP||P72.pv||1;return reSec72()}
  if(k==='cx'){P72.edit=null;P72.draft=null;return reSec72()}
- if(k==='sv'){const T=parseTxt72(SCH59.querySelector('[data-tt72]').value);bk.toc=T;bk.tocAt=Date.now();P72.edit=null;P72.draft=null;sv44();reSec72();return toast(T.length?`حُفظ الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')}`:'الفهرس فارغ')}
+ if(k==='sv'){const T=parseTxt72(SCH59.querySelector('[data-tt72]').value);bk.toc=T;bk.tocAt=Date.now();bk.tocV='m';P72.edit=null;P72.draft=null;sv44();reSec72();return toast(T.length?`حُفظ الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')}`:'الفهرس فارغ')}
  if(k==='auto')return auto72(c,bk);
  if(k==='ai'){const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;return ai72(c,bk)}},true);
 /* v80: reading the index. Bookmarks first, then the «فهرس/المحتويات» pages as text. A scanned book (pictures only) has no text
@@ -7918,7 +7949,7 @@ async function auto72(c,bk,quiet){if(P72.busy)return;P72.busy=1;reSec72();let R=
  try{R=await readToc72(bk)}catch(e){R={T:[],why:'err'}}P72.busy=0;
  if(R===null){reSec72();return toast('ملف الكتاب غير موجود على هذا الجهاز. ارفعه مرة أخرى، أو اكتب الفهرس بنفسك')}
  const T=R.T||[];bk.tocP=R.page||bk.tocP||0;bk.tocWhy=T.length?'':R.why;
- if(T.length){bk.toc=T;bk.tocAt=Date.now();sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}. راجعه وعدّله إن لزم`);return}
+ if(T.length){bk.toc=T;bk.tocAt=Date.now();bk.tocV=84;sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}. راجعه وعدّله إن لزم`);return}
  sv44();P72.edit=c.id;P72.draft=tocTxt72(toc72(c));P72.pv=bk.tocP||Math.min(bk.n||1,4);reSec72();
  toast(R.why==='scan'?'الكتاب صور ممسوحة لا نص فيها، فلا يمكن قراءة فهرسه تلقائيًا. انسخه من صورة صفحة الفهرس بجانب المربع':'لم أجد صفحة الفهرس في نص الكتاب. اختر صفحة الفهرس بجانب المربع وانسخ منها')}
 
@@ -8959,6 +8990,24 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 /* v83: حذف الكتاب */
 .bf72 .dl83{flex:none;border:1px solid #f1c9c4;background:#fff;color:#b3382b;border-radius:12px;padding:9px 14px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
 .bf72 .dl83.sure{background:#b3382b;color:#fff;border-color:#b3382b}
+/* v84: lesson picker as a popup over the planner */
+.pop84{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px}
+.pop84 .bg84{position:absolute;inset:0;border:0;background:rgba(23,65,79,.38);cursor:default}
+.pop84 .pk72{position:relative;width:min(640px,100%);max-height:min(86vh,820px);overflow:auto;background:#f8fbfb;box-shadow:0 24px 60px rgba(23,65,79,.28)}
+.pv84{background:#fff8ea;border:1px solid #f3d89a;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pv84 small{color:#a8730f;font-weight:800;font-size:12px}.pv84 b{display:block;font-size:16px;color:#17414f}.pv84 span{color:#5d7380;font-size:12.5px}
+.pv84 button{display:inline-flex;align-items:center;gap:6px;border:1px solid #0f8a94;background:#0f8a94;color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;white-space:nowrap}
+.pv84 i{font-style:normal;color:#0f8a94;font-weight:800;white-space:nowrap}
+@media (max-width:599px){.pop84{align-items:flex-end;padding:0}.pop84 .pk72{width:100%;max-height:88vh;border-radius:22px 22px 0 0}}
+.pv84>div{flex:1;min-width:0}.pv84>button,.pv84>i{flex:none}
+i.pv84{display:inline;background:#fff3d6;color:#a8730f;border:0;padding:2px 8px;border-radius:999px;font-size:11.5px}
+.bk84{display:flex;flex-direction:column;align-items:stretch;gap:8px}.bk84 button{justify-content:center}
+/* v84: «افتح» beside a prepared period */
+.ps72>li{display:flex;align-items:stretch;gap:8px}.ps72>li>.s72{flex:1;min-width:0}
+.go84{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;border:1px solid #0f8a94;background:#0f8a94;color:#fff;border-radius:16px;font-weight:800}
+.go84 small{font-size:11.5px;color:#fff!important}.go84 svg{stroke:#fff!important;color:#fff}
+.pk72 .pv84>button{width:auto!important;flex:none!important}
+@media (max-width:599px){.pv84{flex-wrap:wrap}.pv84>div{flex-basis:100%}.pk72 .pv84>button{width:100%!important}}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
