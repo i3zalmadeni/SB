@@ -527,3 +527,10 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 #classv .sw.old66[data-t66="seats"]>.csub,#classv .sw.old66[data-t66="stu"]>.csub{display:none!important}
 #classv .sw.old66 .bk44c{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .t66{margin:0;font-family:'Tajawal',sans-serif;font-size:24px;font-weight:800;color:#0d2b45}
+/* v67: lessons inside the class page */
+.ls67>.bk44c,.ls67>.chero,.ls67>.ctabs,.ls67>.xbar{display:none!important}
+.ls67 .csub{margin:0 0 14px}
+.seat65 .wkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seat65 .wkbar .btn{font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid #d6e3e8;background:#fff;color:#17414f;cursor:pointer}
+.seat65 .wkbar .btn.pri{background:linear-gradient(135deg,#18a4ab,#0c6f82);color:#fff;border-color:transparent}
+.seat65 .desk.pick{outline:3px solid #f0b34a;outline-offset:2px;border-radius:16px}

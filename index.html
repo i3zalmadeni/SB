@@ -7576,7 +7576,7 @@ function rows61(t){return `<span class="a"><em>${ic('check',15)} الحضور</e
  if(q.o==='name')L.sort((a,b)=>a.s.name.localeCompare(b.s.name,'ar'));else if(q.o==='seat'){const ix={};Object.entries(seatsOf(c).map).forEach(([i,id])=>ix[id]=+i);L.sort((a,b)=>(ix[a.s.id]??999)-(ix[b.s.id]??999))}
  const head=h.slice(0,i).replace(/<div class="fc44">[\s\S]*?<\/div>/,'').replace('<button class="bt44 ','<div class="vw61" role="group" aria-label="طريقة العرض"><button class="'+(sv61==='card'?'on':'')+'" data-sv61="card">'+ic('groups',16)+' بطاقات</button><button class="'+(sv61==='list'?'on':'')+'" data-sv61="list">'+ic('lessons',16)+' جدول</button><button class="'+(sv61==='seat'?'on':'')+'" data-sv61="seat">'+ic('seats',16)+' المقاعد</button></div><button class="bt44 ');
  const face=x=>`<span class="fc" style="--av:${avc(x.s.id)}">${faceOf(x.s.id)}</span>`,chip=x=>x.st?chip44(ST44[x.st]):'<span class="ck44 mut">لم يُسجَّل</span>';
- if(sv61==='seat')return head+`<div class="seatv seat65"><div class="sh65"><span>المس الطالب لفتح ملفه.</span><button class="bt44 sm" data-a="old" data-v="seats">${ic('seats',15)} ترتيب المقاعد</button></div>${roomHTML(c,{mode:'class'})}</div>`;
+ if(sv61==='seat')return head+`<div class="seatv seat65">${seatsTabHTML(c)}</div>`;
  if(sv61==='card')return head+`<div class="cg61" role="list">${L.map(x=>{const t=stat61(c,x.s.id);return `<article role="listitem" class="cd61"><button class="ct61" data-a="file" data-v="${x.s.id}" aria-label="ملف ${esc(x.s.name)}">${face(x)}<b>${esc(x.s.name)}</b><small>رقم ${x.s.num||x.i+1}</small>${chip(x)}${x.f.length?`<span class="fg44" title="${esc(x.f.map(f=>f[1]).join('، '))}">${ic('alert',13)} ${x.f.length}</span>`:''}</button>
   <div class="st61">${rows61(t)}</div>
   <footer><button class="bt44 sm gh" data-ev60o="${x.s.id}">${ic('plus',15)} تقييم</button><button class="bt44 sm gh" data-a="q1" data-v="part" data-s="${x.s.id}">${ic('star',15)} مشاركة</button><button class="bt44 sm pri" data-a="file" data-v="${x.s.id}">تفاصيل</button></footer></article>`}).join('')}</div>`;
@@ -7654,8 +7654,8 @@ AT64.addEventListener('click',e=>{if(e.target===AT64||e.target.closest('[data-at
  document.addEventListener('click',e=>{if(fired64&&e.target.closest('#rail [data-rm="att"]')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest('#rail [data-rm="att"]'))e.preventDefault()},true)}
 /* ===== v65: seats view in the students tab (classroom with desks); every period starts with «من الحاضر اليوم؟» ===== */
-document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [data-sid2]');if(!b)return;e.stopPropagation();e.preventDefault();CP.tab='stu';CP.stu=b.dataset.sid2;CP.ssec='info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0},true);
-document.addEventListener('click',e=>{if(e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [data-sid2]');if(!b||cSeatEdit)return;e.stopPropagation();e.preventDefault();CP.tab='stu';CP.stu=b.dataset.sid2;CP.ssec='info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0},true);
+document.addEventListener('click',e=>{if(!cSeatEdit&&e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
 {const _s=startPeriod;startPeriod=function(cid){const r=_s.apply(this,arguments),c=S.classes.find(x=>x.id===cid);
  Promise.resolve(r).then(()=>{try{if(c&&c.students.length&&$('#attF').hidden)attFull()}catch(_){}});return r}}
 /* ===== v66: pages opened from «المزيد» show only their content (no second set of class tabs) ===== */
@@ -7668,6 +7668,32 @@ document.addEventListener('click',e=>{if(e.target.closest('#cp44 .seat65 .desk.e
  const bk=sw.querySelector('.bk44c');if(bk&&!bk.querySelector('h2')&&ttl)bk.insertAdjacentHTML('beforeend',`<h2 class="t66">${ttl}</h2>`)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-a="old"][data-v="seats"]')){cSeatEdit=true;cSeatPick=null}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('#classv .sw.old66 [data-sid2]');if(!b||cSeatEdit)return;e.stopPropagation();e.preventDefault();const id=b.dataset.sid2;CP.old=false;openCP44(cvId,{keep:1});CP.tab='stu';CP.stu=id;CP.ssec='info';renderCP44()},true);
+/* ===== v67: seats arranged inside the students tab; «الدروس» is a class tab; «المزيد» holds only «إعدادات الفصل» (the period table) ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 .desk,#cp44 .seat65 [data-cs],#cp44 .seat65 [data-cun]');if(!b)return;const d=b.dataset;
+ if(!d.cs&&!d.cun&&!cSeatEdit)return;e.stopPropagation();e.preventDefault();const c=C44(),st=seatsOf(c),y=$('#cp44').scrollTop,re=()=>{rtab44();$('#cp44').scrollTop=y};
+ if(d.cs){const k=d.cs;if(k==='edit'){cSeatEdit=!cSeatEdit;cSeatPick=null}
+  else if(k==='abc'||k==='rnd'){const L=k==='abc'?[...c.students].sort((a,b)=>a.name.localeCompare(b.name,'ar')):[...c.students].sort(()=>Math.random()-.5);st.map={};while(st.cols*st.rows<L.length)st.rows++;L.forEach((s,i)=>st.map[i]=s.id);saveS()}
+  else{const kk=k[0],o=k[1]==='+'?1:-1,old={...st.map},oc=st.cols;if(kk==='c')st.cols=Math.max(2,Math.min(10,st.cols+o));else st.rows=Math.max(1,Math.min(10,st.rows+o));st.map={};for(const [i,sid] of Object.entries(old)){const r=Math.floor(i/oc),cc=i%oc;if(cc<st.cols&&r<st.rows)st.map[r*st.cols+cc]=sid}saveS()}
+  return re()}
+ if(d.cun){cSeatPick=cSeatPick==='u:'+d.cun?null:'u:'+d.cun;return re()}
+ if(d.seat!==undefined){const i=+d.seat;if(cSeatPick===null){cSeatPick=i;return re()}
+  if(typeof cSeatPick==='string'){const sid=cSeatPick.slice(2);for(const k in st.map)if(st.map[k]===sid)delete st.map[k];st.map[i]=sid}
+  else{const a=st.map[cSeatPick],z=st.map[i];if(a)st.map[i]=a;else delete st.map[i];if(z)st.map[cSeatPick]=z;else delete st.map[cSeatPick]}
+  cSeatPick=null;saveS();re()}},true);
+/* «الدروس» tab: the lessons page drawn inside the class page; taps are passed to the same lessons logic */
+if(!TABS44.find(t=>t[0]==='ls'))TABS44.splice(3,0,['ls','الدروس','book']);
+function ls67(c){cvId=c.id;cvMode='full';if(!['lessons','arch'].includes(ctab))ctab='lessons';CP.old=true;try{renderClassv()}catch(e){console.error(e)}const sw=$('#classv .sw');CP.old=false;return `<div class="ls67">${sw?sw.innerHTML:''}</div>`}
+{const _t=tab44;tab44=function(c){if(CP.tab==='ls')return ls67(c);return _t(c)}}
+document.addEventListener('click',e=>{const box=e.target.closest('#cp44 .ls67');if(!box)return;const t=e.target;if(t===box)return;
+ const path=[];for(let n=t;n&&n!==box;n=n.parentElement)path.unshift([...n.parentElement.children].indexOf(n));
+ e.stopPropagation();e.preventDefault();const c=C44();ls67(c);let el=$('#classv .sw');for(const i of path){el=el&&el.children[i]}if(!el)return;CP.old=true;
+ const bt=el.closest&&el.closest('button');if(bt&&/درس جديد|تعديل الدرس|تعديل/.test(bt.innerText||''))lsN67=Date.now();el.click();CP.old=false;setTimeout(()=>{if(CP.tab==='ls'&&!$('#cp44').hidden){const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y}},30)},true);
+/* «المزيد»: only «إعدادات الفصل» */
+{const _r=renderCP44;renderCP44=function(){const r=_r.apply(this,arguments);const m=document.querySelector('#mr44');if(m)m.querySelectorAll('button:not([data-set64])').forEach(x=>x.remove());return r}}
+/* settings: the period table only */
+{const _s=sched59;sched59=function(){_s();SCH59.querySelectorAll('.sx64').forEach((x,i)=>{if(i>0)x.remove()})}}
+let lsN67=0;
+{const _ob=openBoard;openBoard=function(){if(lsN67&&Date.now()-lsN67<10*60e3&&CP.tab==='ls'&&!$('#cp44').hidden){lsN67=0;const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y;toast('حُفظ الدرس');return Promise.resolve()}return _ob.apply(this,arguments)}}
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8221,5 +8247,12 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 #classv .sw.old66[data-t66="seats"]>.csub,#classv .sw.old66[data-t66="stu"]>.csub{display:none!important}
 #classv .sw.old66 .bk44c{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .t66{margin:0;font-family:'Tajawal',sans-serif;font-size:24px;font-weight:800;color:#0d2b45}
+/* v67: lessons inside the class page */
+.ls67>.bk44c,.ls67>.chero,.ls67>.ctabs,.ls67>.xbar{display:none!important}
+.ls67 .csub{margin:0 0 14px}
+.seat65 .wkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seat65 .wkbar .btn{font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid #d6e3e8;background:#fff;color:#17414f;cursor:pointer}
+.seat65 .wkbar .btn.pri{background:linear-gradient(135deg,#18a4ab,#0c6f82);color:#fff;border-color:transparent}
+.seat65 .desk.pick{outline:3px solid #f0b34a;outline-offset:2px;border-radius:16px}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
