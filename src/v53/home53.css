@@ -473,3 +473,48 @@ body.cp44on #wv56{display:block}
 .st62.pres{background:#e8f7ef;color:#167a4b}.st62.abs{background:#d9534f;color:#fff}.st62.exc{background:#5b6fd6;color:#fff}.st62.late{background:#f0b34a;color:#17414f}
 .st62:active,.cy62:active{scale:.96}
 .tr62 .an44{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:7px 10px;border-radius:10px;border:1.5px solid #d6e3e8;background:#fff}
+/* v63: schedule inside the weekly register */
+.ws63{margin-top:16px;background:#fff;border:1px solid #e2edf1;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -26px #0d2b45}
+.ws63 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(135deg,#e3f6f7,#fff)}
+.ws63 h3{margin:0;font-size:17px;font-weight:800;color:#0c6f82;display:flex;gap:6px;align-items:center}
+.n63{background:#0f8a94;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+.ws63 header small{flex-basis:100%;color:#71859a;font-size:13px}
+.g63 td button.bz63{background:#eef2f4;border:0;color:#71859a;cursor:not-allowed;font:inherit}
+.g63 td button.bz63 small{font-size:11px;line-height:1.2;display:block;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v63: board side panel and handles in the core identity */
+#side31.side31{background:linear-gradient(#f4fbfb,#e3f2f3)!important;border-color:#cfe6e8!important}
+#tab45,#side31 ~ [id^=tab]{background:linear-gradient(#f4fbfb,#e3f2f3)!important;border-color:#cfe6e8!important;color:#0c6f82!important}
+#top26 .tb31#stu31{background:linear-gradient(135deg,#f0b34a,#c58a12)!important}
+/* v64: class settings */
+.st64{width:min(720px,100%)}
+.sx64{padding:14px 22px 4px}.sx64+.sx64{border-top:1px solid #eef3f5}
+.sx64 h4{margin:0 0 4px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:#0c6f82}
+.sx64 h4 .n59{background:#e3f6f7;color:#0c6f82;font-size:12.5px}
+.sx64>p{margin:0 0 6px;font-size:13px;color:#71859a}
+.sx64 .gw59{padding:4px 0}
+.mf64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 0 10px}
+.mf64 label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13.5px;color:#17414f}
+.mf64 input{font:inherit;font-size:14.5px;padding:10px 12px;border-radius:12px;border:1.5px solid #d6e3e8;background:#f8fbfc;color:#0d2b45}
+.mf64 input:focus{outline:0;border-color:#0f8a94;background:#fff}
+@media (orientation:portrait){.mf64{grid-template-columns:1fr}}
+/* v64: full-screen board, floating tools */
+body.ws26 #ws26{top:0!important;bottom:0!important}
+body.ws26 #top26{background:transparent!important;box-shadow:none!important;border-color:transparent!important;pointer-events:none}
+body.ws26 #top26>*{pointer-events:auto}
+body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#ffffffeb!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px #0d2b4580,0 0 0 1px #0d2b4512!important}
+/* v64: today's attendance popup */
+#at64{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:#0d2b4559;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;padding:20px}
+#at64[hidden]{display:none}
+.at64{width:min(620px,100%)}
+.c64{padding:14px 22px 4px}.cn62 .mut{background:#eef2f4;color:#3d566b}
+.h64{margin:12px 22px 6px;font-size:15px;color:#17414f;display:flex;gap:8px;align-items:center}.h64 b{background:#e3f6f7;color:#0c6f82;border-radius:999px;padding:0 9px;font-size:13px}
+.h64.w{color:#b87a0a}.h64.w b{background:#fdf4e1;color:#a5700f}
+.l64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 22px}
+.r64{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;border:1px solid #e6eef1;background:#f8fbfc;font:inherit;cursor:pointer;text-align:start;color:#0d2b45}
+.r64 .fc{width:32px;height:32px;font-size:13px}.r64 b{flex:1;font-size:14px}
+.r64 i{font-style:normal;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.r64.pres i{background:#e8f7ef;color:#167a4b}.r64.abs i{background:#d9534f;color:#fff}.r64.exc i{background:#5b6fd6;color:#fff}.r64.late i{background:#f0b34a;color:#17414f}.r64.no i{background:#eef2f4;color:#71859a}
+.r64.no{border-style:dashed}
+.at64 .hn58{margin:10px 22px 0}
+.at64 .ft59{gap:8px}
+.g63{table-layout:fixed}.g63 thead th:first-child{width:84px}
