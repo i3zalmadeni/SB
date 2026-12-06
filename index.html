@@ -8347,6 +8347,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f77]');if(
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('#cp44 .gb77 input[data-i="gb"]'))return;const v=t.value,mx=+t.max||1;t.className='gi44 l'+(v===''?'n':lvI77(+v/mx))});
 document.addEventListener('click',e=>{const b=e.target.closest('#cp44 [data-a="hwo"],#cp44 [data-a="hwback"],#cp44 [data-a="tab"]');if(b)F77.hs='all'},true);
 /* v77-end */
+/* ===== v88: صفحات الكتاب على اللوح تحتفظ بالحجم والمكان: إذا صغّر المعلم صفحة الكتاب أو حرّكها، تفتح بقية صفحات الكتاب نفسه بالحجم والمكان نفسيهما.
+   يُحفظ آخر عرض (z, ox, oy) لكل كتاب في board.vw88 عند مغادرة صفحته، ويُطبَّق على الصفحة التي ينتقل إليها ===== */
+function keep88(){try{const cur=page();if(cur&&cur.pdf&&cur.z!=null){board.vw88=board.vw88||{};board.vw88[cur.pdf.id]={z:cur.z,ox:cur.ox||0,oy:cur.oy||0}}}catch(_){}}
+/* goPdf50 may insert the new page before the current one, so the view is kept before that */
+let in88=false;
+{const _p=goPdf50;goPdf50=function(){keep88();in88=true;try{return _p.apply(this,arguments)}finally{in88=false}}}
+{const _g=goPage;goPage=function(i){if(!in88)keep88();try{const t=board.pages[i],v=t&&t.pdf&&(board.vw88||{})[t.pdf.id];if(v){t.z=v.z;t.ox=v.ox;t.oy=v.oy}}catch(_){}return _g(i)}}
+/* ===== end v88 ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
