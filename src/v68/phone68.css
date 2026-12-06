@@ -36,3 +36,32 @@
 .ph68 .hr59 .fc{width:64px!important;height:64px!important}
 .ph68 .hr59 .ht59{flex:1 1 0;min-width:0}
 .ph68 .hr59 .ht59 h2{font-size:22px!important;line-height:1.35}
+/* الرئيسية: الشعار في أعلى البطاقة، والصورة في المنتصف تحته */
+.ph68 .l37 .mn37 .hero53{padding-top:12px!important;flex-direction:column!important;align-items:stretch!important;background-position:center top 64px!important;background-size:auto 170px!important}
+.ph68 .hero53 .hbrand{position:static!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:10px!important;margin:0 auto 182px!important;order:-1}
+.ph68 .hero53 .hbrand .lg34 b{font-size:34px!important}
+.ph68 .hero53 .hbrand .lg34 svg{width:40px!important;height:40px!important}
+.ph68 .hero53 .hbrand .tg34{display:block!important;font-size:14px!important}
+.ph68 .hero53 .now29{margin:0 12px!important;width:auto!important}
+.ph68 .l37 .hero53 .now29{width:calc(100% - 24px)!important;align-self:center!important}
+/* صورة المعلم في المنتصف فوق الترحيب */
+.ph68 .l37 .sd37 .pf53{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:4px}
+.ph68 .l37 .sd37 .pf53 .av53{width:84px!important;height:84px!important;margin:4px auto 6px;overflow:visible}
+.ph68 .l37 .sd37 .pf53 .av53 .ini30{width:84px!important;height:84px!important;font-size:34px!important}
+.ph68 .l37 .sd37 .pf53 h2{text-align:center}
+/* السبورة على الجوال: شريط أدوات بحجمه الكامل */
+html.ph68 body #tray#tray{zoom:1!important;height:60px!important;padding:0 8px!important;left:auto!important;right:10px!important;transform:none!important;max-width:calc(100vw - 20px)!important;overflow:visible!important}
+.ph68 #tray .g31.c{display:none!important}
+.ph68 #tray .g31.w{display:flex;gap:4px}
+.ph68 #tray.cap31 .tb{width:48px!important;height:48px!important}
+.ph68 #tray.cap31 .tb svg{width:24px;height:24px}
+.ph68 #tray:not(.x68) .g31.w>:not([data-pen="0"]):not([data-t=eraser]):not([data-t=undo]):not(.mr68){display:none!important}
+html.ph68 body #tray#tray.x68{height:auto!important;padding:8px!important;left:10px!important;right:10px!important;z-index:32}
+html.ph68 body #tray.x68 .g31.w{flex-wrap:wrap;justify-content:center;width:100%;height:auto!important;max-height:none!important;row-gap:6px}
+.ph68 #tray.x68 .sep{display:none!important}
+.ph68 #tray .mr68{color:#0c6f82}
+.ph68 #tray.x68 .mr68{background:#e3f6f7!important}
+#ct68{display:none}
+.ph68 body.ws26 #ct68{display:flex;position:fixed;z-index:31;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:60px;align-items:center;gap:6px;padding:0 12px;border:0;border-radius:20px;background:linear-gradient(135deg,#f6c15a,#f0b34a);color:#17414f;font:800 13px 'Tajawal',sans-serif;box-shadow:0 14px 30px -14px #8a5a0080}
+.ph68 body.ws26 #ct68 span{white-space:nowrap}
+html:not(.ph68) #tray .mr68{display:none!important}
