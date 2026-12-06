@@ -7986,6 +7986,43 @@ ph68();addEventListener('resize',ph68);
   if(!e.target.closest('[data-afback]'))return;e.stopPropagation();
   const b=back71;back71=null;$('#attF').hidden=true;
   if(b){try{if(b.cp)openCP44(b.cp);else openVeil()}catch(_){openVeil()}}},true)}
+/* ===== v76: «الجدول الأسبوعي» في الرئيسية. تبديل «فصولي | جدولي» بجانب عنوان الفصول،
+   و«جدولي» يعرض الجدول الأسبوعي مكان بطاقات الفصول: الأيام أعمدة والحصص صفوف، والمس أي حصة لتختار فصلها أو تجعلها فراغًا.
+   يكتب في c.sched[يوم] لكل فصل، فلا تُسند الحصة الواحدة لفصلين. ===== */
+let wk76=false;
+I.wk76='<rect x="6" y="9" width="36" height="31" rx="5"/><path d="M6 18h36M18 18v22M30 18v22M6 29h36M15 5v8M33 5v8"/>';
+const at76=(d,p)=>S.classes.find(c=>((c.sched||{})[d]||[]).includes(p));
+const pw76=()=>S.classes.reduce((a,c)=>a+[0,1,2,3,4].reduce((x,d)=>x+(((c.sched||{})[d]||[]).length),0),0);
+function grid76(){const B=bells(),days=[0,1,2,3,4],per=S.settings.period,G=dayGrid(),td=G.off?-1:G.d.getDay(),toM=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+ const cnt=d=>S.classes.reduce((a,c)=>a+(((c.sched||{})[d]||[]).length),0);
+ const head=`<tr><th class="c76"></th>${days.map(d=>`<th class="${d===td?'td':''}"><b>${DAYS[d]}</b><small>${cnt(d)} حصص</small></th>`).join('')}</tr>`;
+ const body=B.map((t,p)=>{const brk=p>0&&toM(t)-toM(B[p-1])>per+10?`<tr class="bk76"><td colspan="${days.length+1}"><span>الفسحة</span></td></tr>`:'';
+  return brk+`<tr><th class="c76"><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>${days.map(d=>{const c=at76(d,p),now=d===td&&G.rows[p]&&G.rows[p].st==='now';
+   return `<td class="${d===td?'td':''}"><button class="${c?'on':'fr'}${now?' nw':''}" data-wk76="${d}:${p}" style="--cc:${c?ccOf(c):'#0f8a94'}" aria-label="${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c?esc(c.name):'فراغ'}">${c?`<b>${esc(c.name)}</b><small>${esc(c.subject||'')}</small>`:`<i>${ic('plus',16)}</i>`}</button></td>`}).join('')}</tr>`}).join('');
+ return `<p class="hn76">المس أي حصة لتختار الفصل الذي يدرس فيها، أو اجعلها فراغًا.</p><div class="tw76"><table class="g76"><thead>${head}</thead><tbody>${body}</tbody></table></div>`}
+function apply76(H){const sh=H.querySelector('.sh29'),cg=H.querySelector('.cg29');H.classList.toggle('wk76',wk76);if(!sh)return;
+ sh.classList.add('tg76');sh.innerHTML=`<span class="sg76" role="tablist"><button role="tab" class="${wk76?'':'on'}" data-wk76t="0" aria-selected="${!wk76}">${ic('grid',18)}<span>فصولي</span></button><button role="tab" class="${wk76?'on':''}" data-wk76t="1" aria-selected="${wk76}">${ic('wk76',18)}<span>جدولي</span></button></span>${wk76?`<small class="pw76">${pw76()} حصة في الأسبوع</small>`:''}`;
+ let w=H.querySelector('section.wk76');
+ if(!wk76){if(w)w.remove();if(cg)cg.hidden=false;return}
+ if(cg)cg.hidden=true;if(!w){w=document.createElement('section');w.className='wk76';sh.after(w)}w.innerHTML=grid76()}
+{const _h=openVeil;openVeil=function(){_h();const H=document.querySelector('.home29.l54');if(H)apply76(H)}}
+function re76(){const H=document.querySelector('.home29'),w=H&&H.querySelector('section.wk76 .tw76'),y=w?w.scrollTop:0,v=$('#veil'),vy=v.scrollTop;openVeil();const n=document.querySelector('.home29 section.wk76 .tw76');if(n)n.scrollTop=y;v.scrollTop=vy}
+document.addEventListener('click',e=>{if(!e.target.closest('#veil'))return;
+ const t=e.target.closest('[data-wk76t]');if(t){e.stopPropagation();const v=t.dataset.wk76t==='1';if(v!==wk76){wk76=v;re76()}return}
+ const b=e.target.closest('[data-wk76]');if(b){e.stopPropagation();const[d,p]=b.dataset.wk76.split(':').map(Number);pick76(d,p);return}
+ if(e.target.closest('[data-vcls],[data-vgo],[data-per],[data-vclose]'))wk76=false},true);
+const PK76=document.createElement('div');PK76.className='pk76';PK76.hidden=true;document.body.append(PK76);
+function pick76(d,p){const cur=at76(d,p),t=bells()[p];
+ PK76.innerHTML=`<div class="sh76" role="dialog" aria-label="اختيار فصل الحصة"><header><div><small>${DAYS[d]} · ${tfmt(t)}</small><h3>الحصة ${ORD58[p]||p+1}</h3></div><button class="x76" data-pk76x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <div class="ls76">${S.classes.map(c=>{const n=[0,1,2,3,4].reduce((a,x)=>a+(((c.sched||{})[x]||[]).length),0);return `<button class="${cur===c?'on':''}" data-pk76="${c.id}" style="--cc:${ccOf(c)}"><span class="ci76">${sIc(c,22)}</span><span class="n76"><b>${esc(c.name)}</b><small>${esc(c.subject||'مادة غير محددة')} · ${n} حصص أسبوعيًا</small></span>${cur===c?`<i class="ok76">${ic('check',18)}</i>`:''}</button>`}).join('')||'<p class="em76">لا فصول لك بعد. تظهر فصولك حسب إسناد التدريس في النواة.</p>'}
+ <button class="fr76${cur?'':' on'}" data-pk76=""><span class="ci76">${ic('x55',18)}</span><span class="n76"><b>فراغ</b><small>لا يدرّس فيها أي فصل</small></span>${cur?'':`<i class="ok76">${ic('check',18)}</i>`}</button></div></div>`;
+ PK76.dataset.dp=d+':'+p;PK76.hidden=false}
+PK76.addEventListener('click',e=>{if(e.target===PK76||e.target.closest('[data-pk76x]')){PK76.hidden=true;return}
+ const b=e.target.closest('[data-pk76]');if(!b)return;const[d,p]=PK76.dataset.dp.split(':').map(Number),id=b.dataset.pk76;
+ for(const c of S.classes){c.sched=c.sched||{};const a=(c.sched[d]||[]).filter(x=>x!==p);if(c.id===id){a.push(p);a.sort((x,y)=>x-y)}c.sched[d]=a}
+ saveS();PK76.hidden=true;const c=S.classes.find(x=>x.id===id);toast(c?`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c.name}`:`${DAYS[d]}، الحصة ${ORD58[p]||p+1}: فراغ`);re76()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!PK76.hidden)PK76.hidden=true});
+/* ===== end v76 ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -8802,5 +8839,68 @@ html:not(.ph68) #tray .pg68{display:none!important}
 #attF .bk71{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:8px 12px 8px 16px;border:1px solid var(--line,#dfe6e3);border-radius:99px;background:#fff;color:#17414f;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px -8px #0004}
 #attF .bk71:active{scale:.96}
 #attF .bk71 svg{flex:none}
+</style>
+<style id="v76">/* ===== v76: الجدول الأسبوعي في الرئيسية ===== */
+.home29.wk76 .cg29{display:none!important}
+/* تبديل «فصولي | جدولي» مكان عنوان «فصولي» */
+.home29 .sh29.tg76{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
+.sg76{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--ln53,#e2edf1);box-shadow:0 2px 10px #0c6f8214}
+.sg76 button{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:0;border-radius:999px;background:none;color:var(--m53,#71859a);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.sg76 button svg{color:inherit!important}
+.sg76 button.on{background:linear-gradient(135deg,#18a4ab,#0c6f82);color:#fff;box-shadow:0 4px 12px #0c6f8240}
+.pw76{font-size:13px;font-weight:700;color:var(--b53d,#0c6f82)}
+/* الجدول */
+section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 2px 24px}
+.hn76{margin:0;font-size:13.5px;color:var(--m53,#71859a)}.hn76 b{color:var(--b53d,#0c6f82);margin-inline-start:6px}
+.tw76{flex:1 1 auto;min-height:0;overflow:auto;border-radius:22px;background:#fff;border:1px solid var(--ln53,#e2edf1);box-shadow:0 10px 30px #0c6f8212;padding:10px}
+.g76{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;font-family:'Tajawal',sans-serif}
+.g76 thead th{position:sticky;top:0;z-index:2;background:#fff;padding:6px 4px 8px;text-align:center}
+.g76 thead th b{display:block;font-size:15px;font-weight:800;color:var(--i53,#0d2b45)}.g76 thead th small{font-size:11.5px;color:var(--m53,#71859a)}
+.g76 thead th.td b{color:var(--b53d,#0c6f82)}
+.g76 thead th.td{box-shadow:inset 0 -3px 0 var(--g53,#f0b34a)}
+.g76 .c76{width:84px;text-align:start}
+.g76 tbody th.c76{padding:0 6px;vertical-align:middle}
+.g76 tbody th.c76 b{display:block;font-size:13.5px;font-weight:800;color:var(--n53,#17414f)}.g76 tbody th.c76 small{font-size:12px;color:var(--m53,#71859a)}
+.g76 td{padding:0}
+.g76 td.td{background:#f0b34a12;border-radius:14px}
+.g76 td>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:62px;padding:8px 6px;border-radius:14px;font:inherit;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s}
+.g76 td>button:active{transform:scale(.96)}
+.g76 td>button.on{border:0;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 14%,#fff),color-mix(in srgb,var(--cc) 6%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cc) 28%,transparent),inset -4px 0 0 var(--cc)}
+.g76 td>button.on b{font-size:15px;font-weight:800;color:var(--i53,#0d2b45);line-height:1.25;overflow-wrap:anywhere}
+.g76 td>button.on small{font-size:12px;color:var(--b53d,#0c6f82);line-height:1.2}
+.g76 td>button.fr{border:1.5px dashed #cfdfe5;background:#fbfdfd;color:#a9bcc5}
+.g76 td>button.fr:hover{border-color:var(--b53,#0f8a94);color:var(--b53,#0f8a94)}
+.g76 td>button.nw{background:linear-gradient(135deg,#f6c768,#f0b34a);box-shadow:0 6px 16px #f0b34a55}
+.g76 td>button.nw b,.g76 td>button.nw small{color:#17414f}
+.g76 .bk76 td{padding:0}
+.g76 .bk76 span{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--m53,#71859a)}
+.g76 .bk76 span::before,.g76 .bk76 span::after{content:"";flex:1;border-top:1px dashed #d6e3e8}
+/* نافذة اختيار الفصل */
+.pk76{position:fixed;inset:0;z-index:99000;display:grid;place-items:center;padding:16px;background:#0d2b4559;backdrop-filter:blur(3px);font-family:'Tajawal',sans-serif;direction:rtl}
+.pk76[hidden]{display:none}
+.sh76{width:min(440px,100%);max-height:min(80vh,640px);display:flex;flex-direction:column;border-radius:24px;background:#fff;box-shadow:0 24px 60px #0d2b4540;overflow:hidden}
+.sh76 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#18a4ab 0%,#0c6f82 60%,#2f7388 100%)}
+.sh76 header small{font-size:13px;color:#ffffffcc}.sh76 header h3{margin:2px 0 0;font-size:20px;font-weight:800}
+.x76{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:0;background:#ffffff26;color:#fff;cursor:pointer}
+.ls76{display:flex;flex-direction:column;gap:8px;padding:14px;overflow:auto}
+.ls76>button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid #e2edf1;background:#fff;font:inherit;text-align:start;cursor:pointer;color:#0d2b45}
+.ls76>button:active{scale:.98}
+.ls76>button.on{border-color:#0f8a94;background:#0f8a940f;box-shadow:inset 0 0 0 1px #0f8a94}
+.ci76{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--cc,#0f8a94) 14%,#fff);color:var(--cc,#0f8a94);flex:none}
+.fr76 .ci76{background:#f1f5f7;color:#8aa0ab}
+.n76{flex:1;min-width:0;display:flex;flex-direction:column}.n76 b{font-size:16px;font-weight:800}.n76 small{font-size:12.5px;color:#71859a}
+.ok76{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0f8a94;color:#fff;flex:none}
+.em76{margin:0;padding:8px;color:#71859a;font-size:14px;text-align:center}
+/* الجوال */
+.ph68 .home29.wk76 section.wk76{flex:none}
+.ph68 .tw76{overflow:auto;max-height:none;padding:6px}
+.ph68 .g76{border-spacing:3px}
+.ph68 .g76 .c76{width:44px}
+.ph68 .g76 tbody th.c76{padding:0 2px}
+.ph68 .g76 tbody th.c76 b{font-size:11.5px}.ph68 .g76 tbody th.c76 small{font-size:10.5px}
+.ph68 .g76 thead th b{font-size:13px}.ph68 .g76 thead th small{font-size:10px}
+.ph68 .g76 td>button{min-height:52px;padding:5px 2px;border-radius:11px}
+.ph68 .g76 td>button.on b{font-size:11.5px}.ph68 .g76 td>button.on small{display:none}
+.ph68 .g76 thead th{position:static}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
