@@ -117,16 +117,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-w58],[data
  CP.draft=null;saveS();const y=$('#cp44').scrollTop,tw=$('#cp44 .tw58'),sx=tw?tw.scrollLeft:0;rtab44();$('#cp44').scrollTop=y;const t2=$('#cp44 .tw58');if(t2)t2.scrollLeft=sx},true);
 /* ===== v59: students hold participation & behaviour (no separate tab), one-page student file, class schedule editor ===== */
 {const i=TABS44.findIndex(t=>t[0]==='pb');if(i>=0)TABS44.splice(i,1)}
-function pbc59(c,sid){const L=clog44(c).filter(l=>l.sid===sid);let p=0,n=0,pp=0;for(const l of L){if(isPart44(l)){p++;pp+=+lv(l)||0}else if(isBeh44(l))n++}return{p,n,pp}}
+const EXT59={};
+function pbc59(c,sid){const L=clog44(c).filter(l=>l.sid===sid);let p=0,n=0,pp=0,ng=0;for(const l of L){if(isPart44(l)){p++;pp+=+lv(l)||0}else if(isBeh44(l)){n++;if(l.type==='neg')ng++}}return{p,n,pp,ng}}
 const SEC59=[['att','الحضور','check','#1f9d63'],['part','المشاركات','star','#5b6fd6'],['beh','السلوك والملاحظات','chat','#d9534f'],['hw','الواجبات','pencil','#c58a12'],['as','التقويمات','chart','#0c6f82'],['fol','المتابعة','alert','#8a5cc2'],['info','البيانات','people','#17414f']];
 {const _f=fileHTML44;fileHTML44=function(c,sid){const keep=CP.ssec,part=k=>{CP.ssec=k;const h=_f(c,sid),i=h.lastIndexOf('<div class="cd44 fb">');return i<0?'':h.slice(i+21,-6)};
  const s=c.students.find(x=>x.id===sid),idx=c.students.indexOf(s),all=daysIn44(c),a=attStats44(c,all,sid),pb=pbc59(c,sid),H=(c.hw||[]).filter(h=>hwTargets44(c,h).includes(s)),hd=H.filter(h=>(h.st||{})[sid]==='done').length,av=stuAvg44(c,sid),f=flags44(c,sid);
- const secs=SEC59.map(([k,n,icn,col])=>`<section class="fx59" style="--fc:${col}"><h3>${ic(icn,18)} ${n}</h3><div class="fb59">${part(k)}</div></section>`).join('');CP.ssec=keep;
+ const secs=SEC59.map(([k,n,icn,col])=>`<section class="fx59 s-${k}" style="--fc:${col}"><h3>${ic(icn,18)} ${n}</h3><div class="fb59">${EXT59[k]?EXT59[k](c,sid):part(k)}</div></section>`).join('');CP.ssec=keep;
  const ix=c.students.length,prev=c.students[(idx-1+ix)%ix],next=c.students[(idx+1)%ix];
  return `<div class="fh44 fh59"><button class="bt44 gh" data-a="fileback">${ic('chev',16)}<span>كل الطلاب</span></button><span class="sp"></span><button class="bt44 gh sm" data-a="file" data-v="${prev.id}" aria-label="الطالب السابق">› ${esc(prev.name.split(' ')[0])}</button><button class="bt44 gh sm" data-a="file" data-v="${next.id}" aria-label="الطالب التالي">${esc(next.name.split(' ')[0])} ‹</button></div>
  <header class="hr59"><span class="fc" style="--av:${avc(sid)}">${faceOf(sid)}</span><div class="ht59"><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''} · رقم ${s.num||idx+1}</small><h2>${esc(s.name)}</h2>${f.length?`<span class="fg59">${f.map(x=>esc(x[1])).join('، ')}</span>`:''}</div>
-  <div class="ac59"><button data-a="q1" data-v="part" data-s="${sid}">${ic('star',18)}<span>مشاركة</span></button><button data-a="q1" data-v="note" data-s="${sid}">${ic('chat',18)}<span>ملاحظة</span></button></div></header>
- <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span><span class="b"><b>${pb.p}</b>مشاركة${pb.pp?` · ${pts(pb.pp)}`:''}</span><span class="r"><b>${pb.n}</b>ملاحظة سلوكية</span><span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
+  <div class="ac59"><button class="ev60b" data-ev60o="${sid}">${ic('thumbs',18)}<span>إضافة تقييم</span></button><button data-a="q1" data-v="note" data-s="${sid}">${ic('chat',18)}<span>ملاحظة</span></button></div></header>
+ <div class="kp59"><span class="g"><b>${a.rate===null?'—':pct44(a.rate)}</b>الحضور</span><span class="r"><b>${a.a}</b>غياب</span><span class="o"><b>${a.l}</b>تأخر</span><span class="g"><b>${pb.p}</b>تقييم إيجابي</span><span class="r"><b>${pb.ng}</b>تقييم سلبي</span><span class="y"><b>${H.length?hd+'/'+H.length:'—'}</b>واجبات مكتملة</span><span class="t"><b>${av===null?'—':pct44(av)}</b>متوسط التقويمات</span></div>
  <div class="fg59w">${secs}</div>`}}
 {const _s=stuHTML44;stuHTML44=function(c){const h=_s(c);if(CP.stu&&c.students.find(s=>s.id===CP.stu))return h;
  return h.replace(/<span class="rs">/g,'<span class="pb59"></span><span class="rs">')}}
@@ -145,3 +146,48 @@ function sched59(){const c=C44();if(!c)return;c.sched=c.sched||{};const B=bells(
 SCH59.addEventListener('click',e=>{if(e.target===SCH59||e.target.closest('[data-sch59x]')){SCH59.hidden=true;try{rtab44()}catch(_){}return}
  const b=e.target.closest('[data-sch59]');if(!b)return;const c=C44(),[d,p]=b.dataset.sch59.split(':').map(Number);const a=c.sched[d]=(c.sched[d]||[]).slice();const i=a.indexOf(p);if(i>=0)a.splice(i,1);else{a.push(p);a.sort((x,y)=>x-y)}saveS();sched59()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sch59o]');if(!b)return;e.stopPropagation();const m=document.querySelector('#mr44');if(m)m.hidden=true;sched59()},true);
+/* ===== v60: student evaluations (positive / negative) with date, reason and optional lesson ===== */
+{const i=SEC59.findIndex(x=>x[0]==='part');SEC59.splice(i,2,['ev','التقييمات','thumbs','#0f8a94'],['nt','الملاحظات','chat','#d9534f'])}
+const isPos60=l=>l.type==='pos'||l.type==='ex';
+let evf60='all';
+EXT59.ev=function(c,sid){const L=clog44(c).filter(l=>l.sid===sid&&(isPos60(l)||l.type==='neg')).sort((a,b)=>(b.t||0)-(a.t||0));
+ const P=L.filter(isPos60),N=L.filter(l=>l.type==='neg'),net=L.reduce((a,l)=>a+(+lv(l)||0),0),V=evf60==='pos'?P:evf60==='neg'?N:L;
+ const tab=(k,n,x)=>`<button class="${evf60===k?'on':''} ${k}" data-ev60f="${k}">${n}<b>${x}</b></button>`;
+ return `<div class="eh60"><nav class="ef60">${tab('all','الكل',L.length)}${tab('pos','إيجابي',P.length)}${tab('neg','سلبي',N.length)}</nav><span class="nt60 ${net<0?'neg':'pos'}">الصافي <b dir="ltr">${pts(net)}</b></span><button class="bt44 pri sm" data-ev60o="${sid}">${ic('plus',16)} إضافة تقييم</button></div>`+
+ (V.length?`<ul class="el60">${V.map(l=>{const pos=isPos60(l),ls=lt44(l.lessonId);return `<li class="${pos?'pos':'neg'}"><span class="k60">${pos?'إيجابي':'سلبي'}</span><div class="r60"><b>${esc(l.reason||'')}</b>${l.note?`<small>${esc(l.note)}</small>`:''}<span class="m60">${ic('cal',13)} ${fdt44(l.day)}${ls?` · ${ic('book',13)} ${esc(ls)}`:''}</span></div><i class="v60" dir="ltr">${pts(lv(l))}</i><button class="d60" data-ev60d="${l.id}" aria-label="حذف التقييم">${ic('x55',14)}</button></li>`}).join('')}</ul>`
+ :`<p class="em60">${evf60==='all'?'لا تقييمات بعد. أضف أول تقييم لهذا الطالب.':evf60==='pos'?'لا تقييمات إيجابية.':'لا تقييمات سلبية.'}</p>`)};
+EXT59.nt=function(c,sid){const L=clog44(c).filter(l=>l.sid===sid&&l.type==='note').sort((a,b)=>(b.t||0)-(a.t||0));
+ return (L.length?`<ul class="el60">${L.map(l=>`<li class="note"><span class="k60">ملاحظة</span><div class="r60"><b>${esc(l.reason||'')}</b>${l.act?`<small>الإجراء: ${esc(l.act)}</small>`:''}<span class="m60">${ic('cal',13)} ${fdt44(l.day)}</span></div><button class="d60" data-ev60d="${l.id}" aria-label="حذف الملاحظة">${ic('x55',14)}</button></li>`).join('')}</ul>`:`<p class="em60">لا ملاحظات.</p>`)+`<button class="bt44 sm" data-a="q1" data-v="note" data-s="${sid}">${ic('chat',16)} إضافة ملاحظة</button>`};
+/* add-evaluation sheet */
+const EV60=document.createElement('div');EV60.id='ev60';EV60.className='ov59';EV60.hidden=true;document.body.appendChild(EV60);
+let ev60=null;
+function evDraw60(){const c=C44(),d=ev60;if(!c||!d)return;const s=c.students.find(x=>x.id===d.sid);const B=(S.behaviors&&S.behaviors[d.k])||[];
+ const LS=S.lessons.filter(l=>l&&l.id&&l.title);
+ EV60.innerHTML=`<form class="sc59 ev60" role="dialog" aria-label="إضافة تقييم"><header><div><small>${esc(c.name)}</small><h3>إضافة تقييم · ${esc(s?s.name:'')}</h3></div><button type="button" class="x59" data-ev60x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <div class="fm60">
+ <div class="ty60"><button type="button" class="pos${d.k==='pos'?' on':''}" data-ev60k="pos">${ic('thumbs',18)} إيجابي</button><button type="button" class="neg${d.k==='neg'?' on':''}" data-ev60k="neg">${ic('thumbs',18)} سلبي</button></div>
+ <label class="lb60">سبب التقييم</label>
+ <div class="ch60">${B.map(b=>`<button type="button" class="${d.r===b.n?'on':''}" data-ev60r="${esc(b.n)}" data-v="${b.v}">${esc(b.n)} <i dir="ltr">${pts(b.v)}</i></button>`).join('')}</div>
+ <input class="in60" name="reason" placeholder="أو اكتب سببًا آخر" value="${esc(d.r||'')}">
+ <div class="rw60"><label><span>النقاط</span><input class="in60" name="v" type="number" step="0.5" inputmode="decimal" value="${d.v}"></label>
+ <label><span>التاريخ</span><input class="in60" name="day" type="date" value="${isoOf44(d.day)}" max="${isoOf44(today())}"></label></div>
+ <label><span>الدرس <small>(اختياري)</small></span><select class="in60" name="lesson"><option value="">بدون درس · التاريخ فقط</option>${LS.map(l=>`<option value="${l.id}" ${d.l===l.id?'selected':''}>${esc(l.title)}</option>`).join('')}</select></label>
+ <label><span>ملاحظة <small>(اختياري)</small></span><input class="in60" name="note" value="${esc(d.n||'')}"></label>
+ </div><div class="ft59"><button class="bt44 pri">حفظ التقييم</button><button type="button" class="bt44 gh" data-ev60x>إلغاء</button></div></form>`;EV60.hidden=false}
+function evRead60(){const f=EV60.querySelector('form');if(!f||!ev60)return;const fd=new FormData(f);ev60.r=(fd.get('reason')||'').trim();ev60.v=fd.get('v');ev60.day=keyOfIso44(fd.get('day'))||today();ev60.l=fd.get('lesson')||'';ev60.n=(fd.get('note')||'').trim()}
+function evOpen60(sid){const c=C44();let l='';try{const x=lessonOn(c,new Date());if(x&&S.lessons.includes(x))l=x.id}catch(_){}ev60={sid,k:'pos',r:'',v:1,day:today(),l,n:''};evDraw60()}
+EV60.addEventListener('click',e=>{if(e.target===EV60||e.target.closest('[data-ev60x]')){EV60.hidden=true;ev60=null;return}
+ const k=e.target.closest('[data-ev60k]');if(k){evRead60();if(ev60.k!==k.dataset.ev60k){ev60.k=k.dataset.ev60k;ev60.r='';ev60.v=ev60.k==='pos'?1:-1}return evDraw60()}
+ const r=e.target.closest('[data-ev60r]');if(r){evRead60();ev60.r=r.dataset.ev60r;ev60.v=+r.dataset.v;return evDraw60()}});
+EV60.addEventListener('submit',e=>{e.preventDefault();evRead60();const c=C44(),d=ev60;if(!c||!d)return;if(!d.r)return toast('اختر سبب التقييم أو اكتبه');
+ let v=+String(d.v).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));if(isNaN(v))v=d.k==='pos'?1:-1;v=d.k==='pos'?Math.abs(v):-Math.abs(v);
+ const t=d.day===today()?Date.now():pk44(d.day).getTime();
+ LOG.push({id:uid(),t,day:d.day,classId:c.id,lessonId:d.l||'',sid:d.sid,type:d.k,reason:d.r,v,note:d.n});put('log',LOG);
+ try{act44(c,d.k==='pos'?'part':'beh',`تقييم ${d.k==='pos'?'إيجابي':'سلبي'}: ${esc(d.r)} · ${esc(nm44(c,d.sid))}`)}catch(_){}
+ sv44();EV60.hidden=true;ev60=null;toast('حُفظ التقييم');const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ev60o],[data-ev60f],[data-ev60d]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();e.preventDefault();const d=b.dataset;
+ if(d.ev60o)return evOpen60(d.ev60o);
+ const y=$('#cp44').scrollTop;
+ if(d.ev60f)evf60=d.ev60f;
+ else if(d.ev60d){if(!b.classList.contains('sure')){b.classList.add('sure');b.innerHTML='حذف؟';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=ic('x55',14)}},2500);return}LOG=LOG.filter(x=>x.id!==d.ev60d);put('log',LOG);sv44()}
+ rtab44();$('#cp44').scrollTop=y},true);
