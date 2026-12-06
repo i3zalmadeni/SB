@@ -3530,7 +3530,7 @@ async function boot(host){H=host;
  else if(auth&&online()){
   const t=new Promise(r=>setTimeout(r,8000));
   await Promise.race([t,(async()=>{try{await push();await pull();await fetchClasses();await fetchPhoto().catch(()=>{})}catch(e){lastErr=e.message;status=status==='expired'?status:'err'}})()])}
- closeOverlay();hookUI()}
+ closeOverlay();hookUI();setTimeout(syncBooks,1500)}
 
 /* ---------- live sync while open ---------- */
 // السحب يحدث عند الفتح، وعند العودة للتطبيق، وعند الطلب؛ وإن تغيّرت بيانات الصف من جهاز آخر يُعاد تحميل لوح ليعرضها.
@@ -3541,6 +3541,7 @@ async function syncNow(manual,soft){
  // البيانات الجديدة تُكتب في كائنات التطبيق الحية؛ وإعادة التحميل لعرضها تكون عند العودة للتطبيق أو بالطلب، لا في منتصف الحصة (soft)
  let reload=!soft&&(ch.includes('state')||ch.includes('log')||merged>0);merged=0;
  try{if(manual&&!reload&&merge(H.S())){H.saveS();reload=true}}catch(e){}
+ syncBooks();
  if(reload){if(manual)H.toast('تحدّثت البيانات');setTimeout(()=>location.reload(),manual?700:0)}
  else if(manual)H.toast(status==='ok'?'تمت المزامنة':'تعذّرت المزامنة');paint()}
 // v71: عند عودة الاتصال تُرفع التغييرات وتُسحب تغييرات الأجهزة الأخرى تلقائيًا، دون أي ضغطة
@@ -3575,7 +3576,44 @@ async function signOut(){
  try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}
  await clearAll();for(const k of ['lawh.auth','lawh.me','lawh.owner','lawh.dirty','lawh.seen','lawh.since','lawh.classes','lawh.lastPush','lawh.local','lawh.photo'])LSs(k,null);location.reload()}
 
-window.LawhCore={boot,merge,mark,push,pull,syncNow,m3,_S:()=>H&&H.S(),_save:()=>H&&H.saveS(),_L:()=>H&&H.L&&H.L(),_saveL:()=>H&&H.L&&H.put('log',H.L()),get signedIn(){return !!auth},get me(){return me}};
+/* ---------- v92: ملفات الكتب في السحابة ----------
+   ملف الكتاب (PDF) كان يبقى على الجهاز الذي رُفع منه، ولا ينتقل إلا اسمه وفهرسه.
+   الآن يُرفع إلى مخزن المعلم الخاص في Supabase (lawh-books/<المعلم>/<الكتاب>.pdf) ويُعلَّم الكتاب cloud92،
+   وأي جهاز آخر لا يجد الملف عنده ينزّله تلقائيًا ويحفظه ليعمل دون إنترنت. الحذف من جهاز يحذفه من السحابة. */
+const BKT='lawh-books';
+const bkPath=id=>BKT+'/'+auth.user.id+'/'+encodeURIComponent(id)+'.pdf';
+async function sto(path,opt={}){const t=await token();return fetch(CFG.url+'/storage/v1/object/'+path,{...opt,headers:{apikey:CFG.key,Authorization:'Bearer '+t,...(opt.headers||{})}})}
+const bkSeen=()=>LS('lawh.bk92')||[];
+let bkBusy=null;const bkGet={},have=new Set();
+const CAP=500*1048576; // حد مجموع كتب المعلم في السحابة: ٥٠٠ ميجابايت
+async function bookFile(id){ // تنزيل ملف كتاب واحد من السحابة (يُستدعى أيضًا حين يُفتح كتاب لا ملف له هنا)
+ if(!auth||!online())return null;
+ return bkGet[id]=bkGet[id]||(async()=>{try{const r=await sto('authenticated/'+bkPath(id));if(!r.ok)return null;
+  const buf=await r.arrayBuffer();if(!buf.byteLength)return null;H.mem['pdf:'+id]=buf;rawPut('pdf:'+id,buf);have.add(id);return buf}catch(e){return null}})().finally(()=>delete bkGet[id])}
+function syncBooks(){
+ if(!H||!auth||!online())return Promise.resolve();
+ return bkBusy=bkBusy||(async()=>{const S=H.S();if(!S)return;const B=S.books||[];let ch=false,big=0,full=0,got=0;
+  let used=B.reduce((n,b)=>n+(b.cloud92&&b.sz92||0),0);
+  for(const b of B){const k='pdf:'+b.id;if(have.has(b.id)&&b.cloud92)continue;let buf=H.mem[k];if(!buf)try{buf=await H.get(k)}catch(e){}
+   if(buf)have.add(b.id);
+   if(buf&&!b.cloud92){const sz=buf.byteLength||buf.size||0;if(used+sz>CAP){if(!b.full92){b.full92=1;ch=true;full++}continue}
+    try{const r=await sto(bkPath(b.id),{method:'POST',headers:{'Content-Type':'application/pdf','x-upsert':'true'},body:buf});
+     if(r.ok){b.cloud92=1;b.sz92=sz;used+=sz;delete b.big92;delete b.full92;ch=true}else if(r.status===413||/size|large/i.test(await r.text().catch(()=>''))){if(!b.big92){b.big92=1;ch=true;big++}}}catch(e){}}
+   else if(!buf&&b.cloud92){if(await bookFile(b.id))got++}}
+  // حذف ملفات الكتب التي حُذفت من حساب المعلم (من هذا الجهاز أو غيره) — فقط ما رآه هذا الجهاز في السحابة من قبل
+  const now=B.filter(b=>b.cloud92).map(b=>b.id),gone=bkSeen().filter(id=>!B.some(b=>b.id===id));
+  for(const id of gone)try{await sto(BKT,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[auth.user.id+'/'+encodeURIComponent(id)+'.pdf']})})}catch(e){}
+  LSs('lawh.bk92',now);
+  if(ch)H.saveS();
+  if(full)H.toast('امتلأت مساحة كتبك في السحابة (٥٠٠ ميجابايت). احذف كتابًا لا تحتاجه ليُرفع الجديد');
+  else if(big)H.toast('ملف الكتاب أكبر من 50 ميجابايت فبقي على هذا الجهاز فقط');
+  else if(got)H.toast(got>1?'نُزّلت الكتب من حسابك':'نُزّل كتاب من حسابك')})().catch(()=>{}).finally(()=>bkBusy=null)}
+// بعد كل مزامنة، وبعد إضافة كتاب أو حذفه (حفظ الحالة)
+setInterval(()=>{if(H&&auth&&online()){const S=H.S(),B=(S&&S.books)||[],ids=B.filter(b=>b.cloud92).map(b=>b.id).join();
+ const used=B.reduce((n,b)=>n+(b.cloud92&&b.sz92||0),0);
+ if(B.some(b=>!b.cloud92&&!b.big92&&(!b.full92||used<CAP-1048576))||ids!==bkSeen().join()||B.some(b=>b.cloud92&&!have.has(b.id)))syncBooks()}},20000);
+
+window.LawhCore={boot,merge,mark,push,pull,syncNow,m3,syncBooks,bookFile,_S:()=>H&&H.S(),_save:()=>H&&H.saveS(),_L:()=>H&&H.L&&H.L(),_saveL:()=>H&&H.L&&H.put('log',H.L()),get signedIn(){return !!auth},get me(){return me}};
 })();
 </script>
 <script>
@@ -4410,7 +4448,7 @@ setInterval(()=>{if(!tm||$('#bigt').hidden)return;if(tm.done!==lastDone){lastDon
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 let pdfReady=null;const pdfDocs={},pdfCache={},pdfBusy={};
 function loadPdf(){return pdfReady||(pdfReady=(async()=>{await loadScript(PDFJS+'pdf.worker.min.js');await loadScript(PDFJS+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'})().catch(e=>{pdfReady=null;throw e}))}
-async function pdfDoc(id){if(pdfDocs[id])return pdfDocs[id];await loadPdf();const buf=await get('pdf:'+id);if(!buf)throw new Error('missing');return pdfDocs[id]=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice?buf.slice(0):buf),isEvalSupported:false}).promise}
+async function pdfDoc(id){if(pdfDocs[id])return pdfDocs[id];await loadPdf();const buf=await get('pdf:'+id)||(window.LawhCore&&LawhCore.bookFile?await LawhCore.bookFile(id):null);if(!buf)throw new Error('missing');return pdfDocs[id]=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice?buf.slice(0):buf),isEvalSupported:false}).promise}
 const pdfW=()=>1000;
 function pdfBox(pg){const c=pdfCache[pg.pdf.id+':'+pg.pdf.p];const w=pdfW(),h=c?w*c.height/c.width:w*1.38;return[90,84,w,h]}
 function drawPdfOn(g,pg){if(!pg||!pg.pdf)return;const k=pg.pdf.id+':'+pg.pdf.p,c=pdfCache[k],[x,y,w,h]=pdfBox(pg);
