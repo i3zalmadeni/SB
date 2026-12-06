@@ -1,5 +1,5 @@
 /* ===== v76: «الجدول الأسبوعي» في الرئيسية. تبديل «فصولي | جدولي» بجانب عنوان الفصول،
-   و«جدولي» يعرض الجدول الأسبوعي مكان بطاقات الفصول: الأيام أعمدة والحصص صفوف، والمس أي حصة لتختار فصلها أو تجعلها فراغًا.
+   و«جدولي» يعرض الجدول الأسبوعي مكان بطاقات الفصول: الأيام صفوف والحصص أعمدة (v86)، والمس أي حصة لتختار فصلها أو تجعلها فراغًا.
    يكتب في c.sched[يوم] لكل فصل، فلا تُسند الحصة الواحدة لفصلين. ===== */
 let wk76=false,ed76=false;
 /* v85: حالة كل حصة في أسبوعها: محضّرة (أخضر)، لم تُحضَّر بعد (رمادي)، فات موعدها دون تحضير الدرس أو دون تحضير الطلاب (أحمر) */
@@ -11,12 +11,13 @@ const at76=(d,p)=>S.classes.find(c=>((c.sched||{})[d]||[]).includes(p));
 const pw76=()=>S.classes.reduce((a,c)=>a+[0,1,2,3,4].reduce((x,d)=>x+(((c.sched||{})[d]||[]).length),0),0);
 function grid76(){const B=bells(),days=[0,1,2,3,4],per=S.settings.period,G=dayGrid(),td=G.off?-1:G.d.getDay(),toM=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
  const cnt=d=>S.classes.reduce((a,c)=>a+(((c.sched||{})[d]||[]).length),0);
- const head=`<tr><th class="c76"></th>${days.map(d=>`<th class="${d===td?'td':''}"><b>${DAYS[d]}</b><small>${cnt(d)} حصص</small></th>`).join('')}</tr>`;
- const body=B.map((t,p)=>{const brk=p>0&&toM(t)-toM(B[p-1])>per+10?`<tr class="bk76"><td colspan="${days.length+1}"><span>الفسحة</span></td></tr>`:'';
-  return brk+`<tr><th class="c76"><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>${days.map(d=>{const c=at76(d,p),now=d===td&&G.rows[p]&&G.rows[p].st==='now';
+ /* v86: الأيام صفوف (خط أفقي لكل يوم) والحصص أعمدة، كما في جداول المدارس؛ الفسحة عمود ضيق بين الحصص */
+ const brk=p=>p>0&&toM(B[p])-toM(B[p-1])>per+10;
+ const head=`<tr><th class="c76"></th>${B.map((t,p)=>(brk(p)?'<th class="bkv76"></th>':'')+`<th><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>`).join('')}</tr>`;
+ const body=days.map((d,i)=>`<tr><th class="c76${d===td?' td':''}"><b>${DAYS[d]}</b><small>${cnt(d)} حصص</small></th>${B.map((t,p)=>{const c=at76(d,p),now=d===td&&G.rows[p]&&G.rows[p].st==='now';
    const x=c?st76(c,d,p):null;
-   return `<td class="${d===td?'td':''}"><button class="${c?'on s-'+x.s:'fr'}${now?' nw':''}" data-wk76="${d}:${p}" style="--cc:${c?ccOf(c):'#0f8a94'}" aria-label="${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c?esc(c.name)+'، '+esc(x.why):'فراغ'}">${c?`<b>${esc(c.name)}</b><small>${esc(x.why)}</small>`:(ed76?`<i>${ic('plus',16)}</i>`:'')}</button></td>`}).join('')}</tr>`}).join('');
- return `<div class="hd76">${ed76?'<p class="hn76">المس أي حصة لتختار الفصل الذي يدرس فيها، أو اجعلها فراغًا.</p>':'<p class="lg76"><i class="ok"></i>محضّرة<i class="no"></i>لم تُحضَّر<i class="bad"></i>فاتت دون تحضير الدرس أو الطلاب</p>'}<button class="ed76${ed76?' on':''}" data-ed76>${ic(ed76?'check':'pencil',16)}<span>${ed76?'تم':'تعديل الجدول'}</span></button></div><div class="tw76"><table class="g76${ed76?' ed':''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>`}
+   return (brk(p)?(i===0?`<td class="bkv76" rowspan="${days.length}"><span>الفسحة</span></td>`:''):'')+`<td class="${d===td?'td':''}"><button class="${c?'on s-'+x.s:'fr'}${now?' nw':''}" data-wk76="${d}:${p}" style="--cc:${c?ccOf(c):'#0f8a94'}" aria-label="${DAYS[d]}، الحصة ${ORD58[p]||p+1}: ${c?esc(c.name)+'، '+esc(x.why):'فراغ'}">${c?`<b>${esc(c.name)}</b><small>${esc(x.why)}</small>`:(ed76?`<i>${ic('plus',16)}</i>`:'')}</button></td>`}).join('')}</tr>`).join('');
+ return `<div class="hd76">${ed76?'<p class="hn76">المس أي حصة لتختار الفصل الذي يدرس فيها، أو اجعلها فراغًا.</p>':'<p class="lg76"><i class="ok"></i>محضّرة<i class="no"></i>لم تُحضَّر<i class="bad"></i>فاتت دون تحضير الدرس أو الطلاب</p>'}<button class="ed76${ed76?' on':''}" data-ed76>${ic(ed76?'check':'pencil',16)}<span>${ed76?'تم':'تعديل الجدول'}</span></button></div><div class="tw76"><table class="g76 t86${ed76?' ed':''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>`}
 function apply76(H){const sh=H.querySelector('.sh29'),cg=H.querySelector('.cg29');H.classList.toggle('wk76',wk76);if(!sh)return;
  sh.classList.add('tg76');sh.innerHTML=`<span class="sg76" role="tablist"><button role="tab" class="${wk76?'':'on'}" data-wk76t="0" aria-selected="${!wk76}">${ic('grid',18)}<span>فصولي</span></button><button role="tab" class="${wk76?'on':''}" data-wk76t="1" aria-selected="${wk76}">${ic('wk76',18)}<span>جدولي</span></button></span>${wk76?`<small class="pw76">${pw76()} حصة في الأسبوع</small>`:''}`;
  let w=H.querySelector('section.wk76');
@@ -32,8 +33,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#veil'))return;
 /* خارج التعديل: لمس الحصة يدخلها اليوم إن كانت محضّرة، ويفتح حضور الطلاب إن فاتت دون تحضيرهم، وإلا يفتح تحضير درسها */
 function go76(c,d,p){const x=st76(c,d,p);
  if(x.l&&x.past&&!x.att){openCP44(c.id,{tab:'att'});CP.sub.att='reg';CP.day=x.k===today()?null:x.k;CP.draft=null;return renderCP44()}
+ if(typeof pickHome84==='function')return pickHome84(c,x.k,p); /* v86: محضّرة: عنوان الدرس و«الدخول للحصة»، وإلا «اختر الدرس» */
  if(x.l&&x.k===today())return startPeriod(c.id,x.l.id,true);
- if(typeof pickHome84==='function')return pickHome84(c,x.k,p);
  if(typeof P72==='object'){P72.w=0;P72.day=x.k;P72.slot=c.id+':'+p}openCP44(c.id,{tab:'ls'})}
 const PK76=document.createElement('div');PK76.className='pk76';PK76.hidden=true;document.body.append(PK76);
 function pick76(d,p){const cur=at76(d,p),t=bells()[p];

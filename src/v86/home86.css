@@ -1,0 +1,23 @@
+/* ===== v86: رئيسية أخف: هيدر أصغر وبطاقات فصول أصغر لتتسع ٨ فصول وأكثر ===== */
+.l54 .hero53{min-height:0!important;padding:70px 0 12px!important;background-size:auto 100%!important}
+.l54 .hero53 .hbrand{top:12px!important}
+.l54 .hero53 .hbrand .lg34 b{font-size:32px!important}
+.l54 .hero53 .hbrand .lg34 svg{width:36px!important;height:36px!important;margin-inline-end:-8px!important}
+.l54 .hero53 .hbrand .tg34{font-size:12.5px!important}
+.l54 .hero53 .now29{padding:12px 16px!important;width:min(56%,560px)!important}
+.l54 .hero53 .now29 h2,.l54 .hero53 .now29 .ti{font-size:22px!important}
+.l54 .hero53 .now29 .rg{width:60px!important;height:60px!important}
+.l54 .cg29{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))!important;gap:12px!important}
+.l54 .c54{border-radius:18px!important}
+.l54 .c54 .il54{height:58px}
+.l54 .c54 .il54 .o1,.l54 .c54 .il54 .o2{scale:.6}
+.l54 .c54 .ic54{width:44px;height:44px;border-radius:14px}
+.l54 .c54 .ic54 svg{width:26px!important;height:26px!important}
+.l54 .c54 .sh54{display:none}
+.l54 .c54 .bd54{gap:4px;padding:9px 12px 11px}
+.l54 .c54 .cn{font-size:17px!important}
+.l54 .c54 .ch54{font-size:11.5px}
+.l54 .c54 .ft54{margin-top:2px}.l54 .c54 .ft54 small{font-size:11px;white-space:nowrap;overflow:visible}
+.l54 .hero53{background-position:left 12px center!important}
+@media (orientation:portrait){.l54 .hero53{padding-top:150px!important;background-size:auto 140px!important}.l54 .cg29{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.ph68 .l54 .cg29,.ph68 .cg29{grid-template-columns:repeat(2,minmax(0,1fr))!important}

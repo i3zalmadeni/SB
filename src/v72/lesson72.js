@@ -360,22 +360,34 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp44 .
 /* v86: tapping a period in «جدولي» on the home page opens the lesson picker in place (styled like the teacher page).
    Choosing a lesson prepares the period; for a period today it then goes straight into the period */
 const PK84=document.createElement('div');PK84.id='pk84';PK84.hidden=true;document.body.appendChild(PK84);
-function pickHome84(c,k,p){P72.w=0;P72.day=k;P72.slot=c.id+':'+p;P72.u=null;ren84()}
+function pickHome84(c,k,p){P72.w=0;P72.day=k;P72.slot=c.id+':'+p;P72.u=null;P72.hx=0;ren84()}
+/* v86: the popup first shows the period: its lesson with «الدخول للحصة» / «الدخول للوحة», or «اختر الدرس» (and «استكمال» the previous one).
+   «اختر الدرس» / «تغيير الدرس» opens the full index below (P72.hx) */
+function view86(D){const [cid,ps]=P72.slot.split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return'';const l=slotL72(c,P72.day,p),td=P72.day===today(),pv=prev84(c,P72.day,p);
+ const hh=`<header><div><small>${ordP72(p)} · ${DAYS[D.getDay()]} ${hd(D,{day:'numeric',month:'long'})}</small><h4>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</h4></div><button class="x72" data-p72c aria-label="إغلاق">${ic('x55',18)}</button></header>`;
+ if(l)return `<aside class="pk72 v86">${hh}<div class="cu72 l86"><div><small>درس الحصة</small><b>${esc(l.title)}</b><span>${esc(l.unit||'')}${l.pages?' · ص '+esc(l.pages):''}</span></div></div>
+  <div class="go86">${td?`<button class="pr" data-p86s>${ic('play',18)} الدخول للحصة</button>`:''}<button class="${td?'':'pr'}" data-p86b>${ic('board',18)} الدخول للوحة</button></div>
+  <button class="ch86" data-p86c>${ic('pencil',15)} تغيير الدرس</button></aside>`;
+ return `<aside class="pk72 v86">${hh}${pv?`<div class="pv84"><div><small>الدرس السابق · ${DAYS[pd31d(pv.d).getDay()]} ${hd(pd31d(pv.d),{day:'numeric',month:'long'})}</small><b>${esc(pv.l.title)}</b><span>${esc(pv.l.unit||'')}${pv.l.pages?' · ص '+esc(pv.l.pages):''}</span></div><button class="pr" data-p84c="${pv.l.id}">${ic('play',15)} استكمال</button></div>`:''}
+  <p class="nl86">لم يُحضَّر درس لهذه الحصة بعد.</p><button class="pr big86" data-p86c>${ic('book',18)} اختر الدرس</button></aside>`}
 function ren84(){const D=pd31d(P72.day);D.setHours(12);const td=P72.day===today(),y=PK84.firstElementChild?PK84.firstElementChild.scrollTop:0;
- PK84.innerHTML=pick72(D).replace('</header>',`</header><p class="hint84">${td?'اختر الدرس فتبدأ الحصة مباشرة.':'اختر الدرس فيُحضَّر لهذه الحصة.'}</p>`);PK84.hidden=false;if(PK84.firstElementChild)PK84.firstElementChild.scrollTop=y}
+ if(!P72.hx){PK84.innerHTML=view86(D);PK84.hidden=false;return}
+ PK84.innerHTML=pick72(D).replace('</header>',`</header><p class="hint84">اختر الدرس من فهرس الكتاب، ثم ادخل الحصة أو اللوح.</p>`);PK84.hidden=false;if(PK84.firstElementChild)PK84.firstElementChild.scrollTop=y}
 function close84(){PK84.hidden=true;PK84.innerHTML='';P72.slot=null}
-function fin84(c,l){const k=P72.day;close84();if(k===today())return startPeriod(c.id,l.id,true);
- toast('حُضّر «'+l.title+'» لـ'+c.name+' يوم '+DAYS[pd31d(k).getDay()]);try{if(typeof re76==='function')re76()}catch(_){}}
+function fin84(c,l){P72.hx=0;toast('حُضّر «'+l.title+'» لـ'+c.name);try{if(typeof re76==='function')re76()}catch(_){}ren84()}
 PK84.addEventListener('click',e=>{if(e.target===PK84)return close84();
- const t=e.target.closest('[data-p72c],[data-p72u],[data-p72l],[data-p84c],[data-p84b],[data-p72x],[data-p72e],[data-p72go],[data-p72set]');if(!t)return;e.stopPropagation();const d=t.dataset;
+ const t=e.target.closest('[data-p72c],[data-p72u],[data-p72l],[data-p84c],[data-p84b],[data-p72x],[data-p72e],[data-p72go],[data-p72set],[data-p86s],[data-p86b],[data-p86c]');if(!t)return;e.stopPropagation();const d=t.dataset;
  if('p72c' in d)return close84();
  const [cid,ps]=(P72.slot||'').split(':'),p=+ps,c=S.classes.find(x=>x.id===cid);if(!c)return close84();
  if(d.p72u!==undefined){P72.u=P72.u===+d.p72u?-1:+d.p72u;return ren84()}
+ if('p86c' in d){P72.hx=1;P72.u=null;return ren84()}
+ if('p86s' in d||'p86b' in d){const l=slotL72(c,P72.day,p);if(!l)return;close84();if('p86s' in d)return startPeriod(c.id,l.id,true);
+  S.cur.classId=c.id;S.cur.lessonId=l.id;saveS();$('#veil').hidden=true;try{closeEdges()}catch(_){}return openBoard()}
  if(d.p72l){const [i,j]=d.p72l.split(':').map(Number),l=lessonOf72(c,i,j);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
  if(d.p84c){const l=S.lessons.find(x=>x.id===d.p84c);if(!l)return;setSlot72(c,P72.day,p,l.id);sv44();return fin84(c,l)}
  if(d.p84b){c.bookId=d.p84b;delete c.noBook84;share84(c);sv44();P72.u=null;return ren84()}
  const l=slotL72(c,P72.day,p);
- if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();ren84();try{if(typeof re76==='function')re76()}catch(_){}return}
+ if('p72x' in d){setSlot72(c,P72.day,p,null);sv44();P72.hx=0;ren84();try{if(typeof re76==='function')re76()}catch(_){}return}
  if('p72go' in d&&l){close84();return startPeriod(c.id,l.id,true)}
  if('p72e' in d&&l){close84();return editLesson(l)}
  if(d.p72set){close84();openCP44(c.id,{tab:'ls'});return sched59()}});
