@@ -7701,7 +7701,7 @@ SCH59.addEventListener('click',e=>{if(!e.target.closest('[data-save64]'))return;
  document.querySelectorAll('#cp44 .sb59 span').forEach(x=>x.textContent='إعدادات الفصل');return r}}
 /* board: full screen, tools float over it */
 {const _l=lay26;lay26=function(){_l.apply(this,arguments);const R=document.documentElement.style;R.setProperty('--wb','0px');R.setProperty('--tbh0',getComputedStyle(document.documentElement).getPropertyValue('--tbh'));try{size()}catch(_){}}}
-/* long-press «تحضير» in the students strip: today's attendance at a glance */
+/* long-press «الطلاب» (top bar) shows today's attendance at a glance (v89: moved from «الحضور» in the students strip) */
 const AT64=document.createElement('div');AT64.id='at64';AT64.hidden=true;document.body.appendChild(AT64);
 function mk64(c,k){S.mk64=S.mk64||{};return S.mk64[k+':'+c.id]=S.mk64[k+':'+c.id]||[]}
 function att64(){const c=cls(),k=today();if(!c||!c.students||!c.students.length)return toast('لا يوجد طلاب في هذا الفصل');const tk=taken44(c,k),M=mk64(c,k);
@@ -7719,10 +7719,10 @@ AT64.addEventListener('click',e=>{if(e.target===AT64||e.target.closest('[data-at
  const b=e.target.closest('[data-at64]');if(!b)return;const id=b.dataset.at64,M=mk64(c,k),was=taken44(c,k)||M.includes(id),cur=was?(stOf44(c,k,id)||'pres'):null;
  if(!M.includes(id))M.push(id);setSt44(c,k,id,cur?CY62[(CY62.indexOf(cur)+1)%4]:'pres');saveS();try{renderRail()}catch(_){}att64()});
 {let t64=0,fired64=false;
- document.addEventListener('pointerdown',e=>{const b=e.target.closest('#rail [data-rm="att"]');if(!b)return;fired64=false;clearTimeout(t64);t64=setTimeout(()=>{fired64=true;att64()},550)},true);
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('#stu31');if(!b)return;fired64=false;clearTimeout(t64);t64=setTimeout(()=>{fired64=true;att64()},550)},true);
  ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>clearTimeout(t64),true));
- document.addEventListener('click',e=>{if(fired64&&e.target.closest('#rail [data-rm="att"]')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
- document.addEventListener('contextmenu',e=>{if(e.target.closest('#rail [data-rm="att"]'))e.preventDefault()},true)}
+ document.addEventListener('click',e=>{if(fired64&&e.target.closest('#stu31')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#stu31'))e.preventDefault()},true)}
 /* ===== v65: seats view in the students tab (classroom with desks); every period starts with «من الحاضر اليوم؟» ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [data-sid2]');if(!b||cSeatEdit)return;e.stopPropagation();e.preventDefault();CP.tab='stu';CP.stu=b.dataset.sid2;CP.ssec='info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0},true);
 document.addEventListener('click',e=>{if(!cSeatEdit&&e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
@@ -8347,6 +8347,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f77]');if(
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('#cp44 .gb77 input[data-i="gb"]'))return;const v=t.value,mx=+t.max||1;t.className='gi44 l'+(v===''?'n':lvI77(+v/mx))});
 document.addEventListener('click',e=>{const b=e.target.closest('#cp44 [data-a="hwo"],#cp44 [data-a="hwback"],#cp44 [data-a="tab"]');if(b)F77.hs='all'},true);
 /* v77-end */
+/* ===== v89: اللوح: «الدفتر» لوحة جانبية منبثقة (مثل شريط أسماء الطلاب) فيها سجل الطلاب كاملًا دون مغادرة اللوح؛
+   الضغط المطوّل على «الطلاب» في الأعلى يعرض تحضير اليوم (بدل الضغط المطوّل على «الحضور» في الشريط الجانبي)؛
+   أزرار الشريط «السلوك | الحضور | الدفتر» بأيقونات وفي الوسط ===== */
+{const _rr=renderRail;renderRail=function(){_rr();try{const R=$('#rail');if(!R||R.hidden)return;
+ R.querySelectorAll('.md31 [data-rm]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ic(b.dataset.rm==='att'?'check':'thumbs',15))})}catch(_){}}}
+const NB89=document.createElement('div');NB89.id='nb89';NB89.hidden=true;document.body.appendChild(NB89);
+let ex89=null;
+function log89(c,sid){const TY={pos:['إيجابي','g'],ex:['مشاركة','p'],neg:['سلبي','r']};
+ const ev=clog44(c).filter(l=>l.sid===sid).sort((a,b)=>b.t-a.t).slice(0,30).map(l=>{const t=TY[l.type]||[l.type||'—','m'];
+  return `<li class="${t[1]}"><span class="d">${hd(new Date(l.t),{weekday:'short',day:'numeric',month:'short'})}</span><b>${t[0]}</b><span class="w">${esc(l.reason||'')}</span>${l.v?`<i>${l.v>0?'+':''}${l.v}</i>`:''}</li>`}).join('');
+ const days=(typeof daysIn44==='function'?daysIn44(c):[]).filter(k=>['abs','late','exc'].includes(stOf44(c,k,sid)));
+ const ab=days.map(k=>{const s=stOf44(c,k,sid);return `<span class="ab89 ${ST44[s][1]}">${hd(pd31d(k),{weekday:'short',day:'numeric',month:'short'})} · ${ST44[s][0]}</span>`}).join('');
+ return `<div class="lg89"><div><h5>${ic('check',15)} الغياب والتأخر والاستئذان</h5>${ab||'<p class="em89">لا يوجد.</p>'}</div><div><h5>${ic('star',15)} السجل</h5>${ev?`<ul>${ev}</ul>`:'<p class="em89">لا تقييمات بعد.</p>'}</div></div>`}
+function nb89(){const c=cls();if(!c)return;const k=today(),L=c.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ const T=L.map(s=>({s,t:stat61(c,s.id),st:stOf44(c,k,s.id)}));const pres=T.filter(x=>x.st==='pres'||x.st==='late').length;
+ const of=(x,y)=>`<b>${x}</b><small> من ${y}</small>`;
+ const rows=T.map(({s,t,st})=>`<tr class="${ex89===s.id?'op':''}"><th scope="row"><button class="nm89" data-nb89s="${s.id}" aria-expanded="${ex89===s.id}"><span class="fc" style="--av:${avc(s.id)}">${faceOf(s.id)}</span><b>${esc(s.name)}</b>${ic('chev',14)}</button></th>
+  <td>${st?`<span class="ck44 ${ST44[st][1]}">${ST44[st][0]}</span>`:'<span class="ck44 mut">لم يُسجَّل</span>'}</td><td class="a">${of(t.ap,t.an)}</td><td class="p"><b>${t.part}</b></td><td class="g"><b>${t.pos}</b></td><td class="r"><b>${t.neg}</b></td><td class="h">${of(t.hd,t.hn)}</td></tr>
+  ${ex89===s.id?`<tr class="dt89"><td colspan="7">${log89(c,s.id)}</td></tr>`:''}`).join('');
+ NB89.innerHTML=`<div class="bg89" data-nb89x></div><aside class="pn89" role="dialog" aria-label="الدفتر"><header><div><small>للمعلم فقط · لا تعرضه على الطلاب</small><h3>${ic('book',20)} الدفتر · ${esc(c.name)}</h3></div><button class="x89" data-nb89x aria-label="إغلاق">${ic('x55',18)}</button></header>
+ <div class="sm89"><span><b>${L.length}</b>طالبًا</span><span class="ok"><b>${pres}</b>حاضرون اليوم</span><span class="bad"><b>${T.filter(x=>x.st==='abs').length}</b>غائبون اليوم</span><span class="g"><b>${T.reduce((a,x)=>a+x.t.pos+x.t.part,0)}</b>إيجابية ومشاركة</span><span class="r"><b>${T.reduce((a,x)=>a+x.t.neg,0)}</b>سلبية</span></div>
+ <div class="tw89">${L.length?`<table class="tb89"><thead><tr><th>الطالب</th><th>اليوم</th><th class="a">الحضور</th><th class="p">المشاركة</th><th class="g">إيجابية</th><th class="r">سلبية</th><th class="h">الواجبات</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="em89">لا يوجد طلاب في هذا الفصل.</p>'}</div>
+ <p class="hn89">المس اسم الطالب لعرض سجله كاملًا.</p></aside>`;
+ if(NB89.hidden){NB89.hidden=false;requestAnimationFrame(()=>NB89.classList.add('on'))}}
+function close89(){NB89.classList.remove('on');setTimeout(()=>{NB89.hidden=true;NB89.innerHTML=''},220)}
+NB89.addEventListener('click',e=>{if(e.target.closest('[data-nb89x]'))return close89();const b=e.target.closest('[data-nb89s]');if(!b)return;const y=NB89.querySelector('.tw89').scrollTop;ex89=ex89===b.dataset.nb89s?null:b.dataset.nb89s;nb89();NB89.querySelector('.tw89').scrollTop=y});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!NB89.hidden)close89()});
+openNB43=function(){if(document.body.classList.contains('present'))return;try{closePop()}catch(_){}ex89=null;nb89()};
+/* ===== end v89 ===== */
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -9314,6 +9343,50 @@ section.wk76{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1
 .ph68 .g76.t86 .c76{width:48px}
 .g76.t86 td>button{min-height:56px;padding:6px 4px}.g76.t86 td>button.on b{font-size:13.5px}.g76.t86 td>button.on small{font-size:11px}
 .g76.t86 tbody th.c76{position:sticky;right:0;z-index:1;background:#fff}.g76.t86 thead th.c76{position:sticky;right:0;z-index:3}
+</style>
+<style id="v89">/* ===== v89: «الدفتر» لوحة جانبية، وأزرار الشريط في الوسط بأيقونات ===== */
+#rail.r31 .md31 button{display:flex!important;align-items:center;justify-content:center;gap:5px;height:34px!important;font-weight:800!important;font-size:13px!important;text-align:center}
+#rail.r31 .md31 button svg{flex:none}
+#rail.r31 .md31 .on{background:#0f8a94!important;color:#fff!important;box-shadow:0 4px 10px -4px #0c6f82aa!important}
+#rail.r31 .md31 .nb43b{background:#f0b34a!important;color:#17414f!important;box-shadow:0 4px 10px -5px #b9811eaa}
+#rail.r31 .md31 .nb43b svg{color:#17414f!important}
+#nb89{position:fixed;inset:0;z-index:9500}#nb89[hidden]{display:none}
+#nb89 .bg89{position:absolute;inset:0;background:rgba(13,43,69,.28);opacity:0;transition:opacity .22s}
+#nb89.on .bg89{opacity:1}
+#nb89 .pn89{position:absolute;top:0;bottom:0;right:0;width:min(860px,94vw);background:#f6fafb;box-shadow:-20px 0 50px -20px #0d2b4566;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease-out;font-family:'Tajawal',sans-serif;color:#0d2b45;border-radius:24px 0 0 24px;overflow:hidden}
+#nb89.on .pn89{transform:none}
+#nb89 header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 14px;background:linear-gradient(135deg,#0f8a94,#0c6f82);color:#fff}
+#nb89 header small{color:#d8f1f2;font-size:12.5px}#nb89 header h3{margin:2px 0 0;font-size:20px;display:flex;align-items:center;gap:8px}
+#nb89 .x89{width:38px;height:38px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+#nb89 .sm89{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 4px}
+#nb89 .sm89 span{display:flex;align-items:baseline;gap:6px;background:#fff;border:1px solid #e2edf1;border-radius:12px;padding:6px 12px;font-size:13px;color:#5d7380}
+#nb89 .sm89 b{font-size:18px;color:#17414f}#nb89 .sm89 .ok b{color:#2a9d63}#nb89 .sm89 .bad b,#nb89 .sm89 .r b{color:#d64545}#nb89 .sm89 .g b{color:#0c6f82}
+#nb89 .tw89{flex:1;min-height:0;overflow:auto;padding:8px 16px 4px}
+#nb89 .tb89{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+#nb89 .tb89 thead th{position:sticky;top:0;background:#f6fafb;color:#5d7380;font-size:12.5px;font-weight:700;padding:6px 8px;text-align:center;z-index:1}
+#nb89 .tb89 thead th:first-child{text-align:start}
+#nb89 .tb89 tbody th,#nb89 .tb89 tbody td{background:#fff;padding:8px;text-align:center;border-block:1px solid #e6eff2;color:#0d2b45}
+#nb89 .tb89 tbody th{text-align:start;border-inline-start:1px solid #e6eff2;border-radius:0 14px 14px 0}
+#nb89 .tb89 tbody tr>td:last-child{border-inline-end:1px solid #e6eff2;border-radius:14px 0 0 14px}
+#nb89 .tb89 td small{color:#71859a;font-size:11.5px}
+#nb89 .tb89 td.g b{color:#2a9d63}#nb89 .tb89 td.r b{color:#d64545}#nb89 .tb89 td.p b{color:#b9811e}
+#nb89 .nm89{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-weight:800;color:#0d2b45;cursor:pointer;padding:0;text-align:start}
+#nb89 .nm89 .fc{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;background:var(--av)}#nb89 .nm89 .fc svg{width:100%;height:100%}
+#nb89 .nm89>svg{color:#9fb2bc;rotate:90deg;transition:rotate .2s}#nb89 tr.op .nm89>svg{rotate:-90deg}
+#nb89 tr.op th,#nb89 tr.op td{background:#eef8f9}
+#nb89 .dt89 td{background:#fff!important;border-radius:14px!important;border:1px solid #cfe7e9!important;text-align:start!important;padding:12px!important}
+#nb89 .lg89{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+#nb89 .lg89 h5{margin:0 0 8px;font-size:13.5px;color:#0c6f82;display:flex;align-items:center;gap:6px}
+#nb89 .ab89{display:inline-block;margin:0 0 6px 6px;padding:3px 10px;border-radius:999px;font-size:12px;background:#f1f4f6;color:#5d7380}
+#nb89 .ab89.bad{background:#fde8e8;color:#b33a3a}#nb89 .ab89.warn{background:#fff3d6;color:#a8730f}#nb89 .ab89.info{background:#e6f1fb;color:#2c6aa0}
+#nb89 .lg89 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+#nb89 .lg89 li{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:10px;background:#f6fafb}
+#nb89 .lg89 li .d{color:#71859a;font-size:12px;min-width:84px}#nb89 .lg89 li .w{flex:1;color:#17414f}#nb89 .lg89 li i{font-style:normal;font-weight:800}
+#nb89 .lg89 li.g b,#nb89 .lg89 li.g i{color:#2a9d63}#nb89 .lg89 li.r b,#nb89 .lg89 li.r i{color:#d64545}#nb89 .lg89 li.p b{color:#b9811e}
+#nb89 .em89{margin:4px 0;color:#71859a;font-size:13px}
+#nb89 .hn89{margin:0;padding:8px 18px 14px;color:#71859a;font-size:12.5px}
+@media (max-width:640px){#nb89 .pn89{width:100vw;border-radius:0}#nb89 .lg89{grid-template-columns:1fr}#nb89 .tb89 th.p,#nb89 .tb89 td.p,#nb89 .tb89 th.h,#nb89 .tb89 td.h{display:none}}
+/* ===== end v89 ===== */
 </style>
 <style id="v77">/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
 #cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}

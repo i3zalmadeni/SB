@@ -267,7 +267,7 @@ SCH59.addEventListener('click',e=>{if(!e.target.closest('[data-save64]'))return;
  document.querySelectorAll('#cp44 .sb59 span').forEach(x=>x.textContent='إعدادات الفصل');return r}}
 /* board: full screen, tools float over it */
 {const _l=lay26;lay26=function(){_l.apply(this,arguments);const R=document.documentElement.style;R.setProperty('--wb','0px');R.setProperty('--tbh0',getComputedStyle(document.documentElement).getPropertyValue('--tbh'));try{size()}catch(_){}}}
-/* long-press «تحضير» in the students strip: today's attendance at a glance */
+/* long-press «الطلاب» (top bar) shows today's attendance at a glance (v89: moved from «الحضور» in the students strip) */
 const AT64=document.createElement('div');AT64.id='at64';AT64.hidden=true;document.body.appendChild(AT64);
 function mk64(c,k){S.mk64=S.mk64||{};return S.mk64[k+':'+c.id]=S.mk64[k+':'+c.id]||[]}
 function att64(){const c=cls(),k=today();if(!c||!c.students||!c.students.length)return toast('لا يوجد طلاب في هذا الفصل');const tk=taken44(c,k),M=mk64(c,k);
@@ -285,10 +285,10 @@ AT64.addEventListener('click',e=>{if(e.target===AT64||e.target.closest('[data-at
  const b=e.target.closest('[data-at64]');if(!b)return;const id=b.dataset.at64,M=mk64(c,k),was=taken44(c,k)||M.includes(id),cur=was?(stOf44(c,k,id)||'pres'):null;
  if(!M.includes(id))M.push(id);setSt44(c,k,id,cur?CY62[(CY62.indexOf(cur)+1)%4]:'pres');saveS();try{renderRail()}catch(_){}att64()});
 {let t64=0,fired64=false;
- document.addEventListener('pointerdown',e=>{const b=e.target.closest('#rail [data-rm="att"]');if(!b)return;fired64=false;clearTimeout(t64);t64=setTimeout(()=>{fired64=true;att64()},550)},true);
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('#stu31');if(!b)return;fired64=false;clearTimeout(t64);t64=setTimeout(()=>{fired64=true;att64()},550)},true);
  ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>clearTimeout(t64),true));
- document.addEventListener('click',e=>{if(fired64&&e.target.closest('#rail [data-rm="att"]')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
- document.addEventListener('contextmenu',e=>{if(e.target.closest('#rail [data-rm="att"]'))e.preventDefault()},true)}
+ document.addEventListener('click',e=>{if(fired64&&e.target.closest('#stu31')){fired64=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#stu31'))e.preventDefault()},true)}
 /* ===== v65: seats view in the students tab (classroom with desks); every period starts with «من الحاضر اليوم؟» ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('#cp44 .seat65 [data-sid2]');if(!b||cSeatEdit)return;e.stopPropagation();e.preventDefault();CP.tab='stu';CP.stu=b.dataset.sid2;CP.ssec='info';CP.bulk=false;renderCP44();$('#cp44').scrollTop=0},true);
 document.addEventListener('click',e=>{if(!cSeatEdit&&e.target.closest('#cp44 .seat65 .desk.empty')){e.stopPropagation();e.preventDefault()}},true);
