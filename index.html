@@ -7876,6 +7876,7 @@ function bookSec72(c){const B=S.books||[],bk=bk72(c),T=toc72(c),ed=P72.edit===c.
  return `<section class="sx72"><h4>${ic('book',18)} كتاب الفصل وفهرسه</h4><p>ارفع كتاب الطالب PDF، ثم استخرج فهرسه، فتختار في تبويب «الدروس» درس كل حصة من وحدات الكتاب.</p>
  <div class="bf72"><label>الكتاب<select data-bk72>${B.length?'':'<option value="">لا يوجد كتاب بعد</option>'}${B.length?'<option value="">بلا كتاب</option>':''}${B.map(b=>`<option value="${b.id}" ${c.bookId===b.id?'selected':''}>${esc(b.name)} (${ar(b.n)} صفحة)</option>`).join('')}</select></label>
  <label class="up72">${ic('plus',16)} رفع كتاب PDF<input type="file" data-bku72 accept="application/pdf,.pdf" hidden></label>
+ ${bk?`<button type="button" class="dl83${P72.del===bk.id?' sure':''}" data-bkd83="${bk.id}">${P72.del===bk.id?'اضغط مرة أخرى لحذف الكتاب':'حذف هذا الكتاب'}</button>`:''}
  ${bk?`<label>الصفحة ١ في الكتاب المطبوع هي صفحة رقم … في الملف<input data-bko72 inputmode="numeric" value="${ar((bk.off||0)+1)}">${!bk.offSet&&bk.off?'<small class="ok82">عُرفت من أرقام صفحات الكتاب تلقائيًا</small>':''}</label>`:''}</div>
  ${bk?`<div class="tc72"><div class="th72"><b>الفهرس</b><small>${T.length?`${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} · ${(k=>cnt72(k,'درس واحد','درسان','دروس','درسًا'))(T.reduce((a,u)=>a+(u.ls.filter(l=>l.n).length||u.ls.length),0))}`:'لم يُستخرج بعد'}</small>
   <span>${ed?'':`<button class="pr" data-tx72="auto" ${P72.busy?'disabled':''}>${P72.busy?'جارٍ القراءة…':T.length?'أعد الاستخراج من الكتاب':'استخرج الفهرس من الكتاب'}</button><button data-tx72="ed">${T.length?'تعديل':'اكتبه بنفسك'}</button>`}</span></div>
@@ -7895,6 +7896,13 @@ SCH59.addEventListener('change',async e=>{const t=e.target,c=C44();if(!c)return;
    S.books=S.books||[];const bk={id,name:f.name.replace(/\.pdf$/i,''),n:doc.numPages,off:0};S.books.push(bk);c.bookId=id;sv44();reSec72();toast('أُضيف الكتاب: '+ar(doc.numPages)+' صفحة، وجارٍ قراءة فهرسه…');await auto72(c,bk)}
   catch(err){toast('تعذّر فتح الملف. تأكد أنه PDF وأن الإنترنت متاح لأول مرة')}}});
 SCH59.addEventListener('input',e=>{if(e.target.matches('[data-tt72]'))P72.draft=e.target.value});
+/* v83: delete an uploaded book (second tap confirms): its file on this device, its index, and its link to every class */
+SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-bkd83]');if(!b)return;e.stopPropagation();const id=b.dataset.bkd83;
+ if(P72.del!==id){P72.del=id;reSec72();setTimeout(()=>{if(P72.del===id){P72.del=null;reSec72()}},5000);return}
+ P72.del=null;const bk=(S.books||[]).find(x=>x.id===id);if(!bk)return;S.books=S.books.filter(x=>x.id!==id);
+ for(const c of S.classes)if(c.bookId===id)c.bookId='';try{put('pdf:'+id,null);delete mem['pdf:'+id];delete pdfDocs[id]}catch(_){}
+ try{Object.keys(LT45).forEach(k=>{if(k.startsWith(id+':'))delete LT45[k]});Object.keys(PV72).forEach(k=>{if(k.startsWith(id+':'))delete PV72[k]})}catch(_){}
+ P72.edit=null;P72.draft=null;sv44();reSec72();toast('حُذف الكتاب «'+bk.name+'»')},true);
 SCH59.addEventListener('change',e=>{if(!e.target.matches('[data-pvn72]'))return;const bk=bk72(C44());if(!bk)return;const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;P72.pv=Math.max(1,Math.min(bk.n||1,+digits(e.target.value)||1));bk.tocP=P72.pv;reSec72()});
 SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-pv72]');if(!b)return;e.stopPropagation();const bk=bk72(C44());if(!bk)return;const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;P72.pv=Math.max(1,Math.min(bk.n||1,(P72.pv||1)+(+b.dataset.pv72)));bk.tocP=P72.pv;reSec72()},true);
 SCH59.addEventListener('click',async e=>{const b=e.target.closest('[data-tx72]');if(!b)return;e.stopPropagation();const c=C44(),bk=bk72(c),k=b.dataset.tx72;if(!bk)return;
@@ -8913,6 +8921,9 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .tl72 li i em{font-style:normal;font-weight:800;color:#0f8a94;direction:ltr;unicode-bidi:isolate}
 .tl72 li i.x81{background:#f4f6f7;color:#5d7380}
 .bf72 .ok82{font-weight:600;color:#2f7a4b;font-size:11.5px}
+/* v83: حذف الكتاب */
+.bf72 .dl83{flex:none;border:1px solid #f1c9c4;background:#fff;color:#b3382b;border-radius:12px;padding:9px 14px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
+.bf72 .dl83.sure{background:#b3382b;color:#fff;border-color:#b3382b}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}
