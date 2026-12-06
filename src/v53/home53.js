@@ -238,3 +238,19 @@ attReg44=function(c){const k=CP.day||today(),K=k+':'+c.id,tk=taken44(c,k);
  <div class="sv44b${D.dirty?' dirty':''}"><span>${D.dirty?(tk?'لديك تعديلات لم تُعتمد':'السجل لم يُعتمد بعد: الافتراضي حاضر حتى تعتمد'):`اعتُمد سجل ${fdt44(k)}${(S.attT44||{})[K]?' الساعة '+ftm44(S.attT44[K]):''}`}</span><button class="bt44 pri" data-a="attsave" ${D.dirty?'':'disabled'}>${ic('check',17)}<span>اعتماد السجل</span></button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cy62]');if(!b||!b.closest('#cp44')||!CP.draft)return;e.stopPropagation();const id=b.dataset.cy62,v=CP.draft.m[id]||'pres';
  CP.draft.m[id]=CY62[(CY62.indexOf(v)+1)%4];CP.draft.dirty=true;const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y},true);
+/* ===== v63: «المزيد» items no longer crash without lessons; class schedule editable inside the weekly register, with no clashes between the teacher's classes ===== */
+{const _u=upcoming;upcoming=function(){return _u.apply(this,arguments).map(x=>x&&!x.l?{...x,l:FREEL}:x)}}
+function busy63(c,d,p){return S.classes.find(o=>o.id!==c.id&&((o.sched||{})[d]||[]).includes(p))}
+function grid63(c,attr){c.sched=c.sched||{};const B=bells(),days=[0,1,2,3,4];
+ return `<table class="g59 g63"><thead><tr><th></th>${days.map(d=>`<th>${DAYS[d]}</th>`).join('')}</tr></thead><tbody>${B.map((t,p)=>`<tr><th><b>${ORD58[p]||p+1}</b><small>${tfmt(t)}</small></th>${days.map(d=>{const on=(c.sched[d]||[]).includes(p),o=on?null:busy63(c,d,p);
+  return `<td>${o?`<button class="bz63" disabled title="محجوزة لـ ${esc(o.name)}"><small>${esc(o.name)}</small></button>`:`<button class="${on?'on':''}" ${attr}="${d}:${p}" aria-pressed="${on}" aria-label="${DAYS[d]} الحصة ${p+1}">${on?ic('check',18):''}</button>`}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
+function tog63(c,d,p){c.sched=c.sched||{};const a=(c.sched[d]||[]).slice(),i=a.indexOf(p);if(i>=0)a.splice(i,1);else{const o=busy63(c,d,p);if(o)return toast(`هذه الحصة محجوزة لفصل ${o.name}`);a.push(p);a.sort((x,y)=>x-y)}c.sched[d]=a;saveS()}
+sched59=function(){const c=C44();if(!c)return;c.sched=c.sched||{};const n=[0,1,2,3,4].reduce((a,d)=>a+((c.sched[d]||[]).length),0);
+ SCH59.innerHTML=`<div class="sc59" role="dialog" aria-label="جدول حصص الفصل"><header><div><small>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</small><h3>جدول حصص الفصل</h3></div><b class="n59">${n} حصص أسبوعيًا</b><button class="x59" data-sch59x aria-label="إغلاق">${ic('x55',20)}</button></header>
+ <p>المس الخانة لإضافة الحصة أو إزالتها. الخانات الرمادية محجوزة لفصل آخر من فصولك.</p><div class="gw59">${grid63(c,'data-sch59')}</div><div class="ft59"><button class="bt44 pri" data-sch59x>تم</button></div></div>`;SCH59.hidden=false};
+SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-sch59]');if(!b)return;e.stopImmediatePropagation();const c=C44(),[d,p]=b.dataset.sch59.split(':').map(Number);tog63(c,d,p);sched59()},true);
+{const _a=attHTML44;attHTML44=function(c){const h=_a(c);if(CP.sub.att!=='wk')return h;const n=[0,1,2,3,4].reduce((a,d)=>a+(((c.sched||{})[d]||[]).length),0);
+ return h+`<section class="ws63"><header><h3>${ic('cal',18)} جدول الفصل</h3><b class="n63">${n} حصص أسبوعيًا</b><small>المس الخانة لإضافة الحصة أو إزالتها. الخانات الرمادية محجوزة لفصل آخر من فصولك.</small></header><div class="gw59">${grid63(c,'data-sch63')}</div></section>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sch63]');if(!b||!b.closest('#cp44'))return;e.stopPropagation();const c=C44(),[d,p]=b.dataset.sch63.split(':').map(Number);tog63(c,d,p);const y=$('#cp44').scrollTop;rtab44();$('#cp44').scrollTop=y},true);
+/* board and old class pages follow the core identity: one teal colour instead of a colour per subject */
+{const _c=ccOf;ccOf=function(c){return '#0F8A94'}}

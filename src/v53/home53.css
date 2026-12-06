@@ -473,3 +473,15 @@ body.cp44on #wv56{display:block}
 .st62.pres{background:#e8f7ef;color:#167a4b}.st62.abs{background:#d9534f;color:#fff}.st62.exc{background:#5b6fd6;color:#fff}.st62.late{background:#f0b34a;color:#17414f}
 .st62:active,.cy62:active{scale:.96}
 .tr62 .an44{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:7px 10px;border-radius:10px;border:1.5px solid #d6e3e8;background:#fff}
+/* v63: schedule inside the weekly register */
+.ws63{margin-top:16px;background:#fff;border:1px solid #e2edf1;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -26px #0d2b45}
+.ws63 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(135deg,#e3f6f7,#fff)}
+.ws63 h3{margin:0;font-size:17px;font-weight:800;color:#0c6f82;display:flex;gap:6px;align-items:center}
+.n63{background:#0f8a94;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+.ws63 header small{flex-basis:100%;color:#71859a;font-size:13px}
+.g63 td button.bz63{background:#eef2f4;border:0;color:#71859a;cursor:not-allowed;font:inherit}
+.g63 td button.bz63 small{font-size:11px;line-height:1.2;display:block;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v63: board side panel and handles in the core identity */
+#side31.side31{background:linear-gradient(#f4fbfb,#e3f2f3)!important;border-color:#cfe6e8!important}
+#tab45,#side31 ~ [id^=tab]{background:linear-gradient(#f4fbfb,#e3f2f3)!important;border-color:#cfe6e8!important;color:#0c6f82!important}
+#top26 .tb31#stu31{background:linear-gradient(135deg,#f0b34a,#c58a12)!important}
