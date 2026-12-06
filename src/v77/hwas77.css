@@ -1,0 +1,208 @@
+/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
+#cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}
+#cp44 .x77 svg{flex:none}
+/* رأس القسم */
+.x77 .hd77{display:flex;align-items:center;gap:14px;margin:4px 2px 14px}
+.x77 .tl77{flex:1;min-width:0}
+.x77 .tl77 h2{margin:0;display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;color:var(--n77)}
+.x77 .tl77 h2 svg{color:var(--t77);background:#e3f6f7;border-radius:11px;padding:6px;width:34px;height:34px;box-sizing:border-box}
+.x77 .tl77 p{margin:4px 0 0;color:#5d7487;font-size:13.5px}
+.x77 .ad77{padding:11px 18px!important;border-radius:14px!important;font-weight:800!important;font-size:15px!important;box-shadow:0 12px 24px -14px #0c6f82!important}
+/* بطاقات الملخص */
+.x77 .k77{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.x77 .kt77{--tc:#0f8a94;--tb:#e3f6f7;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;text-align:start;font:inherit;color:inherit;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--tc) 22%,#fff);background:linear-gradient(160deg,var(--tb) 0%,#fff 72%);box-shadow:0 10px 24px -18px var(--tc)}
+.x77 .kt77::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tc);opacity:.85}
+.x77 .kt77::after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:color-mix(in srgb,var(--tc) 10%,transparent);left:-28px;bottom:-36px;pointer-events:none}
+.x77 .kt77.cl{cursor:pointer}.x77 .kt77.cl:active{scale:.98}
+.x77 .kt77 .i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--tc);color:#fff;box-shadow:0 8px 16px -10px var(--tc);flex:none}
+.x77 .kt77 .tx{display:flex;flex-direction:column;min-width:0}
+.x77 .kt77 .t{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--tc) 55%,#0d2b45)}
+.x77 .kt77 b{font-size:28px;font-weight:800;color:var(--tc);line-height:1.15;font-variant-numeric:tabular-nums}
+.x77 .kt77 small{font-size:12px;color:#71859a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* حلقة النسبة */
+.x77 .rg77{--p:0;--k:#0f8a94;position:relative;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--k) calc(var(--p)*1%),color-mix(in srgb,var(--k) 14%,#eef3f5) 0)}
+.x77 .rg77::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.x77 .rg77>*{position:relative}
+.x77 .rg77 b{font-size:16px!important;font-weight:800;color:var(--n77)!important;line-height:1}
+.x77 .rg77 b small{font-size:10px;color:inherit}
+.x77 .rg77.ki svg{position:relative;color:var(--k)}
+.x77 .rg77>small{font-size:9.5px;color:#71859a;margin-top:2px;line-height:1}
+/* متابعة */
+.x77 .nd77{background:linear-gradient(160deg,#fdeceb,#fff 70%);border:1px solid #f3cfcd;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.x77 .nd77>b{display:flex;align-items:center;gap:6px;color:#b23b37;font-size:14px;margin-bottom:8px}
+.x77 .nd77>div{display:flex;flex-wrap:wrap;gap:8px}
+.x77 .nd77 button{font:inherit;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #f0d4d2;border-radius:999px;padding:3px 4px 3px 12px;cursor:pointer;color:#0d2b45;font-size:13px;font-weight:700}
+.x77 .nd77 button .fc{width:28px;height:28px}
+.x77 .nd77 button span:last-child{display:flex;flex-direction:column;line-height:1.2;text-align:start}
+.x77 .nd77 small{font-size:11px;color:#d9534f;font-weight:500}
+/* التصفية */
+.x77 .fl77{display:flex;gap:4px;flex-wrap:wrap;background:#eef4f6;border-radius:999px;padding:4px;width:max-content;max-width:100%;margin-bottom:6px}
+.x77 .fl77 button{font:inherit;font-size:13.5px;border:0;background:none;padding:7px 13px;border-radius:999px;cursor:pointer;color:#3d566b;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.x77 .fl77 button i{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.x77 .fl77 button em{font-style:normal;font-size:11.5px;font-weight:800;background:#dfe9ed;color:#3d566b;border-radius:999px;padding:1px 7px}
+.x77 .fl77 button.on{background:#fff;color:var(--d77);font-weight:800;box-shadow:0 2px 8px -4px #0d2b4566}
+.x77 .fl77 button.on em{background:var(--k,#0f8a94);color:#fff}
+/* المجموعات */
+.x77 .gh77{display:flex;align-items:center;gap:8px;margin:18px 6px 10px;font-size:16px;font-weight:800;color:var(--n77)}
+.x77 .gh77 i{width:10px;height:10px;border-radius:50%;background:var(--gc);box-shadow:0 0 0 4px color-mix(in srgb,var(--gc) 18%,transparent)}
+.x77 .gh77 em{font-style:normal;font-size:12px;font-weight:800;color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,#fff);border-radius:999px;padding:1px 9px}
+.x77 .gr77{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.x77 .fl77+.gr77{margin-top:12px}
+/* بطاقة الواجب أو التقويم */
+.x77 .cd77{font:inherit;color:inherit;text-align:start;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding:15px 16px 13px;border-radius:20px;background:linear-gradient(170deg,var(--gb) 0%,#fff 46%);border:1px solid color-mix(in srgb,var(--gc) 20%,#e2edf1);box-shadow:0 12px 26px -22px #0d2b45;transition:transform .15s,box-shadow .15s}
+.x77 .cd77::before{content:"";position:absolute;inset:0 0 0 auto;width:5px;background:var(--gc)}
+.x77 .cd77:hover{transform:translateY(-2px);box-shadow:0 18px 30px -22px var(--gc)}
+.x77 .cd77:active{scale:.99}
+.x77 .cd77.g-draft{border-style:dashed}
+.x77 .tp77{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.x77 .du77{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#eef3f5;color:#3d566b}
+.x77 .du77.soon{background:#e3f6f7;color:#0c6f82}.x77 .du77.today{background:#fff4dc;color:#a8740c}.x77 .du77.late{background:#fdeceb;color:#c2413c}.x77 .du77.next{background:#e8eef2;color:#17414f}
+.x77 .ty77{font-size:12px;font-weight:800;color:#fff;background:var(--gc,#0f8a94);border-radius:8px;padding:3px 9px}
+.x77 .ti77{font-size:17px;font-weight:800;color:var(--n77);line-height:1.35}
+.x77 .cd77 p{margin:-3px 0 0;color:#5d7487;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.x77 .mt77{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:#5d7487}
+.x77 .mt77>span{display:inline-flex;align-items:center;gap:4px}
+.x77 .mt77 svg{color:var(--t77)}
+.x77 .sb77{display:flex;height:9px;border-radius:9px;background:#edf2f4;overflow:hidden}
+.x77 .sb77 i{display:block;height:100%}
+.x77 .ok{--k:#1f9d63}.x77 .in{--k:#0f8a94}.x77 .wa{--k:#e0a12a}.x77 .ba{--k:#d9534f}.x77 .mu{--k:#b6c6cf}
+.x77 .sb77 i{background:var(--k)}
+.x77 .lg77{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#3d566b}
+.x77 .lg77 span{display:inline-flex;align-items:center;gap:5px}
+.x77 .lg77 i{width:8px;height:8px;border-radius:3px;background:var(--k)}
+.x77 .ft77{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed #dde8ec;padding-top:9px;margin-top:auto;font-size:13px;color:#5d7487}
+.x77 .ft77 b{font-size:16px;color:var(--n77)}
+.x77 .ft77 .go{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:var(--gc)}
+.x77 .ft77 .go svg{transform:scaleX(-1)}
+.x77 .bd77{display:flex;align-items:center;gap:12px}
+.x77 .tx77{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.x77 .cd77 .rg77{width:58px;height:58px}
+.x77 .lb77{display:flex;height:7px;border-radius:9px;overflow:hidden;background:#edf2f4;gap:2px}
+.x77 .lb77 i{display:block;height:100%}
+/* فارغ */
+.x77 .em77{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:42px 20px;border:1.5px dashed #cfe3e8;border-radius:22px;background:linear-gradient(170deg,#f2fafb,#fff);color:#5d7487}
+.x77 .em77>svg{color:var(--t77);background:#e3f6f7;border-radius:20px;padding:12px;width:64px;height:64px;box-sizing:border-box}
+.x77 .em77 b{font-size:18px;color:var(--n77)}
+/* التبويبات الفرعية للتقويم */
+.x77 .sv77{display:flex;gap:4px;background:#fff;border:1px solid #e2edf1;border-radius:16px;padding:5px;margin-bottom:14px;width:max-content;max-width:100%;overflow-x:auto;box-shadow:0 8px 20px -18px #0d2b45}
+.x77 .sv77 button{font:inherit;font-size:14px;border:0;background:none;padding:8px 16px;border-radius:12px;cursor:pointer;color:#3d566b;display:flex;gap:7px;align-items:center;white-space:nowrap;font-weight:700}
+.x77 .sv77 button.on{background:linear-gradient(135deg,#1aa3aa,#0c6f82);color:#fff;box-shadow:0 8px 16px -10px #0c6f82}
+/* صفحة الواجب أو التقويم */
+.x77.one77 .fh44{margin-bottom:12px}
+.x77 .gd77{background:linear-gradient(135deg,#f6c560,#e0a12a)!important;color:#3b2a05!important;border-color:transparent!important;font-weight:800!important}
+.x77 .hh77{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#1aa3aa 0%,#0c6f82 55%,#17414f 100%);box-shadow:0 18px 34px -24px #0c6f82;margin-bottom:14px}
+.x77 .hh77::after{content:"";position:absolute;left:-60px;top:-70px;width:240px;height:240px;border-radius:50%;border:1.5px dashed #ffffff2e;pointer-events:none}
+.x77 .hm77{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.x77 .hh77 h2{margin:0;font-size:24px;font-weight:800;line-height:1.3}
+.x77 .hh77 p{margin:0;color:#d9f1f3;font-size:14px;line-height:1.6}
+.x77 .hh77 .du77{background:#ffffff26;color:#fff}
+.x77 .hh77 .ty77{background:#f0b34a;color:#3b2a05}
+.x77 .mp77{display:flex;flex-wrap:wrap;gap:6px}
+.x77 .mp77>*{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;background:#ffffff1f;border:1px solid #ffffff2e;border-radius:999px;padding:4px 10px;color:#fff;text-decoration:none}
+.x77 .mp77 a{background:#f0b34a;color:#3b2a05;border-color:transparent;font-weight:700}
+.x77 .hh77 .rg77{width:96px;height:96px;z-index:1;background:conic-gradient(var(--k) calc(var(--p)*1%),#ffffff33 0)}
+.x77 .hh77 .rg77::before{inset:9px;background:#0f5f70}
+.x77 .hh77 .rg77 b{color:#fff!important;font-size:24px!important}
+.x77 .hh77 .rg77>small{color:#cfeef1;font-size:11px}
+/* فلتر حالات الطلاب */
+.x77 .sf77{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.x77 .sf77 button{--k:#17414f;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 6px;border-radius:16px;background:#fff;border:1.5px solid color-mix(in srgb,var(--k) 22%,#fff);color:var(--k)}
+.x77 .sf77 button b{font-size:22px;font-weight:800;line-height:1.1}
+.x77 .sf77 button span{font-size:12px;font-weight:700}
+.x77 .sf77 button.on{background:var(--k);color:#fff;border-color:var(--k);box-shadow:0 10px 18px -12px var(--k)}
+.x77 .sf77 button.z{opacity:.45;cursor:default}
+/* مستويات التقويم */
+.x77 .lv77{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:1px solid #e2edf1;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:700;color:#3d566b}
+.x77 .lv77>span{display:inline-flex;align-items:center;gap:6px}
+.x77 .lv77>span i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.x77 .lv77>span b{color:var(--k);font-size:15px}
+.x77 .lv77 .lb77{flex-basis:100%;height:10px}
+/* جدول الطلاب */
+.x77 .tw77{overflow:auto;background:#fff;border:1px solid #e2edf1;border-radius:20px;box-shadow:0 14px 30px -26px #0d2b45}
+.x77 .tb77{width:100%;border-collapse:collapse;font-size:14px;color:#0d2b45}
+.x77 .tb77 th{color:#0d2b45;border-bottom:0}
+.x77 .tb77 th,.x77 .tb77 td{display:table-cell}
+.x77 .tb77 thead th{position:sticky;top:0;z-index:2;background:#0f8a94;vertical-align:middle;color:#fff;font-weight:700;font-size:13px;padding:11px 10px;white-space:nowrap;text-align:center}
+.x77 .tb77 thead th:first-child{text-align:start;padding-inline-start:16px}
+.x77 .tb77 tbody tr{border-top:1px solid #eef3f5}
+.x77 .tb77 tbody tr:nth-child(even){background:#f8fbfc}
+.x77 .tb77 tbody tr:hover{background:#eef8fa}
+.x77 .tb77 td{padding:8px 10px;text-align:center}
+.x77 .tb77 th[scope=row]{text-align:start;font-weight:400;padding:6px 10px}
+.x77 .nm77{font:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:start;color:inherit;padding:0}
+.x77 .nm77 .fc{width:36px;height:36px;flex:none}
+.x77 .nm77 span{display:flex;flex-direction:column;line-height:1.3}
+.x77 .nm77 b{color:#0d2b45;font-size:14.5px;font-weight:800;white-space:nowrap}
+.x77 .nm77 small{font-size:12px;color:#71859a}
+.x77 .tb77 .in77{width:100%;min-width:140px;box-sizing:border-box;font:inherit;font-size:13.5px;border:1px solid #dbe7ec;border-radius:12px;padding:8px 11px;background:#fbfdfe}
+.x77 .tb77 .in77:focus{outline:2px solid #0f8a9466;border-color:#0f8a94;background:#fff}
+.x77 .e77{padding:28px!important;color:#71859a}
+.x77 .sg77{display:inline-flex;gap:4px;background:#eef4f6;border-radius:14px;padding:4px}
+.x77 .sg77 button{font:inherit;font-size:13px;font-weight:700;border:0;background:none;cursor:pointer;border-radius:10px;padding:7px 11px;color:#3d566b;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:36px}
+.x77 .sg77 button.done{--k:#1f9d63}.x77 .sg77 button.sub{--k:#0f8a94}.x77 .sg77 button.part{--k:#d4951c}.x77 .sg77 button.miss{--k:#d9534f}
+.x77 .sg77 button.on{background:var(--k);color:#fff;box-shadow:0 6px 12px -8px var(--k)}
+.x77 .hwt77 tr.r-done th[scope=row]{box-shadow:inset -4px 0 0 #1f9d63}.x77 .hwt77 tr.r-miss th[scope=row]{box-shadow:inset -4px 0 0 #d9534f}.x77 .hwt77 tr.r-part th[scope=row]{box-shadow:inset -4px 0 0 #e0a12a}.x77 .hwt77 tr.r-sub th[scope=row]{box-shadow:inset -4px 0 0 #0f8a94}
+.x77 .tb77 td.gd{min-width:120px}
+.x77 .gw77{display:inline-flex;align-items:baseline;gap:4px}
+.x77 .gw77 small{color:#71859a;font-size:12.5px}
+.x77 .tb77 .gi44{width:66px!important;font:800 17px/1 'Tajawal',sans-serif!important;text-align:center;border:1.5px solid #cfe0e6!important;border-radius:12px!important;padding:8px 4px!important;background:#fff!important;color:var(--n77)!important}
+.x77 .tb77 .gi44:focus{outline:2px solid #0f8a9466;border-color:#0f8a94!important}
+.x77 .tb77 td.gd .br61{margin:6px auto 0;max-width:110px}
+.x77 .tb77 tr.r-none .gi44{background:#fffaf0!important;border-style:dashed!important}
+/* سجل الدرجات */
+.x77 .gb77 thead th button{font:inherit;color:#fff;font-weight:800;background:none;border:0;cursor:pointer;text-decoration:underline dotted #ffffff88;text-underline-offset:4px;padding:0;display:block;margin:auto;max-width:150px;white-space:normal;line-height:1.3}
+.x77 .gb77 thead th small{display:block;font-weight:400;opacity:.85;font-size:11.5px}
+.x77 .gb77 thead th.av{background:linear-gradient(135deg,#f6c560,#e0a12a);color:#3b2a05}
+.x77 .gb77 th[scope=row]{position:sticky;right:0;z-index:1;background:inherit}
+.x77 .gb77 tbody tr{background:#fff}.x77 .gb77 tbody tr:nth-child(even){background:#f8fbfc}
+.x77 .gb77 thead th:first-child{position:sticky;right:0;z-index:3}
+.x77 .gb77 .gi44{width:58px!important;font-size:15px!important;padding:7px 2px!important}
+.x77 .gb77 .gi44.l0{background:#e6f6ee!important;border-color:#a9dcc1!important;color:#167a4c!important}
+.x77 .gb77 .gi44.l1{background:#e3f6f7!important;border-color:#a7dde1!important;color:#0c6f82!important}
+.x77 .gb77 .gi44.l2{background:#fff4dc!important;border-color:#f1d28f!important;color:#a8740c!important}
+.x77 .gb77 .gi44.l3{background:#fdeceb!important;border-color:#f1b9b7!important;color:#b23b37!important}
+.x77 .gb77 th.av,.x77 .gb77 td.av{min-width:96px}
+.x77 .gb77 td.av b{font-size:16px;font-weight:800}
+.x77 .na77{color:#c3d3da}
+.x77 .nt77{display:flex;align-items:center;gap:6px;color:#5d7487;font-size:13px;margin:10px 2px}
+.x77 .nt77 svg{color:#c58a12}
+/* تحليل النتائج */
+.x77.an77 .nt44{color:#5d7487}
+#cp44 .x77.an77 .tl44 .ti44:nth-child(1){--tc:#0f8a94;--tb:#e3f6f7}#cp44 .x77.an77 .tl44 .ti44:nth-child(2){--tc:#1f9d63;--tb:#e6f6ee}#cp44 .x77.an77 .tl44 .ti44:nth-child(3){--tc:#0c6f82;--tb:#e3f6f7}#cp44 .x77.an77 .tl44 .ti44:nth-child(4){--tc:#c58a12;--tb:#fff4dc}#cp44 .x77.an77 .tl44 .ti44:nth-child(5){--tc:#d9534f;--tb:#fdeceb}
+/* آيباد عمودي */
+@media (max-width:1000px){.x77 .k77{grid-template-columns:repeat(2,minmax(0,1fr))}.x77 .sf77{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* الجوال */
+@media (max-width:600px){
+ .x77 .hd77{flex-wrap:wrap;gap:10px}
+ .x77 .tl77 p{display:none}
+ .x77 .ad77{flex:1;justify-content:center}
+ .x77 .k77{gap:8px}
+ .x77 .kt77{padding:11px 12px;gap:9px;flex-direction:column;align-items:flex-start}
+ .x77 .kt77 .i{width:34px;height:34px;border-radius:11px}
+ .x77 .kt77 b{font-size:23px}
+ .x77 .kt77 .rg77{width:48px;height:48px}.x77 .kt77 .rg77 b{font-size:13px!important}
+ .x77 .gr77{grid-template-columns:1fr}
+ .x77 .fl77{width:auto;flex-wrap:nowrap;overflow-x:auto;border-radius:16px;scrollbar-width:none}
+ .x77 .fl77 button{flex:none}
+ .x77 .kt77 small{display:none}
+ .x77 .kt77::after{display:none}
+ .x77 .sv77{width:auto}.x77 .sv77 button{flex:1;justify-content:center;padding:8px 10px}
+ .x77 .hh77{flex-direction:column-reverse;align-items:stretch;padding:16px}
+ .x77 .hh77 .rg77{width:76px;height:76px;align-self:flex-start}
+ .x77 .hh77 h2{font-size:20px}
+ .x77.one77 .fh44{flex-wrap:wrap}
+ .x77 .sf77{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .x77 .sf77 button b{font-size:19px}
+ .x77 .tw77{background:none;border:0;box-shadow:none;overflow:visible}
+ .x77 .tb77:not(.gb77) thead{display:none}
+ .x77 .tb77:not(.gb77),.x77 .tb77:not(.gb77) tbody{display:block}
+ .x77 .tb77:not(.gb77) tbody tr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#fff!important;border:1px solid #e2edf1;border-radius:18px;padding:10px 12px;margin-bottom:8px;box-shadow:0 10px 22px -20px #0d2b45}
+ .x77 .tb77:not(.gb77) td,.x77 .tb77:not(.gb77) th[scope=row]{padding:0;display:block}
+ .x77 .tb77.hwt77:not(.gb77) tbody tr{grid-template-columns:1fr}
+ .x77 .hwt77 .sg77{display:flex;width:100%;box-sizing:border-box}.x77 .hwt77 .sg77 button{flex:1;justify-content:center;padding:7px 4px;font-size:12.5px}
+ .x77 .tb77:not(.gb77) td:last-child{grid-column:1/-1}
+ .x77 .hwt77 tr[class^="r-"] th[scope=row]{box-shadow:none}
+ .x77 .tb77.gr td.gd{grid-row:1;grid-column:2;min-width:0}
+ .x77 .tb77.gr td:nth-child(3){grid-column:1;text-align:start}
+ .x77 .gb77{font-size:13px}
+}
