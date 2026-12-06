@@ -7872,36 +7872,46 @@ function bookSec72(c){const B=S.books||[],bk=bk72(c),T=toc72(c),ed=P72.edit===c.
  ${bk?`<label>الصفحة ١ في الكتاب المطبوع هي صفحة رقم … في الملف<input data-bko72 inputmode="numeric" value="${ar((bk.off||0)+1)}"></label>`:''}</div>
  ${bk?`<div class="tc72"><div class="th72"><b>الفهرس</b><small>${T.length?`${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} · ${cnt72(T.reduce((a,u)=>a+u.ls.length,0),'درس واحد','درسان','دروس','درسًا')}`:'لم يُستخرج بعد'}</small>
   <span>${ed?'':`<button class="pr" data-tx72="auto" ${P72.busy?'disabled':''}>${P72.busy?'جارٍ القراءة…':T.length?'أعد الاستخراج من الكتاب':'استخرج الفهرس من الكتاب'}</button><button data-tx72="ed">${T.length?'تعديل':'اكتبه بنفسك'}</button>`}</span></div>
-  ${ed?`<textarea data-tt72 rows="12" dir="rtl" placeholder="# الوحدة الأولى: الأعداد النسبية&#10;الأعداد النسبية | 12&#10;جمع الأعداد النسبية وطرحها | 16">${esc(P72.draft!=null?P72.draft:tocTxt72(T))}</textarea>
-  <p class="nt72">سطر يبدأ بـ # = وحدة. كل سطر بعده = درس، ثم | ثم رقم صفحته في الكتاب المطبوع.</p><div class="ac72"><button class="pr" data-tx72="sv">حفظ الفهرس</button><button class="gh" data-tx72="cx">إلغاء</button></div>`
+  ${ed?`<div class="ed72${PDFok72(bk)?' two':''}"><div><textarea data-tt72 rows="12" dir="rtl" placeholder="# الوحدة الأولى: الأعداد النسبية&#10;الأعداد النسبية | 12&#10;جمع الأعداد النسبية وطرحها | 16">${esc(P72.draft!=null?P72.draft:tocTxt72(T))}</textarea>
+  <p class="nt72">سطر يبدأ بـ # = وحدة. كل سطر بعده = درس، ثم | ثم رقم صفحته في الكتاب المطبوع.</p><div class="ac72"><button class="pr" data-tx72="sv">حفظ الفهرس</button><button class="gh" data-tx72="cx">إلغاء</button></div></div>${PDFok72(bk)?pvHTML72(bk):''}</div>`
   :T.length?`<ol class="tl72">${T.map(u=>`<li><b>${esc(u.u)}</b><span>${u.ls.map(l=>`<i>${esc(l.t)}${l.p?` <small>ص ${ar(l.p)}</small>`:''}</i>`).join('')}</span></li>`).join('')}</ol>`:''}</div>`:''}</section>`}
 {const _s=sched59;sched59=function(){_s();const c=C44(),box=SCH59.querySelector('.sc59');if(!c||!box)return;const old=box.querySelector('.sx72');if(old)old.remove();
  const last=box.querySelector('.sx64:last-of-type')||box.querySelector('header');last.insertAdjacentHTML('afterend',bookSec72(c))}}
-function reSec72(){const c=C44(),s=SCH59.querySelector('.sx72');if(c&&s)s.outerHTML=bookSec72(c)}
+function reSec72(){const c=C44(),s=SCH59.querySelector('.sx72');if(c&&s)s.outerHTML=bookSec72(c);fillPv72()}
+/* the page picture is offered when this device has the book file */
+const PDFok72=bk=>!!(bk&&(mem['pdf:'+bk.id]||pdfDocs[bk.id]||bk.n));
 SCH59.addEventListener('change',async e=>{const t=e.target,c=C44();if(!c)return;
- if(t.matches('[data-bk72]')){c.bookId=t.value||'';P72.edit=null;P72.draft=null;sv44();return reSec72()}
+ if(t.matches('[data-bk72]')){c.bookId=t.value||'';P72.edit=null;P72.draft=null;sv44();reSec72();const bk=bk72(c);if(bk&&!toc72(c).length){toast('جارٍ قراءة فهرس الكتاب…');auto72(c,bk)}return}
  if(t.matches('[data-bko72]')){const bk=bk72(c);if(!bk)return;bk.off=Math.max(0,(+digits(t.value)||1)-1);try{Object.keys(LT45).forEach(k=>{if(k.startsWith(bk.id+':'))delete LT45[k]})}catch(_){}sv44();return toast('حُفظت مطابقة الصفحات')}
  if(t.matches('[data-bku72]')&&t.files[0]){const f=t.files[0];toast('جارٍ تجهيز الكتاب…');
   try{const buf=await f.arrayBuffer(),id='k'+uid();put('pdf:'+id,buf);mem['pdf:'+id]=buf;await loadPdf();const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;pdfDocs[id]=doc;
    S.books=S.books||[];const bk={id,name:f.name.replace(/\.pdf$/i,''),n:doc.numPages,off:0};S.books.push(bk);c.bookId=id;sv44();reSec72();toast('أُضيف الكتاب: '+ar(doc.numPages)+' صفحة، وجارٍ قراءة فهرسه…');await auto72(c,bk)}
   catch(err){toast('تعذّر فتح الملف. تأكد أنه PDF وأن الإنترنت متاح لأول مرة')}}});
 SCH59.addEventListener('input',e=>{if(e.target.matches('[data-tt72]'))P72.draft=e.target.value});
+SCH59.addEventListener('change',e=>{if(!e.target.matches('[data-pvn72]'))return;const bk=bk72(C44());if(!bk)return;const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;P72.pv=Math.max(1,Math.min(bk.n||1,+digits(e.target.value)||1));bk.tocP=P72.pv;reSec72()});
+SCH59.addEventListener('click',e=>{const b=e.target.closest('[data-pv72]');if(!b)return;e.stopPropagation();const bk=bk72(C44());if(!bk)return;const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;P72.pv=Math.max(1,Math.min(bk.n||1,(P72.pv||1)+(+b.dataset.pv72)));bk.tocP=P72.pv;reSec72()},true);
 SCH59.addEventListener('click',async e=>{const b=e.target.closest('[data-tx72]');if(!b)return;e.stopPropagation();const c=C44(),bk=bk72(c),k=b.dataset.tx72;if(!bk)return;
- if(k==='ed'){P72.edit=c.id;P72.draft=null;return reSec72()}
+ if(k==='ed'){P72.edit=c.id;P72.draft=null;P72.pv=bk.tocP||P72.pv||1;return reSec72()}
  if(k==='cx'){P72.edit=null;P72.draft=null;return reSec72()}
  if(k==='sv'){const T=parseTxt72(SCH59.querySelector('[data-tt72]').value);bk.toc=T;bk.tocAt=Date.now();P72.edit=null;P72.draft=null;sv44();reSec72();return toast(T.length?`حُفظ الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')}`:'الفهرس فارغ')}
- if(k==='auto')return auto72(c,bk)},true);
-async function auto72(c,bk){if(P72.busy)return;P72.busy=1;reSec72();let T=[];
- try{T=await readToc72(bk)}catch(e){T=null}P72.busy=0;
- if(T===null){reSec72();return toast('ملف الكتاب غير موجود على هذا الجهاز. ارفعه مرة أخرى، أو اكتب الفهرس بنفسك')}
- if(T.length){bk.toc=T;bk.tocAt=Date.now();sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${cnt72(T.reduce((a,u)=>a+u.ls.length,0),'درس واحد','درسان','دروس','درسًا')}. راجعه وعدّله إن لزم`)}
- else{P72.edit=c.id;P72.draft=tocTxt72(toc72(c));reSec72();toast('لم أجد فهرسًا مقروءًا في الملف. اكتبه هنا: وحدة ثم دروسها وأرقام صفحاتها')}}
+ if(k==='auto')return auto72(c,bk);
+ if(k==='ai'){const ta=SCH59.querySelector('[data-tt72]');if(ta)P72.draft=ta.value;return ai72(c,bk)}},true);
+/* v80: reading the index. Bookmarks first, then the «فهرس/المحتويات» pages as text. A scanned book (pictures only) has no text
+   to read, so the editor opens beside a picture of the index page: on the iPad the text in the picture can be selected (Live Text)
+   and pasted, or the assistant reads it where it is available. */
+async function auto72(c,bk,quiet){if(P72.busy)return;P72.busy=1;reSec72();let R=null;
+ try{R=await readToc72(bk)}catch(e){R={T:[],why:'err'}}P72.busy=0;
+ if(R===null){reSec72();return toast('ملف الكتاب غير موجود على هذا الجهاز. ارفعه مرة أخرى، أو اكتب الفهرس بنفسك')}
+ const T=R.T||[];bk.tocP=R.page||bk.tocP||0;bk.tocWhy=T.length?'':R.why;
+ if(T.length){bk.toc=T;bk.tocAt=Date.now();sv44();P72.edit=null;reSec72();toast(`استُخرج الفهرس: ${cnt72(T.length,'وحدة واحدة','وحدتان','وحدات','وحدة')} و${cnt72(T.reduce((a,u)=>a+u.ls.length,0),'درس واحد','درسان','دروس','درسًا')}. راجعه وعدّله إن لزم`);return}
+ sv44();P72.edit=c.id;P72.draft=tocTxt72(toc72(c));P72.pv=bk.tocP||Math.min(bk.n||1,4);reSec72();
+ toast(R.why==='scan'?'الكتاب صور ممسوحة لا نص فيها، فلا يمكن قراءة فهرسه تلقائيًا. انسخه من صورة صفحة الفهرس بجانب المربع':'لم أجد صفحة الفهرس في نص الكتاب. اختر صفحة الفهرس بجانب المربع وانسخ منها')}
 
-/* reading the index: first the PDF bookmarks, then the «فهرس/المحتويات» pages */
-const nrm72=s=>digits(String(s||'').normalize('NFKC')).replace(/ـ/g,'').replace(/[‎‏‪-‮⁦-⁩]/g,'').replace(/\s+/g,' ').trim();
+const nrm72=s=>digits(String(s||'').normalize('NFKC')).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ـ/g,'').replace(/[‎‏‪-‮⁦-⁩]/g,'').replace(/\s+/g,' ').trim();
 const isU72=t=>/^(ال)?(وحدة|فصل|باب)(\s|$)|^(الوحدة|الفصل|الباب)/.test(t);
 async function readToc72(bk){let d;try{d=await pdfDoc(bk.id)}catch(e){return null}
- let T=await outline72(d,bk).catch(()=>null);if(!T||!T.length)T=await text72(d,bk).catch(()=>[]);return T||[]}
+ let T=await outline72(d,bk).catch(()=>null);if(T&&T.length)return{T,why:'',page:0};
+ return await text72(d,bk).catch(()=>({T:[],why:'err'}))}
 async function outline72(d,bk){const o=await d.getOutline();if(!o||!o.length)return[];
  const pg=async it=>{try{let x=it.dest;if(typeof x==='string')x=await d.getDestination(x);if(!x||!x[0])return 0;const i=typeof x[0]==='number'?x[0]:await d.getPageIndex(x[0]);return Math.max(1,i+1-(bk.off||0))}catch(e){return 0}};
  const T=[];const walk=async(items,par)=>{for(const it of items){const t=nrm72(it.title);if(!t)continue;const kids=(it.items||[]).filter(k=>nrm72(k.title));
@@ -7909,17 +7919,56 @@ async function outline72(d,bk){const o=await d.getOutline();if(!o||!o.length)ret
   else if(kids.length)await walk(kids,t);
   else{if(isU72(t)||!T.length)T.push({u:t,ls:[]});else T[T.length-1].ls.push({t,p:await pg(it)})}}};
  await walk(o,'');return T.filter(u=>u.ls.length&&!/^(الفهرس|المحتويات|المقدمة|مقدمة)$/.test(u.u))}
-async function text72(d,bk){const n=d.numPages,idx=[...Array(Math.min(n,24)).keys()].map(i=>i+1);for(let i=Math.max(25,n-7);i<=n;i++)idx.push(i);
- const lines=async i=>{const pg=await d.getPage(i),tc=await pg.getTextContent(),R={};for(const it of tc.items){if(!it.str||!it.str.trim())continue;const y=Math.round(it.transform[5]/4);(R[y]=R[y]||[]).push(it)}
-  return Object.keys(R).map(Number).sort((a,b)=>b-a).map(y=>R[y].sort((a,b)=>b.transform[4]-a.transform[4]).map(x=>x.str).join(' '))};
- let start=0;const P={};for(const i of idx){const L=(await lines(i)).map(nrm72);P[i]=L;const s=L.join(' ');if(/فهرس|المحتويات|سرهفلا|تايوتحملا/.test(s)){start=i;break}}
- if(!start)return[];const all=[];for(let i=start;i<=Math.min(n,start+5);i++){const L=P[i]||(await lines(i)).map(nrm72);const nums=L.filter(x=>/\d{1,3}\s*$|^\s*\d{1,3}/.test(x)).length;if(i>start&&nums<3)break;all.push(...L)}
- const rev=all.join(' ').match(/ةدحولا|سردلا|لصفلا|سرهفلا/g),fwd=all.join(' ').match(/الوحدة|الدرس|الفصل|الفهرس/g);
- const fix=s=>(rev||[]).length>(fwd||[]).length?[...s].reverse().join('').replace(/\d+/g,m=>[...m].reverse().join('')):s;
- const T=[];for(let ln of all){ln=fix(ln).replace(/[.…·_]{2,}/g,' ').replace(/\s+/g,' ').trim();if(!ln||/^(الفهرس|فهرس المحتويات|المحتويات|الموضوع|الصفحة|الموضوع الصفحة|الصفحة الموضوع)$/.test(ln))continue;
-  const m=ln.match(/^(.*?\D)\s*(\d{1,3})$/)||ln.match(/^(\d{1,3})\s*(\D.*)$/);let t,p=0;if(m){if(/^\d/.test(m[1])){p=+m[1];t=m[2]}else{t=m[1];p=+m[2]}}else t=ln;t=t.replace(/[\s\-–:|]+$/,'').replace(/^[\s\-–:|]+/,'').trim();
-  if(!t||t.length>80||p>n+20)continue;if(isU72(t)){T.push({u:t,ls:[]});continue}if(!p)continue;if(!T.length)T.push({u:bk.name,ls:[]});T[T.length-1].ls.push({t,p})}
- return T.filter(u=>u.ls.length)}
+/* one page as lines; parts of a line far apart (two columns, or a title and its page number) are kept apart by «¦» */
+async function lines72(d,i){const pg=await d.getPage(i),tc=await pg.getTextContent(),W2=(pg.view[2]+pg.view[0])/2,items=tc.items.filter(it=>it.str&&it.str.trim());
+ const mk=xs=>{const R={};for(const it of xs){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||[]).push(it)}
+  return Object.keys(R).map(Number).sort((a,b)=>b-a).map(y=>{const row=R[y].sort((a,b)=>b.transform[4]-a.transform[4]);let s='',prev=null;
+   for(const it of row){const h=Math.abs(it.transform[3])||10;if(prev!==null){const gap=prev-(it.transform[4]+(it.width||0));s+=gap>h*2.2?' ¦ ':' '}s+=it.str;prev=it.transform[4]}return s})};
+ /* two columns: several rows have Arabic text on both halves of the page; read the right column first */
+ const cx=it=>it.transform[4]+(it.width||0)/2,R={};for(const it of items){const y=Math.round(it.transform[5]/4);(R[y]=R[y]||{r:0,l:0});if(arN72(it.str)>=3)R[y][cx(it)>W2?'r':'l']++}
+ if(Object.values(R).filter(v=>v.r&&v.l).length>=3)return[...mk(items.filter(it=>cx(it)>W2)),...mk(items.filter(it=>cx(it)<=W2))];
+ return mk(items)}
+const arN72=s=>(String(s).match(/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length;
+const tocLike72=L=>{const nums=L.filter(x=>/\d{1,3}\s*(¦\s*)?$|^\s*\d{1,3}\s*¦/.test(x)).length;return nums>=6&&nums>=L.length*.35};
+async function text72(d,bk){const n=d.numPages,idx=[];for(let i=1;i<=Math.min(n,40);i++)idx.push(i);for(let i=Math.max(41,n-14);i<=n;i++)idx.push(i);
+ const P={};let start=0,guess=0,letters=0;
+ for(const i of idx){const L=(await lines72(d,i)).map(nrm72);P[i]=L;const s=L.join(' ');letters+=arN72(s);
+  if(/فهرس|المحتويات|سرهفلا|تايوتحملا/.test(s)&&tocLike72(L)){start=i;break}if(/فهرس|المحتويات|سرهفلا|تايوتحملا/.test(s)&&!guess)guess=i;if(!guess&&tocLike72(L))guess=i}
+ if(!start)start=guess;
+ if(!start)return{T:[],why:letters<400?'scan':'notoc',page:0};
+ const all=[];for(let i=start;i<=Math.min(n,start+6);i++){const L=P[i]||(await lines72(d,i)).map(nrm72);if(i>start&&!tocLike72(L))break;all.push(...L)}
+ const J=all.join(' '),rev=(J.match(/ةدحولا|سردلا|لصفلا|سرهفلا|تايوتحملا/g)||[]).length>(J.match(/الوحدة|الدرس|الفصل|الفهرس|المحتويات/g)||[]).length;
+ const fix=s=>rev?s.split('¦').map(x=>[...x].reverse().join('').replace(/\d+(?:[\-.\/]\d+)*/g,m=>[...m].reverse().join(''))).join('¦'):s;
+ const skip=/^(الفهرس|فهرس المحتويات|المحتويات|الموضوع|الموضوعات|الصفحة|رقم الصفحة|الموضوع الصفحة|الصفحة الموضوع)$/;
+ const T=[];const add=(t,p)=>{t=t.replace(/[.…·_]{2,}/g,' ').replace(/[\s\-–:|]+$/,'').replace(/^[\s\-–:|]+/,'').replace(/\s+/g,' ').trim();if(!t||skip.test(t)||t.length>90||p>n+30)return;
+  if(isU72(t)&&!/^\d/.test(t)){T.push({u:t,ls:[]});return}if(!p)return;if(!T.length)T.push({u:bk.name,ls:[]});T[T.length-1].ls.push({t,p})};
+ for(let ln of all){ln=fix(ln);if(!ln.trim())continue;let pend='';
+  for(let seg of ln.split('¦')){seg=seg.replace(/[.…·_]{2,}/g,' ').trim();if(!seg)continue;
+   if(/^\d{1,3}$/.test(seg)){if(pend){add(pend,+seg);pend=''}continue}
+   const m=seg.match(/^(.*?\D)\s+(\d{1,3})$/);if(m){add((pend?pend+' ':'')+m[1],+m[2]);pend='';continue}
+   const m2=seg.match(/^(\d{1,3})\s+(\D.*)$/);if(m2&&pend){add(pend,+m2[1]);pend=m2[2];continue}
+   pend=pend?pend+' '+seg:seg}
+  if(pend)add(pend,0)}
+ const out=T.filter(u=>u.ls.length);return{T:out,why:out.length?'':'notoc',page:start}}
+/* a picture of one page of the book, for the editor */
+const PV72={};
+async function pv72(bk,i){const k=bk.id+':'+i;if(PV72[k])return PV72[k];const d=await pdfDoc(bk.id),pg=await d.getPage(Math.max(1,Math.min(d.numPages,i))),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1100/v0.width}),cv=document.createElement('canvas');
+ cv.width=Math.round(v.width);cv.height=Math.round(v.height);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:g,viewport:v}).promise;return PV72[k]=cv.toDataURL('image/jpeg',.85)}
+async function fillPv72(){const box=SCH59.querySelector('.pv72 .im72');if(!box)return;const c=C44(),bk=bk72(c);if(!bk)return;const i=P72.pv||1;
+ try{const src=await pv72(bk,i);const b2=SCH59.querySelector('.pv72 .im72');if(b2&&+b2.dataset.p===i)b2.innerHTML=`<img src="${src}" alt="صفحة ${ar(i)} من الكتاب">`}
+ catch(e){const b2=SCH59.querySelector('.pv72 .im72');if(b2)b2.innerHTML='<p>ملف الكتاب غير موجود على هذا الجهاز.</p>'}}
+const canAI72=()=>!!(window.claude&&window.claude.use);
+function pvHTML72(bk){const i=P72.pv||bk.tocP||1;P72.pv=i;
+ return `<div class="pv72"><div class="pvh"><button type="button" data-pv72="-1" aria-label="الصفحة السابقة">›</button><span>صفحة الفهرس في الملف <input data-pvn72 inputmode="numeric" value="${ar(i)}"> من ${ar(bk.n||1)}</span><button type="button" data-pv72="1" aria-label="الصفحة التالية">‹</button></div>
+ <div class="im72" data-p="${i}"><p>جارٍ عرض الصفحة…</p></div>
+ <p class="nt72">${bk.tocWhy==='scan'?'هذا الكتاب صور ممسوحة. ':''}في الآيباد: اضغط مطولًا على نص الصورة لتحديده، ثم «نسخ»، والصقه في المربع، ثم رتّب الأسطر.</p>
+ ${canAI72()?`<button type="button" class="pr" data-tx72="ai" ${P72.busy?'disabled':''}>${ic('spark',16)} ${P72.busy==='ai'?'يقرأ المساعد الصفحة…':'اقرأ هذه الصفحة بالمساعد'}</button>`:''}</div>`}
+async function ai72(c,bk){const s=await aiGet();if(!s)return toast('المساعد غير متاح هنا');if(!(AIcaps&&AIcaps.images))return toast('قراءة الصور غير متاحة للمساعد هنا');
+ P72.busy='ai';reSec72();try{const i=P72.pv||1,imgs=[];for(const p of [i,i+1].filter(p=>p<=(bk.n||i))){const u=await pv72(bk,p);imgs.push(await (await fetch(u)).blob())}
+  const r=await s.json(`هذه صور صفحة فهرس كتاب مدرسي سعودي (وقد تكون الصفحة الثانية تكملة له أو غير ذلك). استخرج الوحدات (أو الفصول) ودروس كل وحدة مع رقم صفحة كل درس كما هو مطبوع في الفهرس. تجاهل ما ليس درسًا (المقدمة، المراجعة، الاختبار، المسرد) إلا إن كان مدرجًا ضمن الدروس. اكتب الأرقام بالأرقام الإنجليزية.\nأعد JSON فقط بهذا الشكل:\n{"units":[{"u":"اسم الوحدة","ls":[{"t":"عنوان الدرس","p":12}]}]}`,{images:imgs});
+  const T=((r&&r.units)||[]).map(u=>({u:nrm72(u.u||''),ls:(u.ls||[]).map(l=>({t:nrm72(l.t||''),p:+digits(String(l.p||0))||0})).filter(l=>l.t)})).filter(u=>u.u&&u.ls.length);
+  if(T.length){P72.draft=tocTxt72(T);toast('قرأ المساعد الفهرس. راجعه ثم اضغط «حفظ الفهرس»')}else toast('لم يجد المساعد فهرسًا في هذه الصفحة')}
+ catch(e){toast(aiErr(e))}P72.busy=0;reSec72()}
 
 /* ===== v75: أرشيف الدروس = تقويم الشهر، وفي كل يوم «لسان» لكل حصة مؤرشفة (الفصل، الدرس، التاريخ، عدد الحضور).
    الضغط على اللسان يكبّره فتظهر تفاصيل الحصة كاملة تحت أسبوعها (السبورات، الحضور، المشاركون، الواجب)، والضغط مرة أخرى يطويه. ===== */
@@ -8796,6 +8845,19 @@ body.ws26 #tray{bottom:16px!important;border-radius:22px!important;background:#f
 .dt75 .rc31{margin:0;box-shadow:none;border:0;background:none}
 .dt75 .rc31 .rh{padding-inline-start:70px}
 @media (max-width:640px){.wd75{display:none}.wr75{display:flex!important;flex-direction:column;gap:6px;margin:0 0 6px}.c75{min-height:0}.c75:not(.has){display:none}.c75>i span{display:inline}.dt75 .rc31 .rh{padding-inline-start:0;padding-top:34px}}
+/* v80: محرر الفهرس بجانب صورة صفحة الفهرس */
+.ed72.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.ed72 textarea{min-height:320px}
+.pv72{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pv72 .pvh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:700;color:#5d7380}
+.pv72 .pvh input{width:52px;text-align:center;font:inherit;border:1px solid #d7e3e6;border-radius:10px;padding:4px 6px;color:#0D2B45}
+.pv72 .pvh button{width:34px;height:34px;border-radius:10px;border:1px solid #d7e3e6;background:#fff;font:700 18px inherit;font-family:inherit;color:#17414f;cursor:pointer}
+.pv72 .im72{border:1px solid #d7e3e6;border-radius:12px;background:#fff;max-height:460px;overflow:auto;-webkit-user-select:text;user-select:text}
+.pv72 .im72 img{display:block;width:100%;height:auto;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.pv72 .im72 p{margin:0;padding:30px 12px;text-align:center;color:#5d7380;font-size:13px}
+.pv72 .nt72{margin:0}
+.pv72>button{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid #0f8a94;border-radius:12px;padding:8px 14px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
+@media (max-width:760px){.ed72.two{grid-template-columns:1fr}.ed72 textarea{min-height:220px}}
 </style>
 <style id="v68">/* ===== v68: الجوال (عرض أقل من 600 بالوضع العمودي) ===== */
 .ph68 .home29,.ph68 .home29.l37{zoom:1!important}

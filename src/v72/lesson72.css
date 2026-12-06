@@ -107,3 +107,16 @@
 .dt75 .rc31{margin:0;box-shadow:none;border:0;background:none}
 .dt75 .rc31 .rh{padding-inline-start:70px}
 @media (max-width:640px){.wd75{display:none}.wr75{display:flex!important;flex-direction:column;gap:6px;margin:0 0 6px}.c75{min-height:0}.c75:not(.has){display:none}.c75>i span{display:inline}.dt75 .rc31 .rh{padding-inline-start:0;padding-top:34px}}
+/* v80: محرر الفهرس بجانب صورة صفحة الفهرس */
+.ed72.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.ed72 textarea{min-height:320px}
+.pv72{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pv72 .pvh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:700;color:#5d7380}
+.pv72 .pvh input{width:52px;text-align:center;font:inherit;border:1px solid #d7e3e6;border-radius:10px;padding:4px 6px;color:#0D2B45}
+.pv72 .pvh button{width:34px;height:34px;border-radius:10px;border:1px solid #d7e3e6;background:#fff;font:700 18px inherit;font-family:inherit;color:#17414f;cursor:pointer}
+.pv72 .im72{border:1px solid #d7e3e6;border-radius:12px;background:#fff;max-height:460px;overflow:auto;-webkit-user-select:text;user-select:text}
+.pv72 .im72 img{display:block;width:100%;height:auto;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.pv72 .im72 p{margin:0;padding:30px 12px;text-align:center;color:#5d7380;font-size:13px}
+.pv72 .nt72{margin:0}
+.pv72>button{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid #0f8a94;border-radius:12px;padding:8px 14px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
+@media (max-width:760px){.ed72.two{grid-template-columns:1fr}.ed72 textarea{min-height:220px}}
