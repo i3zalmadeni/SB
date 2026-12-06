@@ -1,0 +1,68 @@
+/* ===== v75: الجدول الأسبوعي في الرئيسية ===== */
+.home29.wk75 .cg29{display:none!important}
+/* زر الشريط الجانبي تحت جدول اليوم */
+.wb75{display:flex;align-items:center;gap:10px;width:100%;flex:none;margin-top:10px;padding:10px 12px;border-radius:18px;border:1px solid #ffffff2e;background:#ffffff1a;color:#fff;font:inherit;text-align:start;cursor:pointer;transition:background .2s}
+.wb75:hover{background:#ffffff26}.wb75:active{scale:.98}
+.wb75 .i75{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g53,#f0b34a);color:#17414f;flex:none}
+.wb75 .t75{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.wb75 .t75 b{font-size:15px;font-weight:800}.wb75 .t75 small{font-size:12px;color:#ffffffbf}
+.wb75>svg{opacity:.8;flex:none}
+.wb75.on{background:#fff;color:var(--i53,#0d2b45);border-color:#fff}.wb75.on .t75 small{color:var(--m53,#71859a)}
+/* العنوان بدل «فصولي» */
+.home29.wk75 .sh29{display:flex!important;align-items:center;gap:8px}
+.bk75b{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--ln53,#e2edf1);background:#fff;color:var(--b53d,#0c6f82);font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0c6f8214}
+/* الجدول */
+section.wk75{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 2px 24px}
+.hn75{margin:0;font-size:13.5px;color:var(--m53,#71859a)}.hn75 b{color:var(--b53d,#0c6f82);margin-inline-start:6px}
+.tw75{flex:1 1 auto;min-height:0;overflow:auto;border-radius:22px;background:#fff;border:1px solid var(--ln53,#e2edf1);box-shadow:0 10px 30px #0c6f8212;padding:10px}
+.g75{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;font-family:'Tajawal',sans-serif}
+.g75 thead th{position:sticky;top:0;z-index:2;background:#fff;padding:6px 4px 8px;text-align:center}
+.g75 thead th b{display:block;font-size:15px;font-weight:800;color:var(--i53,#0d2b45)}.g75 thead th small{font-size:11.5px;color:var(--m53,#71859a)}
+.g75 thead th.td b{color:var(--b53d,#0c6f82)}
+.g75 thead th.td{box-shadow:inset 0 -3px 0 var(--g53,#f0b34a)}
+.g75 .c75{width:84px;text-align:start}
+.g75 tbody th.c75{padding:0 6px;vertical-align:middle}
+.g75 tbody th.c75 b{display:block;font-size:13.5px;font-weight:800;color:var(--n53,#17414f)}.g75 tbody th.c75 small{font-size:12px;color:var(--m53,#71859a)}
+.g75 td{padding:0}
+.g75 td.td{background:#f0b34a12;border-radius:14px}
+.g75 td>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:62px;padding:8px 6px;border-radius:14px;font:inherit;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s}
+.g75 td>button:active{transform:scale(.96)}
+.g75 td>button.on{border:0;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 14%,#fff),color-mix(in srgb,var(--cc) 6%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cc) 28%,transparent),inset -4px 0 0 var(--cc)}
+.g75 td>button.on b{font-size:15px;font-weight:800;color:var(--i53,#0d2b45);line-height:1.25;overflow-wrap:anywhere}
+.g75 td>button.on small{font-size:12px;color:var(--b53d,#0c6f82);line-height:1.2}
+.g75 td>button.fr{border:1.5px dashed #cfdfe5;background:#fbfdfd;color:#a9bcc5}
+.g75 td>button.fr:hover{border-color:var(--b53,#0f8a94);color:var(--b53,#0f8a94)}
+.g75 td>button.nw{background:linear-gradient(135deg,#f6c768,#f0b34a);box-shadow:0 6px 16px #f0b34a55}
+.g75 td>button.nw b,.g75 td>button.nw small{color:#17414f}
+.g75 .bk75 td{padding:0}
+.g75 .bk75 span{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--m53,#71859a)}
+.g75 .bk75 span::before,.g75 .bk75 span::after{content:"";flex:1;border-top:1px dashed #d6e3e8}
+/* نافذة اختيار الفصل */
+.pk75{position:fixed;inset:0;z-index:99000;display:grid;place-items:center;padding:16px;background:#0d2b4559;backdrop-filter:blur(3px);font-family:'Tajawal',sans-serif;direction:rtl}
+.pk75[hidden]{display:none}
+.sh75{width:min(440px,100%);max-height:min(80vh,640px);display:flex;flex-direction:column;border-radius:24px;background:#fff;box-shadow:0 24px 60px #0d2b4540;overflow:hidden}
+.sh75 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#18a4ab 0%,#0c6f82 60%,#2f7388 100%)}
+.sh75 header small{font-size:13px;color:#ffffffcc}.sh75 header h3{margin:2px 0 0;font-size:20px;font-weight:800}
+.x75{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:0;background:#ffffff26;color:#fff;cursor:pointer}
+.ls75{display:flex;flex-direction:column;gap:8px;padding:14px;overflow:auto}
+.ls75>button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid #e2edf1;background:#fff;font:inherit;text-align:start;cursor:pointer;color:#0d2b45}
+.ls75>button:active{scale:.98}
+.ls75>button.on{border-color:#0f8a94;background:#0f8a940f;box-shadow:inset 0 0 0 1px #0f8a94}
+.ci75{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--cc,#0f8a94) 14%,#fff);color:var(--cc,#0f8a94);flex:none}
+.fr75 .ci75{background:#f1f5f7;color:#8aa0ab}
+.n75{flex:1;min-width:0;display:flex;flex-direction:column}.n75 b{font-size:16px;font-weight:800}.n75 small{font-size:12.5px;color:#71859a}
+.ok75{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0f8a94;color:#fff;flex:none}
+.em75{margin:0;padding:8px;color:#71859a;font-size:14px;text-align:center}
+/* الجوال */
+.ph68 .l37 .sd37 .wb75{grid-column:1/-1;margin-top:0}
+.ph68 .home29.wk75 section.wk75{flex:none}
+.ph68 .tw75{overflow:auto;max-height:none;padding:6px}
+.ph68 .g75{border-spacing:3px}
+.ph68 .g75 .c75{width:44px}
+.ph68 .g75 tbody th.c75{padding:0 2px}
+.ph68 .g75 tbody th.c75 b{font-size:11.5px}.ph68 .g75 tbody th.c75 small{font-size:10.5px}
+.ph68 .g75 thead th b{font-size:13px}.ph68 .g75 thead th small{font-size:10px}
+.ph68 .g75 td>button{min-height:52px;padding:5px 2px;border-radius:11px}
+.ph68 .g75 td>button.on b{font-size:11.5px}.ph68 .g75 td>button.on small{display:none}
+.ph68 .g75 thead th{position:static}
+.ph68 .home29.wk75 .hero53{display:none!important}
