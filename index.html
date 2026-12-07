@@ -7774,9 +7774,9 @@ const bk72=c=>{if(c&&!c.bookId)sib84(c);return(S.books||[]).find(b=>b.id===(c&&c
 /* v84: one book per class, chosen once. A class with no book takes the book of a class of the same grade and subject
    («الأول المتوسط / أ» and «الأول المتوسط / ب»), and choosing a book for one class gives it to those classes that have none */
 const gr84=c=>String(c.name||'').split('/')[0].trim()+'|'+((c.core&&c.core.subject_code)||c.subject||'');
-function sib84(c){const B=S.books||[];if(!B.length||c.noBook84)return;const o=S.classes.find(x=>x!==c&&x.bookId&&gr84(x)===gr84(c)&&B.some(b=>b.id===x.bookId));
- if(o){c.bookId=o.bookId;clearTimeout(sib84.t);sib84.t=setTimeout(()=>{try{sv44()}catch(_){}},0)}}
-function share84(c){if(!c.bookId)return;for(const x of S.classes)if(x!==c&&!x.bookId&&gr84(x)===gr84(c))x.bookId=c.bookId}
+/* v95: each class keeps its own book. A class never takes the book of another class of the same grade, and choosing a book for one class changes no other class */
+function sib84(c){}
+function share84(c){}
 const toc72=c=>{const b=bk72(c);return b&&Array.isArray(b.toc)?b.toc.filter(u=>u&&u.ls&&u.ls.length):[]};
 const ordP72=p=>'الحصة '+(ORD58[p]||ar(p+1));
 const cnt72=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n>2&&n<11?few:many);
