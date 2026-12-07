@@ -8456,6 +8456,21 @@ function wipe94(){if(S.wipe94)return;S.wipe94=Date.now();S.wipe93=S.wipe93||S.wi
  for(const k of Object.keys(mem))if(ops(k))delD50(k);
  try{const t=db&&db.transaction('kv').objectStore('kv').getAllKeys();if(t)t.onsuccess=()=>{for(const k of t.result.map(String))if(ops(k))delD50(k)}}catch(_){}}
 /* ===== end v94 ===== */
+/* v98: القرعة: بعد اختيار الاسم «إجابة صحيحة» (+1 تقييم إيجابي) أو «إجابة خاطئة» (−1 تقييم سلبي). لمسة ثانية على نفس الزر تلغي التقييم */
+let rt98={};
+function rateHTML98(sid){const r=rt98[sid],k=r&&r.k;
+ return `<div class="rt98${k?' done':''}" data-sid="${sid}"><button data-rt98="pos" class="pos${k==='pos'?' on':''}" aria-pressed="${k==='pos'}"><i>✓</i><span>إجابة صحيحة</span><b>⁦+1⁩</b></button><button data-rt98="neg" class="neg${k==='neg'?' on':''}" aria-pressed="${k==='neg'}"><i>✗</i><span>إجابة خاطئة</span><b>⁦−1⁩</b></button></div>`}
+function refresh98(){document.querySelectorAll('.rt98[data-sid]').forEach(el=>{el.outerHTML=rateHTML98(el.dataset.sid)})}
+function rate98(sid,k){if(!sid)return;const prev=rt98[sid];
+ if(prev){LOG=LOG.filter(x=>x.id!==prev.id);delete rt98[sid]}
+ if(prev&&prev.k===k){put('log',LOG);try{renderRail();refreshDrawer()}catch(_){}toast('أُلغي التقييم');return refresh98()}
+ let e;try{e=addLog([sid],k,k==='pos'?'إجابة صحيحة':'إجابة خاطئة',k==='pos'?1:-1)[0]}catch(_){return toast('تعذّر حفظ التقييم')}
+ e.ev=1;put('log',LOG);rt98[sid]={id:e.id,k};
+ const s=cls().students.find(x=>x.id===sid);toast(`${k==='pos'?'إجابة صحيحة +1':'إجابة خاطئة −1'}${s?' · '+first(s.name):''}`);refresh98()}
+{const _p=pick31;pick31=function(){rt98={};return _p.apply(this,arguments)}}
+{const _wb=wBody31;wBody31=function(k){let h=_wb(k);if(k==='pick'&&pk31&&h.includes('id="pk31"'))h=h.replace('<div class="act31">',rateHTML98(pk31)+'<div class="act31">');return h}}
+{const _dd=drawDone;drawDone=function(){_dd.apply(this,arguments);const D=$('#draw22');if(!D||D.hidden||!drawW)return;const r=D.querySelector('.dres');if(r&&!D.querySelector('.rt98'))r.insertAdjacentHTML('afterend',rateHTML98(drawW))}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rt98]');if(!b)return;e.stopPropagation();e.preventDefault();const w=b.closest('.rt98');rate98(w&&w.dataset.sid,b.dataset.rt98)},true);
 (async function start(){
  await openDB();await (window.LawhCore?LawhCore.boot({get,put,mem,db:()=>db,toast,S:()=>S,L:()=>LOG,saveS,wrapBox:f=>{backupBox=f(backupBox)},wrapFbar:f=>{if(typeof fbarHTML==='function')fbarHTML=f(fbarHTML)}}):0);
  S=await get('state');if(!S||!S.classes){S=SAMPLE();saveS()}
@@ -9477,6 +9492,24 @@ body.writing .wv78,body.writing .wv78 *,body.writing .wv36,body.writing .wv36 *,
 /* مسح البطاقات بالكاميرا: طبقة الرسم فوق صورة الكاميرا كانت تأخذ تنسيق بطاقة «.ov» البيضاء فتغطي الصورة */
 .scan canvas.ov{background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important;display:block!important;min-width:0}
 /* ===== end v90 ===== */
+</style>
+<style id="v98">
+/* v98: أزرار صح / خطأ في القرعة */
+.rt98{display:flex;gap:8px;margin:10px 0 4px;font-family:Tajawal,system-ui,sans-serif}
+.rt98 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--rc);background:#fff;color:var(--rc);font:700 14px/1.2 Tajawal,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.rt98 button:active{transform:scale(.97)}
+.rt98 .pos{--rc:#1f9d55}.rt98 .neg{--rc:#d9534f}
+.rt98 i{font-style:normal;font-size:17px}
+.rt98 b{font-size:13px;opacity:.85}
+.rt98 button.on{background:var(--rc);color:#fff}
+.rt98.done button:not(.on){opacity:.55}
+.pk31.spin~.rt98{visibility:hidden}
+#draw22 .rt98{justify-content:center;margin:14px auto 4px;max-width:460px}
+#draw22 .rt98 button{min-height:56px;font-size:18px}
+#draw22 .rt98 i{font-size:22px}
+.rt98 b{color:inherit}
+.w31 .rt98{flex-direction:column;gap:6px;margin:8px 0 2px}
+.w31 .rt98 button{min-height:40px;white-space:nowrap}
 </style>
 <style id="v77">/* ===== v77: «الواجبات» و«التقويم» بهوية لوح ===== */
 #cp44 .x77{--t77:#0f8a94;--d77:#0c6f82;--n77:#17414f;--g77:#f0b34a;color:#0d2b45;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}

@@ -1,0 +1,16 @@
+/* v98: أزرار صح / خطأ في القرعة */
+.rt98{display:flex;gap:8px;margin:10px 0 4px;font-family:Tajawal,system-ui,sans-serif}
+.rt98 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--rc);background:#fff;color:var(--rc);font:700 14px/1.2 Tajawal,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.rt98 button:active{transform:scale(.97)}
+.rt98 .pos{--rc:#1f9d55}.rt98 .neg{--rc:#d9534f}
+.rt98 i{font-style:normal;font-size:17px}
+.rt98 b{font-size:13px;opacity:.85}
+.rt98 button.on{background:var(--rc);color:#fff}
+.rt98.done button:not(.on){opacity:.55}
+.pk31.spin~.rt98{visibility:hidden}
+#draw22 .rt98{justify-content:center;margin:14px auto 4px;max-width:460px}
+#draw22 .rt98 button{min-height:56px;font-size:18px}
+#draw22 .rt98 i{font-size:22px}
+.rt98 b{color:inherit}
+.w31 .rt98{flex-direction:column;gap:6px;margin:8px 0 2px}
+.w31 .rt98 button{min-height:40px;white-space:nowrap}
