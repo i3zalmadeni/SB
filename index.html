@@ -5410,7 +5410,7 @@ function attFull(){const c=cls(),l=lsn(),ab=absent(),lt=lateL(),f=$('#attF');con
  f.style.setProperty('--cc',ccOf(c));
  f.innerHTML=`<div class="afw"><header class="afh"><div><small>${esc(c.name)} · ${esc(l.title)}</small><h2>من الحاضر اليوم؟</h2><p>الجميع حاضر. المس الطالب الغائب، والمسه مرة أخرى إن كان متأخرًا.</p></div>
  <div class="afc"><span class="p"><b>${c.students.length-ab.length-lt.length}</b>حاضر</span><span class="a"><b>${ab.length}</b>غائب</span><span class="l"><b>${lt.length}</b>متأخر</span></div></header>
- <div class="afg">${st.map(s=>{const k=ab.includes(s.id)?'a':lt.includes(s.id)?'l':'p';return `<button class="afs s-${k}${attPop===s.id?' afp':''}" data-af="${s.id}"><span class="av2" style="--av:${avc(s.id)}">${faceOf(s.id)}<i>${k==='p'?ic('check',14):k==='a'?ic('x',14):'!'}</i></span><b>${esc(s.name.split(' ').slice(0,2).join(' '))}</b><em>${k==='p'?'حاضر':k==='a'?'غائب':'متأخر'}</em></button>`}).join('')}</div>
+ <div class="afg">${st.map(s=>{const k=ab.includes(s.id)?'a':lt.includes(s.id)?'l':'p';return `<button class="afs s-${k}${attPop===s.id?' afp':''}" data-af="${s.id}"><span class="av2" style="--av:${avc(s.id)}">${faceOf(s.id)}<i>${k==='p'?ic('check',14):k==='a'?ic('x',14):'!'}</i></span><b>${esc(nm2(s.name))}</b><em>${k==='p'?'حاضر':k==='a'?'غائب':'متأخر'}</em></button>`}).join('')}</div>
  <footer class="aff"><button class="btn" data-afall>الكل حاضر</button><button class="go" data-afgo>${ic('play',20)} ابدأ الدرس</button></footer></div>`;
  f.hidden=false;attPop=null}
 $('#attF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -5536,7 +5536,7 @@ function hwReview(hid,cid){const c=S.classes.find(k=>k.id===cid)||cls();const h=
  f.style.setProperty('--cc',ccOf(c));
  f.innerHTML=`<div class="afw"><header class="afh"><div><small>${esc(c.name)} · مراجعة الواجب</small><h2>${esc(l?l.title:'الواجب')}</h2><p>${esc(h.text)} · أُعطي ${dateLbl(h.given).w} ${dateLbl(h.given).h}. الجميع «حلّ»، المس من لم يحل.</p></div>
  <div class="afc"><span class="p"><b>${nd}</b>حلّ</span><span class="a"><b>${nm}</b>لم يحل</span><span class="l"><b>${na}</b>غائب</span></div></header>
- <div class="afg">${st.map(s=>{const v=h.st[s.id],k=v==='done'?'p':v==='miss'?'a':'x';return `<button class="afs s-${k}${hwPop===s.id?' afp':''}" data-hws="${s.id}"><span class="av2" style="--av:${avc(s.id)}">${faceOf(s.id)}<i>${k==='p'?ic('check',14):k==='a'?ic('x',14):'–'}</i></span><b>${esc(s.name.split(' ').slice(0,2).join(' '))}</b><em>${k==='p'?'حلّ الواجب':k==='a'?'لم يحل':'غائب يوم المراجعة'}</em></button>`}).join('')}</div>
+ <div class="afg">${st.map(s=>{const v=h.st[s.id],k=v==='done'?'p':v==='miss'?'a':'x';return `<button class="afs s-${k}${hwPop===s.id?' afp':''}" data-hws="${s.id}"><span class="av2" style="--av:${avc(s.id)}">${faceOf(s.id)}<i>${k==='p'?ic('check',14):k==='a'?ic('x',14):'–'}</i></span><b>${esc(nm2(s.name))}</b><em>${k==='p'?'حلّ الواجب':k==='a'?'لم يحل':'غائب يوم المراجعة'}</em></button>`}).join('')}</div>
  <footer class="aff"><button class="btn" data-hwlater>لاحقًا</button><button class="go" data-hwok>${ic('check',20)} اعتماد ورصد الدرجات</button></footer></div>`;
  f.hidden=false;hwPop=null}
 $('#hwF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=S.classes.find(k=>k.id===hwRev.cid),h=c&&(c.hw||[]).find(x=>x.id===hwRev.hid);if(!h)return;
@@ -5564,7 +5564,7 @@ $('#classv').addEventListener('change',e=>{const t=e.target,c=S.classes.find(k=>
 /* ---------- v19: the classroom. desks with names, seat order everywhere, chalkboard identity ---------- */
 function seatRank(c,sid){const m=seatsOf(c).map;for(const k in m)if(m[k]===sid)return +k;const i=[...c.students].sort((a,b)=>a.name.localeCompare(b.name,'ar')).findIndex(s=>s.id===sid);return 1e4+i}
 function seatList(c){return [...c.students].sort((a,b)=>seatRank(c,a.id)-seatRank(c,b.id))}
-const nm2=n=>n.split(' ').slice(0,2).join(' ');
+const nm2=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean);if(w.length<3)return w.join(' ');const L=w.length-1,pre=/^(آل|ال|أبو|ابو|أبا|ابا|بني|عبد)$/.test(w[L-1])?w[L-1]+' ':'';return w[0]+' '+pre+w[L]};
 function roomHTML(c,o){o=o||{};const st=seatsOf(c),ab=S.att[today()+':'+c.id]||[],lt=(S.late||{})[today()+':'+c.id]||[];
  const cells=Array.from({length:st.cols*st.rows},(_,i)=>{const col=i%st.cols,ai=(col%2===1&&col<st.cols-1)?' aisle':'',sid=st.map[i],s=sid&&c.students.find(x=>x.id===sid),pk=o.pick===i?' pick':'';
   if(!s)return `<button class="desk empty${ai}${pk}" data-seat="${i}" ${o.mode==='att'?'disabled':''}><span class="top"></span><span class="chair"></span></button>`;
