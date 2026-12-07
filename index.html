@@ -5605,7 +5605,7 @@ $('#classv').addEventListener('click',e=>{const b=e.target.closest('#classv .roo
   else{const a=st.map[cSeatPick],z=st.map[i];if(a)st.map[i]=a;else delete st.map[i];if(z)st.map[cSeatPick]=z;else delete st.map[cSeatPick]}
   cSeatPick=null;saveS();renderClassv()}},true);
 /* rail: seat order is the default */
-{const _rr=renderRail;renderRail=function(){_rr();const r=$('#rail');if(r.hidden)return;const rs=S.settings.rsort||'seat',g=r.querySelector('.rsort');if(!g)return;
+{const _rr=renderRail;renderRail=function(){_rr();const r=$('#rail');if(r.hidden)return;const rs=S.settings.rsort||'name',g=r.querySelector('.rsort');if(!g)return;
  {const O=[['seat','المقعد'],['name','الاسم'],['pts','النقاط']],i=Math.max(0,O.findIndex(x=>x[0]===rs));g.innerHTML=`<button data-rs="${O[(i+1)%3][0]}" class="on cyc" title="تغيير الترتيب">ترتيب: ${O[i][1]}</button>`}
  if(rs==='seat'){const c=cls(),avs=[...r.querySelectorAll('.av[data-sid]')].sort((a,b)=>seatRank(c,a.dataset.sid)-seatRank(c,b.dataset.sid)),anchor=r.querySelector('.rhint')||r.querySelector('.rfoot');for(const a of avs)r.insertBefore(a,anchor)}}}
 /* the board itself gets a whiteboard frame */
@@ -6208,7 +6208,7 @@ document.addEventListener('pointerdown',e=>{const p=$('#p31');if(!p.hidden&&!e.t
 {const _rr=renderRail;renderRail=function(){_rr();try{top31()}catch(_){}const R=$('#rail');if(R.hidden)return;const full=S.settings.rail31==='full',ev=railMode==='eval',c=cls(),ab=absent(),lt=lateL();
  R.classList.add('r31');R.classList.toggle('full31',full);R.classList.remove('mini');
  R.querySelectorAll(':scope>:not(.av)').forEach(x=>x.remove());
- const O=[['seat','المقعد'],['name','الاسم'],['pts','النقاط']],rs=S.settings.rsort||'seat',oi=Math.max(0,O.findIndex(x=>x[0]===rs));
+ const O=[['seat','المقعد'],['name','الاسم'],['pts','النقاط']],rs=S.settings.rsort||'name',oi=Math.max(0,O.findIndex(x=>x[0]===rs));
  R.insertAdjacentHTML('afterbegin',`<div class="h31"><button class="sz31" data-r31="size" aria-label="${full?'تصغير القائمة: الصورة والاسم فقط':'توسيع القائمة: كل المعلومات'}">${ic(full?'shrink':'expand',16)}<span>${full?'تصغير':'توسيع'}</span></button>
   <div class="md31"><button data-rm="eval" class="${ev?'on':''}">السلوك</button><button data-rm="att" class="${ev?'':'on'}">الحضور</button></div>
   ${ev?`<div class="ac31"><button data-grp title="تقييم جماعي" aria-label="تقييم جماعي">${ic('groups',17)}<span>جماعي</span></button><button data-seat title="خريطة المقاعد" aria-label="خريطة المقاعد">${ic('grid',17)}<span>المقاعد</span></button>${full?`<button data-rs="${O[(oi+1)%3][0]}" class="rs31" title="تغيير الترتيب">ترتيب: ${O[oi][1]}</button>`:''}</div>`:`<button class="al31" data-allp>الكل حاضر</button>`}
@@ -8444,6 +8444,8 @@ function wipe93(){if(S.wipe93)return;S.wipe93=Date.now();
    تقييمات الطلاب (السجل)، أرشيف الحصص، وكتابة السبورة (مفاتيح a: و b: و rs50:).
    يبقى: الفصول والطلاب (من الإسناد)، جداول الحصص، المقاعد، الكتب وفهارسها وملفاتها، الإعدادات.
    العلامة S.wipe94 تتزامن مع السحابة فلا يتكرر الحذف. */
+/* v97: board student list (rail) in alphabetical order by default; one-time switch of the old seat default */
+function abc97(){if(S.settings.abc97)return;S.settings.abc97=1;S.settings.rsort='name';saveS()}
 function wipe94(){if(S.wipe94)return;S.wipe94=Date.now();S.wipe93=S.wipe93||S.wipe94;
  S.lessons=[];
  for(const c of S.classes){c.plan={};c.pp72={};c.hw=[];c.assess=[];c.grades={}}
@@ -8464,7 +8466,7 @@ function wipe94(){if(S.wipe94)return;S.wipe94=Date.now();S.wipe93=S.wipe93||S.wi
  saveS();
  LOG=(await get('log'))||[];sess=await get('sess');seedHistory();
  if(!S.v6){S.v6=1;for(const b of S.behaviors.neg)if(RENAME[b.n])b.n=RENAME[b.n];for(const l of LOG)if(RENAME[l.reason])l.reason=RENAME[l.reason];S.behaviors.neg=S.behaviors.neg.filter((b,i,a)=>a.findIndex(x=>x.n===b.n)===i);for(const c of S.classes)if(c.sample&&!c.time)c.time=c.id==='c5b'?'09:15':'07:30';put('log',LOG);saveS()}
- v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();wipe93();wipe94();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
+ v15mig();v17mig();v26mig();S.settings.dock=S.settings.dock||'left';v28mig();v31mig();v54clean();wipe93();wipe94();abc97();lay26();if(!S.classes.length)wantFree31=true;await openBoard();wakeUI();openVeil();window.sp74done&&sp74done();
  if(document.fonts)document.fonts.ready.then(redraw);
 })().catch(e=>{window.sp74done&&sp74done();throw e});
 {const _l=lay26;lay26=function(){if(!S||!S.settings)return;return _l.apply(this,arguments)}}
