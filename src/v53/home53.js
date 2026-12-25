@@ -10,7 +10,7 @@ I.in53='<path d="M27 8h9a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-9"/><path d="M18 15l9 9
  sd.insertAdjacentHTML('afterbegin',`<div class="pf53"><button class="av53" data-prof30 aria-label="ملفي">${avatar30(104)}<i class="d1"></i><i class="d2"></i><i class="d3"></i></button>
   <small>${h<12?'صباح الخير':'مساء الخير'}</small><h2>مرحبًا${nm?'، '+esc(nm):''}</h2>${t.spec?`<span class="sp53">${esc(t.spec)}</span>`:''}</div>`);
  sd.insertAdjacentHTML('beforeend',`<div class="dt53"><div class="ck53"></div><div class="ds53"><b>${hd(d,{weekday:'long'})}</b><span>${hdate(d)}</span><span>${gdate(d)}</span></div></div>
-  <button class="out53" ${signed?'data-lc-out':'data-lc-in'}>${ic(signed?'out53':'in53',18)}<span>${signed?'تسجيل الخروج':'تسجيل الدخول'}</span></button>`);
+  <button class="out53" ${signed?'data-lc-out':'data-lc-in'}>${ic(signed?'out53':'in53',18)}<span>${signed?'تسجيل الخروج':'دخول المنسوبين'}</span></button>`);
  const clk=q('#clk36');if(clk)q('.ck53').append(clk);else q('.ck53').innerHTML=`<b class="clk clk36" id="clk36">${clockHTML36(d)}</b>`;
  if(wc)wc.remove();
  if(now){const hr=document.createElement('section');hr.className='hero53';now.replaceWith(hr);hr.append(now)}
@@ -75,7 +75,7 @@ function teacher55(){const t=TP(),LC=window.LawhCore,me=(LC&&LC.me)||{},signed=!
  <h3 class="h55">${ic('cal54',18)} الإسنادات والفصول</h3>
  <div class="al55">${rows||'<p class="em55">لا توجد فصول بعد.</p>'}</div>
  <p class="nt55">${signed?'الفصول والطلاب من النواة الرقمية حسب إسناد التدريس في العام الحالي، وتُعدَّل هناك.':'ادخل بحساب النواة لتظهر بياناتك وفصولك حسب الإسناد.'}</p>
- ${signed?'':`<button class="in55" data-lc-in>${ic('in53',18)} تسجيل الدخول</button>`}</div>`;
+ ${signed?'':`<button class="in55" data-lc-in>${ic('in53',18)} دخول المنسوبين</button>`}</div>`;
  TP55.hidden=false}
 profForm=function(){const h=$('#hset');if(h)h.hidden=true;teacher55()};
 TP55.addEventListener('click',e=>{if(e.target===TP55||e.target.closest('[data-tp55x]')){TP55.hidden=true;return}

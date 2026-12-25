@@ -245,7 +245,7 @@ function stText(){
  if(status==='sync')return 'جارٍ المزامنة…';if(status==='err')return 'تعذّرت المزامنة الأخيرة، وستُعاد تلقائيًا.';
  if(n)return `${n} تغيير بانتظار الرفع.`;const t=LS('lawh.lastPush');return 'محفوظ في السحابة'+(t?' · آخر رفع '+new Date(t).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}):'')+'.'}
 function box(){return auth?`<div class="lcbox"><b>${E(me&&me.full_name||auth.user.email)}</b><div class="lcst ${status==='err'?'bad':''}" data-lcst>${stText()}</div><div class="row" style="margin:0"><button class="btn sm pri" data-lc-sync>مزامنة الآن</button><button class="btn sm" data-lc-cls>تحديث الفصول من النواة</button><button class="btn sm ghost" data-lc-out>تسجيل الخروج</button></div></div>`
- :`<div class="lcbox"><b>الحساب</b><div class="lcst" data-lcst>${stText()}</div><button class="btn sm pri" data-lc-in>الدخول بحساب النواة</button></div>`}
+ :`<div class="lcbox"><b>الحساب</b><div class="lcst" data-lcst>${stText()}</div><button class="btn sm pri" data-lc-in>دخول المنسوبين</button></div>`}
 function paint(){for(const e of document.querySelectorAll('[data-lcst]')){e.textContent=stText();e.classList.toggle('bad',status==='err'||(!auth&&!!LS('lawh.owner')))}
  for(const e of document.querySelectorAll('[data-lcfm]'))e.textContent=auth?(ndirty()||!online()?'بانتظار الرفع':'محفوظ في السحابة'):'محفوظ على هذا الجهاز'}
 let hooked=false;
